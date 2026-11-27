@@ -509,3 +509,28 @@ Audited against the Material 3 Design Kit; the agreed items are on the Roadmap. 
   - Resizable Panels' stacking note.
   - A note in the Figma file for the remaining system-wide finding below.
 - **System-wide finding, not fixed:** 73 `text-sm` and 12 `text-base` uses across 55 components are Tailwind's own sizes rather than the type tokens. They render the same today (14 and 16px) but would not follow a token change. Migrating them needs a line-height decision and visual regression tests first (Chromatic is wired in CI but has no project token yet).
+
+## v1.7 — About, Roadmap and Playground as readable pages
+- **About & Guidelines is a 14-slide deck** (1440 × 810, one topic per slide), replacing the 4,000px single column.
+  - Slides 1–5: cover with contents, purpose, how the file is organized, code handoff, status and conventions.
+  - Slides 6–14: the 21 "Decisions that apply everywhere", three per slide, grouped by theme. Each card has a heading, a one-line rule and a short detail; numbers and token names are kept.
+- **Roadmap is a 6-slide deck:** how the list works, Now, Next / Later / Blocked, Accepted, and where the list came from.
+  - Now adds the open Figma items from the v1.6 review. Later adds the text-size token migration.
+- **Every slide is built the same way:** an accent rule, an eyebrow, a Display title and an optional lead, then cards on surface/container with even row heights, and a footer with the deck name and slide number. All text uses text styles and every fill and spacing value is a token.
+- **Both pages have a prototype flow,** so Present steps through the slides on click.
+- **Playground** has a page header (eyebrow, title, purpose) and a hairline. The large-type test is now a labelled, temporary section with column titles and captions.
+- The Documentation pages decision now says that About and Roadmap are slides.
+- **Accessibility · High contrast:** the "Components in high contrast" specimens were crammed.
+  - Each group (Choice Tile, Button, Form Field) now has a title and a state caption under every item.
+  - Items have 24px gaps in both directions, and groups are 40px apart.
+  - The Focus rings are no longer clipped or touching their neighbours.
+- **Code handoff audit (all six blocks: Core, Navigation, Data Display, Feedback & Overlays, AI, Product Patterns).**
+  - **What was checked:** every Figma link resolves to the named component, and every component on each page is listed. Every React export exists in the named file and is exported by the package. Every mapped prop exists in code.
+  - **Missing components restored:** Choice Tile, Action Bar and Bottom Sheet sat in a broken row above their page's intro rather than in the components table. They are merged back into the tables, which are now alphabetical with no duplicates.
+  - **Exports:** Sidebar / Alt is added to Navigation. Each row now lists its sub-exports: `Accordion` + `AccordionItem`, `Tabs` + `Tab`, `Navbar` + `NavbarLink`, `Sidebar` + `SidebarItem` + `SidebarBrand`, `Topbar` + `TopbarAction`, `Card` + `CardTitle` + `CardDescription`, `ChatMessage` + `ChatThread` + `AssistantMark`.
+  - **Wrong mappings fixed:**
+    - Banner's action is `action` ({ label, onClick }), not `actionLabel`; the message is `message`.
+    - Spanish property names (Leyenda, Texto de ayuda, Etiqueta) are replaced; those properties no longer exist in Figma.
+    - Text that is not a Figma property is described as text, not as a property.
+    - Citation's source link is labelled Sources.tsx.
+  - **Mappings added:** Breadcrumb Depth, Segmented Control Active, Stepper Value, List Row's Show subtitle / Show icon, Progress Value / Label, Chart Texture Series, Resizable Panels `stackBelow`, and Chat Message `initials` / `name` / `time`.
