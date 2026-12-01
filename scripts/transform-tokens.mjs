@@ -282,6 +282,16 @@ const opacityTheme = (collections.Effects?.variables ?? [])
   .filter((v) => v.name.startsWith('opacity/'))
   .map((v) => `  --opacity-${cssName(v.name).replace('opacity-', '')}: var(--${cssName(v.name)});`)
 
+// Motion (Figma v1.9): duration/* lands in Tailwind's --transition-duration-*
+// namespace (`duration-fast|base|slow`) and easing/* in --ease-* (`ease-standard`,
+// `ease-emphasized`). The defaults every bare `transition-*` uses are set in
+// styles.css, next to the enter animations and the reduced-motion rule.
+const motionTheme = collections.Motion.variables.map((v) =>
+  v.name.startsWith('duration/')
+    ? `  --transition-duration-${v.name.split('/').pop()}: var(--${cssName(v.name)});`
+    : `  --ease-${v.name.split('/').pop()}: var(--${cssName(v.name)});`,
+)
+
 const themeCss = `/**
  * GENERATED FILE — do not edit by hand.
  * Source: tokens/figma-export.json (exported ${raw.exportedAt})
@@ -306,6 +316,8 @@ ${breakpointTheme.join('\n')}
 ${shadowTheme.join('\n')}
 
 ${opacityTheme.join('\n')}
+
+${motionTheme.join('\n')}
 }
 `
 

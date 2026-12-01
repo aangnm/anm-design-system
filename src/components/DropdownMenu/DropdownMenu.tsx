@@ -93,7 +93,7 @@ export function DropdownMenu({
             aria-expanded={open}
             aria-controls={open ? menuId : undefined}
             trailingIcon={
-              <ChevronDown className={cn('size-3.5 text-icon-muted transition-transform', open && 'rotate-180')} />
+              <ChevronDown className={cn('size-3.5 text-icon-muted transition-transform duration-base', open && 'rotate-180')} />
             }
           >
             {label}
@@ -109,7 +109,7 @@ export function DropdownMenu({
           // menu items, not a text field).
           role={searchable ? 'group' : 'menu'}
           aria-label={searchable ? label : undefined}
-          className="absolute left-0 top-[calc(100%+8px)] z-[var(--z-index-dropdown)]"
+          className="absolute left-0 top-[calc(100%+8px)] z-[var(--z-index-dropdown)] animate-pop-in"
         >
           {searchable ? (
             <>

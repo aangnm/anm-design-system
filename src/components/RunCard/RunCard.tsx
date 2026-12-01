@@ -60,7 +60,7 @@ const RUN = {
 
 const STEP = {
   done: { word: 'Done', icon: <CircleCheck className="size-4 text-text-success" aria-hidden /> },
-  running: { word: 'Running', icon: <LoaderCircle className="size-4 text-icon-muted motion-safe:animate-spin" aria-hidden /> },
+  running: { word: 'Running', icon: <LoaderCircle className="size-4 text-icon-muted animate-spin" aria-hidden /> },
   pending: { word: 'Not started', icon: <CircleDashed className="size-4 text-icon-muted" aria-hidden /> },
   error: { word: 'Failed', icon: <CircleAlert className="size-4 text-text-error" aria-hidden /> },
 } as const

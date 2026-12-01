@@ -211,7 +211,7 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(
         />
         <ChevronDown
           className={cn(
-            'pointer-events-none absolute right-12px top-1/2 size-4 -translate-y-1/2 transition-transform',
+            'pointer-events-none absolute right-12px top-1/2 size-4 -translate-y-1/2 transition-transform duration-base',
             size === 'lg' && 'right-16px',
             disabled ? 'text-text-disabled' : open ? 'rotate-180 text-text-secondary' : 'text-icon-muted',
           )}
@@ -223,7 +223,7 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(
             role="listbox"
             // Keep focus in the input while the pointer works the list.
             onMouseDown={(e) => e.preventDefault()}
-            className="absolute left-0 top-[calc(100%+6px)] z-[var(--z-index-dropdown)] w-full min-w-0"
+            className="absolute left-0 top-[calc(100%+6px)] z-[var(--z-index-dropdown)] w-full min-w-0 animate-pop-in"
           >
             {filtered.length ? (
               filtered.map((option, i) => (

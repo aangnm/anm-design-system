@@ -70,7 +70,7 @@ export function Drawer({
       aria-labelledby={titleId}
       className={cn(
         'flex w-full max-w-[400px] flex-col items-start gap-16px rounded-lg bg-surface-container p-24px shadow-xl',
-        overlay ? 'h-full rounded-r-none' : 'h-[600px]',
+        overlay ? 'h-full rounded-r-none animate-slide-in-right' : 'h-[600px] animate-pop-in',
         className,
       )}
       {...props}
@@ -114,7 +114,7 @@ export function Drawer({
       <div
         aria-hidden
         onClick={onClose}
-        className="fixed inset-0 z-[var(--z-index-scrim)] bg-surface-scrim opacity-scrim"
+        className="fixed inset-0 z-[var(--z-index-scrim)] bg-surface-scrim opacity-scrim animate-fade-in"
       />
       <div className="pointer-events-none fixed inset-y-0 right-0 z-[var(--z-index-modal)] flex">
         <div className="pointer-events-auto flex">{panel}</div>

@@ -67,7 +67,7 @@ export function Modal({
       role="dialog"
       aria-modal="true"
       aria-labelledby={titleId}
-      className={cn('flex w-full max-w-[440px] flex-col items-start gap-16px rounded-lg bg-surface-container p-24px shadow-xl', className)}
+      className={cn('flex w-full max-w-[440px] flex-col items-start gap-16px rounded-lg bg-surface-container p-24px shadow-xl animate-pop-in', className)}
       {...props}
     >
       <div className="flex w-full items-center justify-between">
@@ -103,7 +103,7 @@ export function Modal({
       <div
         aria-hidden
         onClick={onClose}
-        className="fixed inset-0 z-[var(--z-index-scrim)] bg-surface-scrim opacity-scrim"
+        className="fixed inset-0 z-[var(--z-index-scrim)] bg-surface-scrim opacity-scrim animate-fade-in"
       />
       <div className="pointer-events-none fixed inset-0 z-[var(--z-index-modal)] flex items-center justify-center p-24px">
         <div className="pointer-events-auto">{dialog}</div>

@@ -32,6 +32,8 @@ Accessibility — each handle is a focusable separator with its panel's size as 
 
 Hit area — the line is 1px but its hit area is 17px (25px on touch), centred on the line.
 
+Narrow screens — below 640px of container width (stackBelow in code) the panels stack at their natural height and the handles hide. A side-by-side split narrower than that leaves both panels too thin to read, and dragging a 17px handle is fiddly on a phone.
+
 ## Links
 
 - Storybook: https://aangnm.github.io/anm-design-system/?path=/docs/data-display-resizable-panels--docs

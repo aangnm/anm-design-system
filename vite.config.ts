@@ -53,7 +53,10 @@ export default defineConfig({
         browser: {
           enabled: true,
           headless: true,
-          provider: playwright({}),
+          // Reduced motion (Figma v1.9): enter animations and transitions run
+          // in 1ms, so axe never measures an overlay mid-fade. It also keeps
+          // the global reduced-motion rule in styles.css under test.
+          provider: playwright({ contextOptions: { reducedMotion: 'reduce' } }),
           instances: [{ browser: 'chromium' as const }],
         },
       },

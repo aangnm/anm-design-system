@@ -111,7 +111,7 @@ export function ContextMenu({
       {at ? (
         <div
           ref={menuRef}
-          className="fixed z-[var(--z-index-dropdown)]"
+          className="fixed z-[var(--z-index-dropdown)] animate-pop-in"
           style={{ left: at.x, top: at.y }}
         >
           <Menu aria-label={label} onKeyDown={onMenuKey}>

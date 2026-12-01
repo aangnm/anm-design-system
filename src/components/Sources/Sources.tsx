@@ -80,7 +80,7 @@ export function Sources({ sources, defaultOpen = false, className }: SourcesProp
         className="-ml-4px inline-flex w-fit items-center gap-6px rounded-sm px-4px py-2px text-text-xs font-medium leading-5 text-text-secondary outline-none hover:text-text-primary focus-visible:focus-ring"
       >
         {sources.length} source{sources.length === 1 ? '' : 's'}
-        <ChevronDown className={cn('size-4 transition-transform', open && 'rotate-180')} aria-hidden />
+        <ChevronDown className={cn('size-4 transition-transform duration-base', open && 'rotate-180')} aria-hidden />
       </button>
       {open ? (
         <ol id={id} className="m-0 grid list-none grid-cols-1 gap-6px p-0 sm:grid-cols-2">

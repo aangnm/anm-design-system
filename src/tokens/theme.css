@@ -157,4 +157,10 @@
   --opacity-scrim: var(--opacity-scrim);
   --opacity-state-hover: var(--opacity-state-hover);
   --opacity-state-pressed: var(--opacity-state-pressed);
+
+  --transition-duration-fast: var(--duration-fast);
+  --transition-duration-base: var(--duration-base);
+  --transition-duration-slow: var(--duration-slow);
+  --ease-standard: var(--easing-standard);
+  --ease-emphasized: var(--easing-emphasized);
 }

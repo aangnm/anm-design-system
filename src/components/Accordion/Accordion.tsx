@@ -80,7 +80,7 @@ export function AccordionItem({
             {count !== undefined ? <Badge color="info">{count}</Badge> : null}
           </span>
           <ChevronDown
-            className={cn('shrink-0 text-icon-muted transition-transform', size === 'lg' ? 'size-5' : 'size-4', open && 'rotate-180')}
+            className={cn('shrink-0 text-icon-muted transition-transform duration-base', size === 'lg' ? 'size-5' : 'size-4', open && 'rotate-180')}
             aria-hidden
           />
         </button>

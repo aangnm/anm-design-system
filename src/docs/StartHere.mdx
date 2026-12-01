@@ -33,6 +33,7 @@ Two attributes on any ancestor switch the whole subtree:
 - **Spacing:** token classes carry a `px` suffix: `p-16px`, `gap-8px`, `h-32px`. Bare `p-4` is Tailwind's own scale and is wrong here.
 - **Type:** role classes: `text-display-2xl`, `text-headline-large`, `text-title-default`, `text-body-default`, `text-body-small`, `text-label-default`. Weight is separate (`font-medium`, `font-semibold`).
 - **Focus:** `focus-visible:focus-ring`, the one focus treatment. Never `ring-*` or a border recolour.
+- **Motion:** bare `transition-*` already runs on `duration/fast` and `easing/standard`; add `duration-base` for things that turn or move in place, `duration-slow` for surfaces that travel. Overlays enter with `animate-pop-in` (or `animate-slide-in-right | up`, `animate-rise-in`, `animate-fade-in` for scrims) and close instantly. Reduced motion is one global rule in `styles.css`, so never add `motion-safe:` yourself.
 - **Sizing that follows density:** `h-control-sm | md | lg`, `py-table-cell-y`, `p-container-sm | md`.
 
 ## Behaviour

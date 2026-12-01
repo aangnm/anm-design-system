@@ -49,9 +49,9 @@ export function Reasoning({ status = 'done', duration, defaultOpen, children, cl
         onClick={() => setOpen((o) => !o)}
         className="-ml-4px inline-flex w-fit items-center gap-6px rounded-sm px-4px py-2px text-text-xs font-medium leading-5 text-text-secondary outline-none transition-colors hover:text-text-primary focus-visible:focus-ring"
       >
-        <Brain className={cn('size-4', thinking && 'motion-safe:animate-pulse')} aria-hidden />
+        <Brain className={cn('size-4', thinking && 'animate-pulse')} aria-hidden />
         <span>{label}</span>
-        <ChevronDown className={cn('size-4 transition-transform', open && 'rotate-180')} aria-hidden />
+        <ChevronDown className={cn('size-4 transition-transform duration-base', open && 'rotate-180')} aria-hidden />
       </button>
       {open ? (
         <div id={id} className="border-l-2 border-border-subtle pl-12px text-text-xs leading-5 text-text-secondary [&_p]:m-0 [&_p+p]:mt-6px">

@@ -38,7 +38,7 @@ export const Switch = forwardRef<HTMLInputElement, SwitchProps>(
         />
         <span
           className={cn(
-            'pointer-events-none relative ml-[2px] size-4 rounded-full bg-icon-muted transition-transform',
+            'pointer-events-none relative ml-[2px] size-4 rounded-full bg-icon-muted transition-transform duration-base',
             'peer-checked:translate-x-4 peer-checked:bg-interactive-primary-foreground',
             'peer-disabled:bg-[#404040] peer-checked:peer-disabled:bg-[#404040]',
           )}

@@ -73,7 +73,7 @@ export function ContextMeter({ used, limit, showLabel = true, className, onMouse
         <span
           id={tipId}
           role="tooltip"
-          className="absolute bottom-full left-1/2 z-[var(--z-index-tooltip)] mb-6px -translate-x-1/2 whitespace-nowrap rounded-md bg-surface-container-high px-10px py-6px text-body-small text-text-primary shadow-md"
+          className="absolute bottom-full left-1/2 z-[var(--z-index-tooltip)] mb-6px animate-pop-in -translate-x-1/2 whitespace-nowrap rounded-md bg-surface-container-high px-10px py-6px text-body-small text-text-primary shadow-md"
         >
           {counts}
         </span>

@@ -99,7 +99,7 @@ export function ChatMessage({
             className={cn(
               'min-w-0 text-sm leading-6 text-text-primary [&_code]:rounded-xs [&_code]:bg-surface-container-high [&_code]:px-4px [&_code]:font-mono [&_code]:text-text-xs [&_li]:my-2px [&_ol]:my-8px [&_ol]:pl-20px [&_p]:m-0 [&_p+p]:mt-8px [&_strong]:font-semibold [&_ul]:my-8px [&_ul]:list-disc [&_ul]:pl-20px',
               status === 'streaming' &&
-                "[&>*:last-child]:after:ml-2px [&>*:last-child]:after:inline-block [&>*:last-child]:after:h-[1em] [&>*:last-child]:after:w-2px [&>*:last-child]:after:translate-y-[2px] [&>*:last-child]:after:bg-text-primary [&>*:last-child]:after:content-[''] motion-safe:[&>*:last-child]:after:animate-pulse",
+                "[&>*:last-child]:after:ml-2px [&>*:last-child]:after:inline-block [&>*:last-child]:after:h-[1em] [&>*:last-child]:after:w-2px [&>*:last-child]:after:translate-y-[2px] [&>*:last-child]:after:bg-text-primary [&>*:last-child]:after:content-[''] [&>*:last-child]:after:animate-pulse",
             )}
           >
             {children}

@@ -68,3 +68,69 @@
   border-color: currentColor;
   border-width: var(--border-width-status);
 }
+
+/*
+ * Motion (Figma v1.9, Motion page). Every bare `transition-*` runs on
+ * duration/fast and easing/standard; things that turn or move in place add
+ * `duration-base`, surfaces that travel `duration-slow`.
+ *
+ * Enter only: overlays animate in and close instantly. Closing should feel
+ * immediate, and it keeps unmounting simple: no component waits on an
+ * animation before it leaves the DOM.
+ *   animate-pop-in    menus, popovers, tooltips, dialogs: fade + 98% scale
+ *   animate-rise-in   toasts: fade + 4px up
+ *   animate-fade-in   scrims
+ *   animate-slide-in-right / animate-slide-in-up   Drawer / Bottom Sheet
+ * The keyframes only set `from`, so each animation ends on the element's own
+ * opacity (a scrim settles at opacity/scrim). They use `transform`, which
+ * composes with Tailwind's separate `translate` / `scale` properties.
+ */
+@theme {
+  --default-transition-duration: var(--duration-fast);
+  --default-transition-timing-function: var(--easing-standard);
+
+  --animate-pop-in: anm-pop-in var(--duration-base) var(--easing-emphasized);
+  --animate-rise-in: anm-rise-in var(--duration-base) var(--easing-emphasized);
+  --animate-fade-in: anm-fade-in var(--duration-base) var(--easing-standard);
+  --animate-slide-in-right: anm-slide-in-right var(--duration-slow) var(--easing-emphasized);
+  --animate-slide-in-up: anm-slide-in-up var(--duration-slow) var(--easing-emphasized);
+
+  @keyframes anm-pop-in {
+    from { opacity: 0; transform: scale(0.98); }
+  }
+  @keyframes anm-rise-in {
+    from { opacity: 0; transform: translateY(4px); }
+  }
+  @keyframes anm-fade-in {
+    from { opacity: 0; }
+  }
+  @keyframes anm-slide-in-right {
+    from { transform: translateX(100%); }
+  }
+  @keyframes anm-slide-in-up {
+    from { transform: translateY(100%); }
+  }
+}
+
+/*
+ * Reduced motion: one rule for the whole system, so no component has to
+ * remember `motion-safe:`. Transitions and enter animations become instant
+ * and looping pulses (Skeleton, Reasoning, the streaming caret) stop after
+ * one pass. Spinners are the exception: they are the only sign that work is
+ * still happening, and turning in place does not move the page, so they keep
+ * going at a slower 1.5s.
+ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+  .animate-spin {
+    animation-duration: 1.5s !important;
+    animation-iteration-count: infinite !important;
+  }
+}

@@ -38,7 +38,7 @@ export interface ToolCallProps {
 const fmt = (v: unknown) => (typeof v === 'string' ? v : JSON.stringify(v, null, 2))
 
 const STATUS = {
-  running: { label: 'Running', icon: <LoaderCircle className="size-4 motion-safe:animate-spin" aria-hidden />, tone: 'text-text-secondary' },
+  running: { label: 'Running', icon: <LoaderCircle className="size-4 animate-spin" aria-hidden />, tone: 'text-text-secondary' },
   done: { label: 'Done', icon: <Check className="size-4" aria-hidden />, tone: 'text-text-success' },
   error: { label: 'Failed', icon: <CircleAlert className="size-4" aria-hidden />, tone: 'text-text-error' },
   approval: { label: 'Needs approval', icon: <Hand className="size-4" aria-hidden />, tone: 'text-text-warning' },
@@ -71,7 +71,7 @@ export function ToolCall({ title, tool, status, input, output, approvalMessage, 
             onClick={() => setOpen((o) => !o)}
             className="relative -mr-4px rounded-xs p-4px text-icon-muted outline-none hover:text-text-primary focus-visible:focus-ring"
           >
-            <ChevronDown className={cn('size-4 transition-transform', open && 'rotate-180')} />
+            <ChevronDown className={cn('size-4 transition-transform duration-base', open && 'rotate-180')} />
           </button>
         ) : null}
       </div>

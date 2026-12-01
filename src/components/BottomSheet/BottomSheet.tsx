@@ -66,6 +66,7 @@ export function BottomSheet({
       aria-labelledby={titleId}
       className={cn(
         'flex w-full max-w-[390px] flex-col gap-16px rounded-t-xl bg-surface-container px-24px pb-32px pt-12px shadow-xl',
+        overlay ? 'animate-slide-in-up' : 'animate-pop-in',
         className,
       )}
       {...props}
@@ -106,7 +107,7 @@ export function BottomSheet({
   if (!overlay) return sheet
   return (
     <>
-      <div aria-hidden onClick={onClose} className="fixed inset-0 z-[var(--z-index-scrim)] bg-surface-scrim opacity-scrim" />
+      <div aria-hidden onClick={onClose} className="fixed inset-0 z-[var(--z-index-scrim)] bg-surface-scrim opacity-scrim animate-fade-in" />
       <div className="pointer-events-none fixed inset-x-0 bottom-0 z-[var(--z-index-modal)] flex justify-center">
         <div className="pointer-events-auto flex w-full justify-center">{sheet}</div>
       </div>

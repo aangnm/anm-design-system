@@ -139,7 +139,7 @@ export function MultiSelect({
         )}
         <ChevronDown
           className={cn(
-            'ml-auto size-4 shrink-0 transition-transform',
+            'ml-auto size-4 shrink-0 transition-transform duration-base',
             disabled ? 'text-text-disabled' : 'text-icon-muted',
             open && 'rotate-180',
           )}
@@ -151,7 +151,7 @@ export function MultiSelect({
           id={menuId}
           role="group"
           aria-label="Options"
-          className="absolute left-0 top-[calc(100%+6px)] z-[var(--z-index-dropdown)] w-full min-w-0"
+          className="absolute left-0 top-[calc(100%+6px)] z-[var(--z-index-dropdown)] w-full min-w-0 animate-pop-in"
         >
           {options.map((option) => (
             <Checkbox

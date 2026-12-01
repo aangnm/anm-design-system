@@ -157,7 +157,7 @@ export function CommandMenu({
       role="dialog"
       aria-modal={!inline || undefined}
       aria-label="Command menu"
-      className="flex w-[560px] max-w-full flex-col overflow-hidden rounded-lg bg-surface-container-high shadow-lg"
+      className="flex w-[560px] max-w-full flex-col overflow-hidden rounded-lg bg-surface-container-high shadow-lg animate-pop-in"
       onKeyDown={(e) => {
         if (e.key === "ArrowDown")
           setActive((current + 1) % Math.max(1, flat.length));
@@ -243,7 +243,7 @@ export function CommandMenu({
   return createPortal(
     <>
       <div
-        className="fixed inset-0 z-[var(--z-index-scrim)] bg-surface-scrim opacity-scrim"
+        className="fixed inset-0 z-[var(--z-index-scrim)] bg-surface-scrim opacity-scrim animate-fade-in"
         onClick={() => onOpenChange(false)}
         aria-hidden
       />

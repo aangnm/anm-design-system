@@ -31,7 +31,7 @@ export function Sidebar({ className, collapsed = false, brand, footer, children,
       <aside
         aria-label="Sidebar"
         className={cn(
-          'flex h-full flex-col gap-8px bg-surface-container px-16px py-20px transition-[width]',
+          'flex h-full flex-col gap-8px bg-surface-container px-16px py-20px transition-[width] duration-slow',
           collapsed ? 'w-[72px]' : 'w-[240px]',
           className,
         )}

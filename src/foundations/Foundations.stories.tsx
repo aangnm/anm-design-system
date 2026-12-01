@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import type { ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
+import { Button } from '../components/Button'
 import tokens from '../../tokens/figma-export.json'
 import usage from '../docs/token-usage.json'
 
@@ -255,11 +256,40 @@ export const RadiusAndElevation: Story = {
 }
 
 // ------------------------------------------------------------------ Motion
+const MOTION_USE: Record<string, [string, string]> = {
+  'duration/fast': ['default for every transition-*', 'Colour and opacity: hover, pressed, selected.'],
+  'duration/base': ['duration-base', 'Turning in place and arriving: chevrons, the Switch knob, menus, dialogs, toasts.'],
+  'duration/slow': ['duration-slow', 'Surfaces that travel: Drawer, Bottom Sheet, the Sidebar collapsing.'],
+  'easing/standard': ['ease-standard (default)', 'Movement within the screen: rotations, the Switch knob, the Sidebar width, colour fades.'],
+  'easing/emphasized': ['ease-emphasized', 'Arrivals: anything entering the screen. Starts fast, settles slowly.'],
+}
+
+const MOTION_RULES: [string, string, string][] = [
+  ['Enter only', 'animate-pop-in', 'Menus, popovers, tooltips and dialogs fade in and scale up from 98%. Closing is instant, so nothing waits on an animation to leave.'],
+  ['Travel', 'animate-slide-in-right · animate-slide-in-up', 'Drawer and Bottom Sheet slide in from their own edge on easing/emphasized; their scrim fades in (animate-fade-in). Toasts rise 4px (animate-rise-in).'],
+  ['Reduced motion', 'styles.css', 'One global rule: transitions and enter animations go instant and pulses stop after one pass. Spinners keep turning, at 1.5s, because they are the only sign work is still happening. Components never add motion-safe: themselves.'],
+  ['Never alone', '', 'Motion never carries meaning by itself: a state change also changes words, an icon or a shape.'],
+]
+
+function MotionDemo() {
+  const [run, setRun] = useState(0)
+  return (
+    <div className="flex flex-wrap items-center gap-16px rounded-lg border border-border-subtle bg-surface-container p-container-md">
+      <Button size="sm" variant="secondary" onClick={() => setRun((r) => r + 1)}>Replay</Button>
+      {(['animate-pop-in', 'animate-rise-in', 'animate-fade-in'] as const).map((a) => (
+        <div key={`${a}-${run}`} className={`${a} rounded-md bg-surface-container-high px-12px py-8px text-body-small text-text-primary shadow-md`}>
+          {a.replace('animate-', '')}
+        </div>
+      ))}
+    </div>
+  )
+}
+
 export const Motion: Story = {
   render: () => {
     const motion = collections.Motion.variables
     return (
-      <Page title="Motion" intro="Three durations and two easings. Transitions are for state changes (hover, open, theme); nothing moves on its own.">
+      <Page title="Motion" intro="Three durations, two easings and four rules. Motion here is quiet: things arrive, they do not leave, and reduced motion is honoured everywhere by one rule.">
         <Section title="Tokens">
           <div className="overflow-x-auto rounded-lg border border-border-subtle bg-surface-container" role="region" aria-label="Motion tokens" tabIndex={0}>
             <table className="w-full border-collapse">
@@ -267,20 +297,40 @@ export const Motion: Story = {
                 <tr className="border-b border-border-subtle">
                   <th className={th}>Token</th>
                   <th className={th}>Value</th>
-                  <th className={th}>CSS variable</th>
+                  <th className={th}>Utility</th>
+                  <th className={th}>Use it for</th>
                 </tr>
               </thead>
               <tbody>
                 {motion.map((v) => (
                   <tr key={v.name} className="border-b border-border-subtle last:border-b-0">
-                    <td className={td}><code>{v.name}</code></td>
+                    <td className={td}><code>{v.name}</code><br /><code className="text-text-secondary">var(--{css(v.name)})</code></td>
                     <td className={`${td} text-text-secondary`}>{String(v.valuesByMode.Value)}{v.name.startsWith('duration/') ? 'ms' : ''}</td>
-                    <td className={`${td} text-text-secondary`}><code>var(--{css(v.name)})</code></td>
+                    <td className={`${td} text-text-secondary`}><code>{MOTION_USE[v.name]?.[0]}</code></td>
+                    <td className={`${td} text-text-secondary`}>{MOTION_USE[v.name]?.[1]}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
+        </Section>
+        <Section title="Rules">
+          <div className="overflow-x-auto rounded-lg border border-border-subtle bg-surface-container" role="region" aria-label="Motion rules" tabIndex={0}>
+            <table className="w-full border-collapse">
+              <tbody>
+                {MOTION_RULES.map(([rule, util, text]) => (
+                  <tr key={rule} className="border-b border-border-subtle last:border-b-0">
+                    <td className={`${td} font-medium`}>{rule}</td>
+                    <td className={`${td} text-text-secondary`}>{util ? <code>{util}</code> : '—'}</td>
+                    <td className={`${td} text-text-secondary`}>{text}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </Section>
+        <Section title="Enter animations" note="Replay to see each one. With reduced motion on, they appear at once.">
+          <MotionDemo />
         </Section>
       </Page>
     )

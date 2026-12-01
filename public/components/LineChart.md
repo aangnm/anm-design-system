@@ -30,8 +30,10 @@ Hit area — not interactive (a labelled image). Point targets, if added, need a
 
 Hover — in code, hovering (or tapping on touch) shows a Chart Tooltip with the exact values; a crosshair snaps to the nearest point on lines and areas, and the hovered column is tinted on bars. Turn it off with tooltip={false}. Chart Tooltip on this page is the readout.
 
+State=Hover shows that readout, so the Figma variant and the code can be compared directly.
+
 ## Links
 
 - Storybook: https://aangnm.github.io/anm-design-system/?path=/docs/data-display-line-chart--docs
-- Figma: https://www.figma.com/design/OSexn3GQ7oIOo7X2sGVlSb/anm-Design-System?node-id=2308-71 (Line Chart, Data Display page)
+- Figma: https://www.figma.com/design/OSexn3GQ7oIOo7X2sGVlSb/anm-Design-System?node-id=2916-1980 (Line Chart, Data Display page)
 - Source: https://github.com/aangnm/anm-design-system/blob/main/src/components/LineChart/LineChart.tsx

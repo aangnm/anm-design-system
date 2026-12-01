@@ -1,6 +1,6 @@
 {
   "source": "Figma component descriptions, pulled by scripts/figma/pull-notes.js — do not edit by hand; fix the description in Figma and pull again.",
-  "pulledAt": "2026-12-01T20:19:16.522Z",
+  "pulledAt": "2026-12-01T23:13:43.000Z",
   "notes": {
     "Accordion": {
       "figma": "Accordion",
@@ -34,9 +34,9 @@
     },
     "AreaChart": {
       "figma": "Area Chart",
-      "nodeId": "2310:71",
+      "nodeId": "2916:2003",
       "page": "Data Display",
-      "description": "Area chart — magnitude/volume over time. Fills at ~18% opacity with a 2px line on top (chart/series-N). Best for 1–2 non-overlapping series or a stacked total; for 3+ crossing series use Line Chart.\n\nWhy — The area fill is bound to opacity/chart-fill rather than a hardcoded value, so the whole chart family shifts together if that reading changes. Best for one or two series — stacked areas hide the series behind them.\n\nHit area — not interactive (a labelled image). Point targets, if added, need at least 24 × 24. See Target size on the Accessibility page.\n\nHover — in code, hovering (or tapping on touch) shows a Chart Tooltip with the exact values; a crosshair snaps to the nearest point on lines and areas, and the hovered column is tinted on bars. Turn it off with tooltip={false}. Chart Tooltip on this page is the readout."
+      "description": "Area chart — magnitude/volume over time. Fills at ~18% opacity with a 2px line on top (chart/series-N). Best for 1–2 non-overlapping series or a stacked total; for 3+ crossing series use Line Chart.\n\nWhy — The area fill is bound to opacity/chart-fill rather than a hardcoded value, so the whole chart family shifts together if that reading changes. Best for one or two series — stacked areas hide the series behind them.\n\nHit area — not interactive (a labelled image). Point targets, if added, need at least 24 × 24. See Target size on the Accessibility page.\n\nHover — in code, hovering (or tapping on touch) shows a Chart Tooltip with the exact values; a crosshair snaps to the nearest point on lines and areas, and the hovered column is tinted on bars. Turn it off with tooltip={false}. Chart Tooltip on this page is the readout.\n\nState=Hover shows that readout, so the Figma variant and the code can be compared directly."
     },
     "AssistantMark": {
       "figma": "Chat Message",
@@ -64,9 +64,9 @@
     },
     "BarChart": {
       "figma": "Bar Chart",
-      "nodeId": "2132:11",
+      "nodeId": "2916:1955",
       "page": "Data Display",
-      "description": "Data-viz primitive for comparing values across categories. Bars flex to the available width on a fixed 12px gap; a y-axis with gridlines gives the scale, and Show values prints each value above its bar.\n\nWhy — Bar heights come from data, so in code this is generated rather than a static asset. The Figma component documents the chrome and spacing; the geometry is not a token and should not be traced from this file. The axis and value labels exist because a bar chart with no scale cannot be read: the axis shows the range, the labels give exact numbers without judging heights. Bars are capped at 36px wide and stay centred in equal slots, so a wider card adds space between bars instead of making them thicker. They use chart/series-1, not interactive/primary: data marks should carry less visual weight than the figures they show. Highlight latest (on by default) draws every week in muted grey except the newest, which keeps the data blue, so the eye lands on “now”; turn it off when every period matters equally. The context bars use icon/muted rather than a faded blue because graphics must keep 3:1 against the card, which a faded blue cannot.\n\nSample scale: 0–300 (USD thousands), bar height = value ÷ 300 × 150px.\n\nHit area — not interactive (a labelled image). Interactive bars would need 24 × 24 targets. See Target size on the Accessibility page.\n\nHover — in code, hovering (or tapping on touch) shows a Chart Tooltip with the exact values; a crosshair snaps to the nearest point on lines and areas, and the hovered column is tinted on bars. Turn it off with tooltip={false}. Chart Tooltip on this page is the readout."
+      "description": "Data-viz primitive for comparing values across categories. Bars flex to the available width on a fixed 12px gap; a y-axis with gridlines gives the scale, and Show values prints each value above its bar.\n\nWhy — Bar heights come from data, so in code this is generated rather than a static asset. The Figma component documents the chrome and spacing; the geometry is not a token and should not be traced from this file. The axis and value labels exist because a bar chart with no scale cannot be read: the axis shows the range, the labels give exact numbers without judging heights. Bars are capped at 36px wide and stay centred in equal slots, so a wider card adds space between bars instead of making them thicker. They use chart/series-1, not interactive/primary: data marks should carry less visual weight than the figures they show. Highlight latest (on by default) draws every week in muted grey except the newest, which keeps the data blue, so the eye lands on “now”; turn it off when every period matters equally. The context bars use icon/muted rather than a faded blue because graphics must keep 3:1 against the card, which a faded blue cannot.\n\nSample scale: 0–300 (USD thousands), bar height = value ÷ 300 × 150px.\n\nHit area — not interactive (a labelled image). Interactive bars would need 24 × 24 targets. See Target size on the Accessibility page.\n\nHover — in code, hovering (or tapping on touch) shows a Chart Tooltip with the exact values; a crosshair snaps to the nearest point on lines and areas, and the hovered column is tinted on bars. Turn it off with tooltip={false}. Chart Tooltip on this page is the readout.\n\nState=Hover shows that readout, so the Figma variant and the code can be compared directly."
     },
     "BenchmarkTable": {
       "figma": "Benchmark Table",
@@ -346,9 +346,9 @@
     },
     "LineChart": {
       "figma": "Line Chart",
-      "nodeId": "2308:71",
+      "nodeId": "2916:1980",
       "page": "Data Display",
-      "description": "Line Chart — trend over time for 1–8 series (chart/series-N in fixed order). 2px lines, end markers with a 2px surface ring, recessive gridlines/axes, legend always present. Sample series are illustrative.\n\nWhy — Series colours are used in fixed order (chart/series-1 upward) so the same series keeps its colour across every chart in a product. The Conversion/Retention/Churn sample data is illustrative only. The axis is embedded chrome here, not a standalone component.\n\nHit area — not interactive (a labelled image). Point targets, if added, need at least 24 × 24. See Target size on the Accessibility page.\n\nHover — in code, hovering (or tapping on touch) shows a Chart Tooltip with the exact values; a crosshair snaps to the nearest point on lines and areas, and the hovered column is tinted on bars. Turn it off with tooltip={false}. Chart Tooltip on this page is the readout."
+      "description": "Line Chart — trend over time for 1–8 series (chart/series-N in fixed order). 2px lines, end markers with a 2px surface ring, recessive gridlines/axes, legend always present. Sample series are illustrative.\n\nWhy — Series colours are used in fixed order (chart/series-1 upward) so the same series keeps its colour across every chart in a product. The Conversion/Retention/Churn sample data is illustrative only. The axis is embedded chrome here, not a standalone component.\n\nHit area — not interactive (a labelled image). Point targets, if added, need at least 24 × 24. See Target size on the Accessibility page.\n\nHover — in code, hovering (or tapping on touch) shows a Chart Tooltip with the exact values; a crosshair snaps to the nearest point on lines and areas, and the hovered column is tinted on bars. Turn it off with tooltip={false}. Chart Tooltip on this page is the readout.\n\nState=Hover shows that readout, so the Figma variant and the code can be compared directly."
     },
     "Link": {
       "figma": "Link",
@@ -480,7 +480,7 @@
       "figma": "Resizable Panels",
       "nodeId": "2828:1521",
       "page": "Data Display",
-      "description": "Two or more panels side by side (or stacked) with a handle between each pair that drags to resize — a chart beside its table, a list beside its detail, an AI chat beside the canvas it works on.\n\nWhy — dashboards are read differently by different people, so the split should be theirs to set, inside limits the layout can survive (minSizes in code). The handle is a 1px border/subtle line, the same weight as a card edge, so a resizable layout looks like a normal one until it is touched; hover and drag raise it to border/emphasis. Show grip adds a grip for layouts where the affordance must be obvious (a first-run dashboard, touch screens).\n\nAccessibility — each handle is a focusable separator with its panel's size as its value. Arrow keys move it 2% (Shift: 10%), Home / End go to the limits, Enter or a double click resets the default split, so dragging is never the only way.\n\nHit area — the line is 1px but its hit area is 17px (25px on touch), centred on the line."
+      "description": "Two or more panels side by side (or stacked) with a handle between each pair that drags to resize — a chart beside its table, a list beside its detail, an AI chat beside the canvas it works on.\n\nWhy — dashboards are read differently by different people, so the split should be theirs to set, inside limits the layout can survive (minSizes in code). The handle is a 1px border/subtle line, the same weight as a card edge, so a resizable layout looks like a normal one until it is touched; hover and drag raise it to border/emphasis. Show grip adds a grip for layouts where the affordance must be obvious (a first-run dashboard, touch screens).\n\nAccessibility — each handle is a focusable separator with its panel's size as its value. Arrow keys move it 2% (Shift: 10%), Home / End go to the limits, Enter or a double click resets the default split, so dragging is never the only way.\n\nHit area — the line is 1px but its hit area is 17px (25px on touch), centred on the line.\n\nNarrow screens — below 640px of container width (stackBelow in code) the panels stack at their natural height and the handles hide. A side-by-side split narrower than that leaves both panels too thin to read, and dragging a 17px handle is fiddly on a phone."
     },
     "RunCard": {
       "figma": "Run Card",
