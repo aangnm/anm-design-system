@@ -1,0 +1,40 @@
+# ApprovalRequest
+
+> A decision an agent can’t make alone: what it wants to do, how risky it is and the facts to check, then Deny, Always allow or Allow once. Once answered, the buttons give way to the outcome.
+
+## Import
+
+```tsx
+import { ApprovalRequest } from '@anm/design-system'
+import '@anm/design-system/styles.css' // once, at the app root
+```
+
+## Props
+
+| Prop | Type | Required | Description |
+|---|---|---|---|
+| `title` | `string` | yes | What the agent wants to do: "Refund 3 invoices". |
+| `overline` | `string` | no | Which agent, and where: "Billing agent · Account 4021". |
+| `description` | `string` | no | One line of context. |
+| `risk` | `'low' \| 'high'` | no | `high` turns the Tag red, shows `warning` and hides Always allow. |
+| `warning` | `string` | no | What can't be undone, shown with high risk: "Deleted reports can't be recovered." |
+| `details` | `ApprovalDetail[]` | no | The facts to read before deciding, as label and value rows. |
+| `expiry` | `string` | no | Shown with a timer while pending: "Expires in 9 min". |
+| `allowAlways` | `boolean` | no | Offer Always allow (low risk only). Default true. |
+| `status` | `ApprovalStatus` | no | Controlled status. Leave unset to let the card track the decision itself. |
+| `defaultStatus` | `ApprovalStatus` | no |  |
+| `decidedAt` | `string` | no | When the decision was made, shown after the outcome: "9:44 AM". |
+| `onApprove` | `(scope: 'once' \| 'always') => void` | no | Called with the scope the person chose. |
+| `onDeny` | `() => void` | no |  |
+| `icon` | `ReactNode` | no | Replaces the shield in the app tile. |
+| `className` | `string` | no |  |
+
+## Design notes (from Figma)
+
+Why — Tool Call’s Approval state is for one step inside a running thread; this card is for a consequential action that needs reading first (an amount, an account, what can’t be undone), often asked outside the chat: an inbox, a notification, a queue. Risk is stated in words on a Tag, not by colour alone. High risk adds the warning line and drops Always allow, so an irreversible action is approved one at a time. Deny is never the Primary, and the outcome replaces the buttons in place, so the record stays where the question was.
+
+## Links
+
+- Storybook: https://aangnm.github.io/anm-design-system/?path=/docs/ai-approval-request--docs
+- Figma: https://www.figma.com/design/OSexn3GQ7oIOo7X2sGVlSb/anm-Design-System?node-id=2905-539 (Approval Request, AI page)
+- Source: https://github.com/aangnm/anm-design-system/blob/main/src/components/ApprovalRequest/ApprovalRequest.tsx

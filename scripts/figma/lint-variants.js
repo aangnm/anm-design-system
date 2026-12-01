@@ -22,6 +22,9 @@ const VARIANT_AXES = {
     'Selected', 'Done', 'Counted', 'Filled',
     // AI elements (v1.4): a message streams, reasoning thinks, a tool call runs or waits for approval.
     'Streaming', 'Thinking', 'Running', 'Approval',
+    // Agent elements (v1.8): a step waits, a run stops, a request is allowed or
+    // denied, a clarifying question is answered.
+    'Pending', 'Stopped', 'Allowed', 'Denied', 'Answered',
   ],
   Value: ['Unchecked', 'Checked', 'Indeterminate', 'Unselected', 'Selected', 'Off', 'On'],
   Color: ['Neutral', 'Info', 'Success', 'Warning', 'Error'],
@@ -36,6 +39,10 @@ const VARIANT_AXES = {
   Surface: ['Dark', 'Light'],
   Density: ['Comfortable', 'Compact'],
   Texture: ['Solid', 'Pattern'],
+  // How much an agent action can break (Approval Request, v1.8).
+  Risk: ['Low', 'High'],
+  // How full a context window is (Context Meter, v1.8).
+  Level: ['Normal', 'High', 'Full'],
   // Numeric axes: any non-negative integer, listed in ascending order.
   Depth: 'numeric',
   Filled: 'numeric',
@@ -54,7 +61,7 @@ const BOOLEAN_OK = /^(Show [a-z][a-z ]*|Leading icon|Trailing icon|Dismissible|E
 // slots inside a composite may be qualified: "Icon · Resumen".
 const NOUN_OK = /^[A-Z][a-z]+( [a-z]+)*( · [A-ZÁÉÍÓÚÑ][\wáéíóúñ ]*)?$/
 
-const COMPONENT_PAGES = ['Core', 'Navigation', 'Data Display', 'Feedback & Overlays', 'Product Patterns', 'Logo & Brand', 'Iconography']
+const COMPONENT_PAGES = ['Core', 'Navigation', 'Data Display', 'Feedback & Overlays', 'AI', 'Product Patterns', 'Logo & Brand', 'Iconography']
 
 // ---------------------------------------------------------------------------
 const findings = []

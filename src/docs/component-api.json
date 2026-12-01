@@ -145,6 +145,105 @@
     ]
   },
   {
+    "name": "ApprovalRequest",
+    "dir": "ApprovalRequest",
+    "file": "src/components/ApprovalRequest/ApprovalRequest.tsx",
+    "import": "import { ApprovalRequest } from '@anm/design-system'",
+    "extends": [],
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "required": true,
+        "description": "What the agent wants to do: \"Refund 3 invoices\"."
+      },
+      {
+        "name": "overline",
+        "type": "string",
+        "required": false,
+        "description": "Which agent, and where: \"Billing agent · Account 4021\"."
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "required": false,
+        "description": "One line of context."
+      },
+      {
+        "name": "risk",
+        "type": "'low' | 'high'",
+        "required": false,
+        "description": "`high` turns the Tag red, shows `warning` and hides Always allow."
+      },
+      {
+        "name": "warning",
+        "type": "string",
+        "required": false,
+        "description": "What can't be undone, shown with high risk: \"Deleted reports can't be recovered.\""
+      },
+      {
+        "name": "details",
+        "type": "ApprovalDetail[]",
+        "required": false,
+        "description": "The facts to read before deciding, as label and value rows."
+      },
+      {
+        "name": "expiry",
+        "type": "string",
+        "required": false,
+        "description": "Shown with a timer while pending: \"Expires in 9 min\"."
+      },
+      {
+        "name": "allowAlways",
+        "type": "boolean",
+        "required": false,
+        "description": "Offer Always allow (low risk only). Default true."
+      },
+      {
+        "name": "status",
+        "type": "ApprovalStatus",
+        "required": false,
+        "description": "Controlled status. Leave unset to let the card track the decision itself."
+      },
+      {
+        "name": "defaultStatus",
+        "type": "ApprovalStatus",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "decidedAt",
+        "type": "string",
+        "required": false,
+        "description": "When the decision was made, shown after the outcome: \"9:44 AM\"."
+      },
+      {
+        "name": "onApprove",
+        "type": "(scope: 'once' | 'always') => void",
+        "required": false,
+        "description": "Called with the scope the person chose."
+      },
+      {
+        "name": "onDeny",
+        "type": "() => void",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "icon",
+        "type": "ReactNode",
+        "required": false,
+        "description": "Replaces the shield in the app tile."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": ""
+      }
+    ]
+  },
+  {
     "name": "AreaChart",
     "dir": "AreaChart",
     "file": "src/components/AreaChart/AreaChart.tsx",
@@ -800,6 +899,87 @@
     ]
   },
   {
+    "name": "ClarifyingQuestion",
+    "dir": "ClarifyingQuestion",
+    "file": "src/components/ClarifyingQuestion/ClarifyingQuestion.tsx",
+    "import": "import { ClarifyingQuestion } from '@anm/design-system'",
+    "extends": [],
+    "props": [
+      {
+        "name": "question",
+        "type": "string",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "context",
+        "type": "string",
+        "required": false,
+        "description": "Why the agent is asking: what is ambiguous."
+      },
+      {
+        "name": "overline",
+        "type": "string",
+        "required": false,
+        "description": "Above the question. Default \"Agent needs an answer\"."
+      },
+      {
+        "name": "options",
+        "type": "ClarifyingOption[]",
+        "required": true,
+        "description": "Up to four ready-made answers, picked with keys 1–4."
+      },
+      {
+        "name": "allowOther",
+        "type": "boolean",
+        "required": false,
+        "description": "Show the field for another answer. Default true."
+      },
+      {
+        "name": "otherPlaceholder",
+        "type": "string",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "answer",
+        "type": "ClarifyingAnswer | null",
+        "required": false,
+        "description": "Controlled answer. `null` keeps the question open."
+      },
+      {
+        "name": "defaultAnswer",
+        "type": "ClarifyingAnswer | null",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "onAnswer",
+        "type": "(answer: ClarifyingAnswer) => void",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "onSkip",
+        "type": "() => void",
+        "required": false,
+        "description": "Shows Skip."
+      },
+      {
+        "name": "answeredNote",
+        "type": "string",
+        "required": false,
+        "description": "Under the answer once given: \"Answered by Laura Romero · 9:44 AM\"."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": ""
+      }
+    ]
+  },
+  {
     "name": "Combobox",
     "dir": "Combobox",
     "file": "src/components/Combobox/Combobox.tsx",
@@ -986,6 +1166,35 @@
         "type": "string",
         "required": false,
         "description": ""
+      }
+    ]
+  },
+  {
+    "name": "ContextMeter",
+    "dir": "ContextMeter",
+    "file": "src/components/ContextMeter/ContextMeter.tsx",
+    "import": "import { ContextMeter } from '@anm/design-system'",
+    "extends": [
+      "Omit<HTMLAttributes<HTMLDivElement>, 'children'>"
+    ],
+    "props": [
+      {
+        "name": "used",
+        "type": "number",
+        "required": true,
+        "description": "Tokens used so far."
+      },
+      {
+        "name": "limit",
+        "type": "number",
+        "required": true,
+        "description": "The model's context window, in tokens."
+      },
+      {
+        "name": "showLabel",
+        "type": "boolean",
+        "required": false,
+        "description": "Show \"38% of context\" next to the ring. Default true."
       }
     ]
   },
@@ -2974,6 +3183,75 @@
         "type": "number",
         "required": false,
         "description": "Container width (px) below which panels stack and handles hide; 0 never stacks. Default 640."
+      }
+    ]
+  },
+  {
+    "name": "RunCard",
+    "dir": "RunCard",
+    "file": "src/components/RunCard/RunCard.tsx",
+    "import": "import { RunCard } from '@anm/design-system'",
+    "extends": [],
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "required": true,
+        "description": "The task: \"Build the May sales report\"."
+      },
+      {
+        "name": "overline",
+        "type": "string",
+        "required": false,
+        "description": "Which agent and run: \"Sales agent · Run 482\"."
+      },
+      {
+        "name": "status",
+        "type": "RunStatus",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "steps",
+        "type": "RunStep[]",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "summary",
+        "type": "string",
+        "required": false,
+        "description": "The line under the title. Defaults to \"Step 3 of 5\" while running and \"5 steps\" when done."
+      },
+      {
+        "name": "meta",
+        "type": "ReactNode",
+        "required": false,
+        "description": "Left of the footer: \"Started 9:42 AM\"."
+      },
+      {
+        "name": "onStop",
+        "type": "() => void",
+        "required": false,
+        "description": "Shows Stop while running."
+      },
+      {
+        "name": "onRetry",
+        "type": "() => void",
+        "required": false,
+        "description": "Shows Retry after an error."
+      },
+      {
+        "name": "action",
+        "type": "ReactNode",
+        "required": false,
+        "description": "Your own footer action, e.g. an Open report button when done."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": ""
       }
     ]
   },

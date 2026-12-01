@@ -534,3 +534,14 @@ Audited against the Material 3 Design Kit; the agreed items are on the Roadmap. 
     - Text that is not a Figma property is described as text, not as a property.
     - Citation's source link is labelled Sources.tsx.
   - **Mappings added:** Breadcrumb Depth, Segmented Control Active, Stepper Value, List Row's Show subtitle / Show icon, Progress Value / Label, Chart Texture Series, Resizable Panels `stackBelow`, and Chat Message `initials` / `name` / `time`.
+
+## v1.8 — Agent elements: approvals, runs, clarifying questions, context
+Phase 1 of the plan from the 2026-12 UI Stacks comparison. Six component sets on the AI page, in both theme sections, each with a "Why —" note and a Code handoff row.
+- **Approval Request** (Risk Low / High × State Pending / Allowed / Denied): the action, an app tile, risk on a Tag, a description, label/value details on surface/container-high, an expiry and Deny / Always allow / Allow once. High risk adds a warning line in text/error and drops Always allow. Allowed and Denied replace the buttons with the outcome.
+  - It is not a second Tool Call approval: that one is a step inside a running thread; this one is for a consequential action that needs reading first, often asked outside the chat.
+- **Run Card** (State Running / Done / Error / Stopped) built from a new **Run Step** sub-component (State Done / Running / Pending / Error; Label, Detail, Call and Duration text properties; Show detail, Show call and Show connector booleans). The step rail joins steps the way Timeline joins events. Stop is a Secondary while running; Retry after an error.
+- **Clarifying Question** (State Open / Answered) built from a new **Answer Option** sub-component (State Default / Hover / Focus / Selected, with an exposed Kbd for the key). Up to four numbered answers, the Input for another answer, Skip and Continue. Selected adds a check and a stronger border, not only a tint.
+- **Context Meter** (Level Normal / High / Full): a 16px ring and "38% of context". High from 80% in warning, Full from 95% in error; Show label boolean.
+- **Lint:** `scripts/figma/lint-variants.js` now covers the AI page (it was missing from the page list) and knows the new options: State Pending / Stopped / Allowed / Denied / Answered, and the Risk and Level axes. Run Step's boolean is "Show connector". 1,625 components, no findings.
+- **Notes pull:** `scripts/figma/pull-notes.js` now gives every export listed in a Code handoff row its component's note, so sub-exports such as `AccordionItem` and `Tab` keep theirs. Sub-component rows (Run Step → `RunCard`) don't overwrite the parent's note.
+- **Roadmap:** Phase 1 is removed from "Next in detail"; three phases remain.

@@ -28,6 +28,10 @@ import { Stat } from '@/components/Stat'
 import { Suggestions } from '@/components/Suggestions'
 import { Tag } from '@/components/Tag'
 import { ToolCall } from '@/components/ToolCall'
+import { ApprovalRequest } from '@/components/ApprovalRequest'
+import { ClarifyingQuestion } from '@/components/ClarifyingQuestion'
+import { ContextMeter } from '@/components/ContextMeter'
+import { RunCard } from '@/components/RunCard'
 import { WithSidebar } from './shell'
 
 // Blocks (Figma Templates page, v1.5): three complete screens assembled only
@@ -243,7 +247,66 @@ function WorkspaceBlock() {
                     one-off in the draft.
                   </p>
                 </ChatMessage>
-                <ChatMessage from="assistant" name="Assistant" time="2:16 PM" before={<ToolCall title="Share the draft with the leadership group" tool="docs.share" status="approval" approvalMessage="This shares “May review” with 6 people in Leadership. They will get an email." onApprove={() => {}} onDeny={() => {}} />} />
+                <ChatMessage
+                  from="assistant"
+                  name="Assistant"
+                  time="2:16 PM"
+                  before={
+                    <ClarifyingQuestion
+                      overline="Assistant needs an answer"
+                      question="Which May total should the review use?"
+                      context="Sales and Billing disagree by $1,284.50 for Account 4021. Billing still counts the duplicate charges."
+                      options={[
+                        { label: 'Use the Billing total', hint: '$129,734.50, duplicate charges included' },
+                        { label: 'Use the Sales total', hint: '$128,450.00, duplicate charges removed' },
+                      ]}
+                      defaultAnswer={{ index: 1, text: 'Use the Sales total' }}
+                      answeredNote="Answered by Laura Romero · 2:16 PM"
+                      onSkip={() => {}}
+                    />
+                  }
+                />
+                <ChatMessage
+                  from="assistant"
+                  name="Assistant"
+                  time="2:17 PM"
+                  before={
+                    <RunCard
+                      overline="Assistant · Run 482"
+                      title="Draft the May review"
+                      status="running"
+                      meta="Started 2:16 PM"
+                      onStop={() => {}}
+                      steps={[
+                        { label: 'Query sales by account', status: 'done', call: 'sales.query(period: "2026-05")', duration: '2.4s' },
+                        { label: 'Compare with April', status: 'done', call: 'sales.compare(base: "2026-04")', duration: '1.8s' },
+                        { label: 'Write the summary', status: 'running', detail: 'Writing the growth section', duration: '0.6s' },
+                        { label: 'Chart revenue by month', status: 'pending' },
+                      ]}
+                    />
+                  }
+                />
+                <ChatMessage
+                  from="assistant"
+                  name="Assistant"
+                  time="2:18 PM"
+                  before={
+                    <ApprovalRequest
+                      overline="Assistant · Docs"
+                      title="Share the draft with Leadership"
+                      description="Shares “May review” with 6 people. Each gets an email with a link."
+                      allowAlways={false}
+                      expiry="Expires in 15 min"
+                      details={[
+                        { label: 'Tool', value: 'docs.share', mono: true },
+                        { label: 'Document', value: 'May review' },
+                        { label: 'People', value: '6 in Leadership' },
+                        { label: 'Access', value: 'Can comment' },
+                      ]}
+                      decidedAt="2:18 PM"
+                    />
+                  }
+                />
               </ChatThread>
             </div>
           </ScrollArea>
@@ -266,6 +329,7 @@ function WorkspaceBlock() {
                       { value: 'deep', label: 'Deep reasoning', description: 'Slower; for multi-step questions.', tags: ['Reasoning'] },
                     ]}
                   />
+                  <ContextMeter used={48640} limit={128000} />
                 </>
               }
             />

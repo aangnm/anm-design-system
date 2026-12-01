@@ -2,7 +2,7 @@
 
 > A design system for building products in Figma or in code, by hand or with AI agents, with a dedicated set for analytics dashboards. Package: @anm/design-system. Figma is the source of truth; each component below links to its full page (import, props, design notes).
 
-The anm design system is for building products: by hand in Figma, by hand in code, or with **AI agents** prototyping in either. All three draw on the same components and tokens. Two sets get extra depth: **analytics dashboards** (charts, the Data Table, filters, date ranges, KPIs) and **AI elements** (chat, prompt input, reasoning, tool calls, sources). This page is the short version of the rules, for designers, engineers and agents alike; every component's docs page adds its own **Design notes** from Figma (the "Why —" behind it).
+The anm design system is for building products: by hand in Figma, by hand in code, or with **AI agents** prototyping in either. All three draw on the same components and tokens. Two sets get extra depth: **analytics dashboards** (charts, the Data Table, filters, date ranges, KPIs) and **AI elements** (chat, prompt input, reasoning, tool calls, sources, and agent runs, approvals and clarifying questions). This page is the short version of the rules, for designers, engineers and agents alike; every component's docs page adds its own **Design notes** from Figma (the "Why —" behind it).
 
 Machine-readable index: [`/llms.txt`](./llms.txt) lists every component with its import and design notes in one plain-text file.
 
@@ -49,7 +49,9 @@ Two attributes on any ancestor switch the whole subtree:
 
 - The person's turn is a right-aligned bubble; the assistant's answer is full-width text marked with Sparkles, never a face.
 - Agent copy: say what happened in plain words, offer the next step (Retry), no error codes or stack traces, status in short present tense ("Thinking…", "Searching 3 sources…").
-- Actions with side effects stop at a Tool Call approval: say what will happen; Deny is never the Primary.
+- Actions with side effects stop at a Tool Call approval: say what will happen; Deny is never the Primary. A consequential action that needs reading first (an amount, an account, what can't be undone) gets an Approval Request, with its risk in words; high risk drops Always allow.
+- When an instruction is ambiguous, ask with a Clarifying Question instead of guessing: say what is ambiguous, offer up to four ready-made answers, and keep Skip.
+- A long task shows as a Run Card: the plan up front, each step's status in words, and Stop one click away.
 - Every factual claim can carry a Citation; Sources fold under the answer. Suggestions are full questions in the person's voice, three or four at most.
 
 ## Copy
@@ -74,16 +76,21 @@ Every story runs as a test in CI with axe. To pass:
 
 ### AI
 
+- [ApprovalRequest](https://aangnm.github.io/anm-design-system/components/ApprovalRequest.md): A decision an agent can’t make alone: what it wants to do, how risky it is and the facts to check, then Deny, Always allow or Allow once. Once answered, the buttons give way to the outcome.
 - [ChatMessage](https://aangnm.github.io/anm-design-system/components/ChatMessage.md): One turn in a conversation with an agent: the person's message, or the assistant's answer as it streams in. In code, Chat Thread is the log that holds them.
+- [ClarifyingQuestion](https://aangnm.github.io/anm-design-system/components/ClarifyingQuestion.md): The agent stops to ask before it guesses: the question, the context that made it ask, up to four numbered answers and a field for another one. Once answered, it folds to the choice and who made it.
+- [ContextMeter](https://aangnm.github.io/anm-design-system/components/ContextMeter.md): How much of the model’s context window a conversation has used: a small ring and the percentage, for the foot of Prompt Input or a chat header. The exact token counts are in its tooltip.
 - [ModelSelector](https://aangnm.github.io/anm-design-system/components/ModelSelector.md): A compact control in the Prompt Input toolbar that picks which model answers, named by what it is good at, with one line on the trade-off.
 - [PromptInput](https://aangnm.github.io/anm-design-system/components/PromptInput.md): Where a person writes to an agent: a text area that grows with the message, a send button, and a toolbar for attachments and the Model Selector.
 - [Reasoning](https://aangnm.github.io/anm-design-system/components/Reasoning.md): The agent's thinking as a quiet disclosure above its answer: open while it thinks, folded to one line ("Thought for 12 seconds") once the answer starts.
+- [RunCard](https://aangnm.github.io/anm-design-system/components/RunCard.md): An agent run while it happens and after: the task, its status in words, each step with its own status and timing, and the one action that fits the moment (Stop while running, Retry after a failure).
 - [Sources](https://aangnm.github.io/anm-design-system/components/Sources.md): Where an answer came from: a folded list under the answer ("4 sources"), with Citation as the numbered marker inside the text.
 - [Suggestions](https://aangnm.github.io/anm-design-system/components/Suggestions.md): Prompt starters and follow-ups as a row of pills — on an empty chat, or under an answer.
 - [ToolCall](https://aangnm.github.io/anm-design-system/components/ToolCall.md): One action the agent takes — querying data, sending an email, creating a record — with its status, and the input and output one click away. State=Approval asks the person to approve or deny first.
 
 ### Core
 
+- [Accordion](https://aangnm.github.io/anm-design-system/components/Accordion.md): Disclosure row for grouped content: a header (title + chevron) that reveals a body on expand. State=Collapsed/Expanded. Stack several with a shared bottom hairline for a list of sections — no separate container component, same relationship as Menu Item to Menu.
 - [AccordionItem](https://aangnm.github.io/anm-design-system/components/AccordionItem.md): Disclosure row for grouped content: a header (title + chevron) that reveals a body on expand. State=Collapsed/Expanded. Stack several with a shared bottom hairline for a list of sections — no separate container component, same relationship as Menu Item to Menu.
 - [Avatar](https://aangnm.github.io/anm-design-system/components/Avatar.md): User/entity representation with initials. Size for context; Status shows presence (Online/Offline).
 - [Badge](https://aangnm.github.io/anm-design-system/components/Badge.md): Small count or status indicator (e.g. notification counts), in solid semantic colors.
@@ -129,6 +136,8 @@ Every story runs as a test in CI with axe. To pass:
 - [AreaChart](https://aangnm.github.io/anm-design-system/components/AreaChart.md): Area chart — magnitude/volume over time. Fills at ~18% opacity with a 2px line on top (chart/series-N). Best for 1–2 non-overlapping series or a stacked total; for 3+ crossing series use Line Chart.
 - [BarChart](https://aangnm.github.io/anm-design-system/components/BarChart.md): Data-viz primitive for comparing values across categories. Bars flex to the available width on a fixed 12px gap; a y-axis with gridlines gives the scale, and Show values prints each value above its bar.
 - [Card](https://aangnm.github.io/anm-design-system/components/Card.md): Generic surface for grouping related content.
+- [CardDescription](https://aangnm.github.io/anm-design-system/components/CardDescription.md): Generic surface for grouping related content.
+- [CardTitle](https://aangnm.github.io/anm-design-system/components/CardTitle.md): Generic surface for grouping related content.
 - [ChartTooltip](https://aangnm.github.io/anm-design-system/components/ChartTooltip.md): Crosshair/hover readout for line & area charts. Header = x value; one row per series (color dot + label + value). surface/container-high + shadow-md; values wear text/primary, tabular.
 - [DataTable](https://aangnm.github.io/anm-design-system/components/DataTable.md): A full analytics table: toolbar (search, faceted filters, Columns menu, actions), sortable and selectable rows, and a footer with the row count and Pagination. Built from Search, Faceted Filter, Button, Icon Button, Checkbox, Tag and Pagination instances.
 - [DetailedLineChart](https://aangnm.github.io/anm-design-system/components/DetailedLineChart.md): Detailed line chart for analysis: several series plus the context that explains them. Target line (Target 0.80), optimal range band, forecast zone (dashed lines, open end markers, shaded and labelled Forecast), event markers (Campaign, Launch) and, in State=Hover, a crosshair that snaps to the nearest x with the series values in a Chart Tooltip. State=Default/Hover.
@@ -170,20 +179,14 @@ Every story runs as a test in CI with axe. To pass:
 - [Menu](https://aangnm.github.io/anm-design-system/components/Menu.md): Elevated list of actions or options. Compose from Menu Item.
 - [MenuItem](https://aangnm.github.io/anm-design-system/components/MenuItem.md): A single row within a Menu — icon + label, with Default/Hover/Disabled states.
 - [Navbar](https://aangnm.github.io/anm-design-system/components/Navbar.md): Top application bar: brand/logo, primary nav links, and actions (search, avatar).
+- [NavbarLink](https://aangnm.github.io/anm-design-system/components/NavbarLink.md): Top application bar: brand/logo, primary nav links, and actions (search, avatar).
 - [Pagination](https://aangnm.github.io/anm-design-system/components/Pagination.md): Navigate paged data sets; the active page is filled.
 - [Sidebar](https://aangnm.github.io/anm-design-system/components/Sidebar.md): Primary side navigation: the workspace name at top, as text (no logo), nav items, and a user-menu profile at the bottom.
+- [SidebarBrand](https://aangnm.github.io/anm-design-system/components/SidebarBrand.md): Primary side navigation: the workspace name at top, as text (no logo), nav items, and a user-menu profile at the bottom.
+- [SidebarItem](https://aangnm.github.io/anm-design-system/components/SidebarItem.md): Primary side navigation: the workspace name at top, as text (no logo), nav items, and a user-menu profile at the bottom.
 - [Tab](https://aangnm.github.io/anm-design-system/components/Tab.md): Switch between peer views in the same context. The active tab shows the primary underline indicator.
+- [Tabs](https://aangnm.github.io/anm-design-system/components/Tabs.md): Switch between peer views in the same context. The active tab shows the primary underline indicator.
 - [Topbar](https://aangnm.github.io/anm-design-system/components/Topbar.md): Alternate top bar: breadcrumbs (left), Date Indicator (center), and actions incl. search + alerts (right).
-
-### Other
-
-- [Accordion](https://aangnm.github.io/anm-design-system/components/Accordion.md): 
-- [CardDescription](https://aangnm.github.io/anm-design-system/components/CardDescription.md): 
-- [CardTitle](https://aangnm.github.io/anm-design-system/components/CardTitle.md): 
-- [NavbarLink](https://aangnm.github.io/anm-design-system/components/NavbarLink.md): 
-- [SidebarBrand](https://aangnm.github.io/anm-design-system/components/SidebarBrand.md): 
-- [SidebarItem](https://aangnm.github.io/anm-design-system/components/SidebarItem.md): 
-- [Tabs](https://aangnm.github.io/anm-design-system/components/Tabs.md): 
 
 ### Product Patterns
 

@@ -21,12 +21,20 @@ for (const page of figma.root.children) {
   const owners = page.findAllWithCriteria({ types: ['COMPONENT_SET', 'COMPONENT'] }).filter((c) => c.type === 'COMPONENT_SET' || c.parent.type !== 'COMPONENT_SET')
   for (const spec of specs) {
     const md = (await figma.spec.getContent({ specNodeId: spec.id })).markdown
-    // | [Figma name](…node-id=1-2) | `ReactExport` | [File.tsx](…) |
-    for (const m of md.matchAll(/^\| \[([^\]]+)\]\([^)]*node-id=(\d+)-(\d+)\) \| `([A-Za-z]+)`/gm)) {
-      const [, figmaName, a, b, react] = m
+    // | [Figma name](…node-id=1-2) | `ReactExport`, `SubExport` | [File.tsx](…) |
+    // Every export listed in the row gets the note. A sub-component row
+    // (Run Step → `RunCard`) maps to its parent's export; the parent's row
+    // comes first and keeps its note.
+    for (const m of md.matchAll(/^\| \[([^\]]+)\]\([^)]*node-id=(\d+)-(\d+)\) \| ([^|]+)\|/gm)) {
+      const [, figmaName, a, b, cell] = m
+      // A parenthesis names a prop, not an export: `RunCard` (`steps`).
+      const exports = [...cell.replace(/\([^)]*\)/g, '').matchAll(/`([A-Za-z]+)`/g)].map((e) => e[1])
       const node = owners.find((o) => o.id === `${a}:${b}`) || owners.find((o) => o.name === figmaName)
       if (!node || !node.description) { missing.push(figmaName); continue }
-      notes[react] = { figma: figmaName, nodeId: node.id, page: page.name, description: decode(node.description) }
+      for (const react of exports) {
+        if (notes[react]) continue
+        notes[react] = { figma: figmaName, nodeId: node.id, page: page.name, description: decode(node.description) }
+      }
     }
   }
 }

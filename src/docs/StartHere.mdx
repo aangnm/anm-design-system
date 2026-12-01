@@ -4,7 +4,7 @@ import { Meta } from '@storybook/addon-docs/blocks'
 
 # Start here
 
-The anm design system is for building products: by hand in Figma, by hand in code, or with **AI agents** prototyping in either. All three draw on the same components and tokens. Two sets get extra depth: **analytics dashboards** (charts, the Data Table, filters, date ranges, KPIs) and **AI elements** (chat, prompt input, reasoning, tool calls, sources). This page is the short version of the rules, for designers, engineers and agents alike; every component's docs page adds its own **Design notes** from Figma (the "Why —" behind it).
+The anm design system is for building products: by hand in Figma, by hand in code, or with **AI agents** prototyping in either. All three draw on the same components and tokens. Two sets get extra depth: **analytics dashboards** (charts, the Data Table, filters, date ranges, KPIs) and **AI elements** (chat, prompt input, reasoning, tool calls, sources, and agent runs, approvals and clarifying questions). This page is the short version of the rules, for designers, engineers and agents alike; every component's docs page adds its own **Design notes** from Figma (the "Why —" behind it).
 
 Machine-readable index: [`/llms.txt`](./llms.txt) lists every component with its import and design notes in one plain-text file.
 
@@ -51,7 +51,9 @@ Two attributes on any ancestor switch the whole subtree:
 
 - The person's turn is a right-aligned bubble; the assistant's answer is full-width text marked with Sparkles, never a face.
 - Agent copy: say what happened in plain words, offer the next step (Retry), no error codes or stack traces, status in short present tense ("Thinking…", "Searching 3 sources…").
-- Actions with side effects stop at a Tool Call approval: say what will happen; Deny is never the Primary.
+- Actions with side effects stop at a Tool Call approval: say what will happen; Deny is never the Primary. A consequential action that needs reading first (an amount, an account, what can't be undone) gets an Approval Request, with its risk in words; high risk drops Always allow.
+- When an instruction is ambiguous, ask with a Clarifying Question instead of guessing: say what is ambiguous, offer up to four ready-made answers, and keep Skip.
+- A long task shows as a Run Card: the plan up front, each step's status in words, and Stop one click away.
 - Every factual claim can carry a Citation; Sources fold under the answer. Suggestions are full questions in the person's voice, three or four at most.
 
 ## Copy

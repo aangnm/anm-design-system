@@ -1,7 +1,13 @@
 {
   "source": "Figma component descriptions, pulled by scripts/figma/pull-notes.js — do not edit by hand; fix the description in Figma and pull again.",
-  "pulledAt": "2026-11-17T19:38:36.893Z",
+  "pulledAt": "2026-12-01T20:19:16.522Z",
   "notes": {
+    "Accordion": {
+      "figma": "Accordion",
+      "nodeId": "2403:124",
+      "page": "Core",
+      "description": "Disclosure row for grouped content: a header (title + chevron) that reveals a body on expand. State=Collapsed/Expanded. Stack several with a shared bottom hairline for a list of sections — no separate container component, same relationship as Menu Item to Menu.\n\nWhy — Drawer and Modal are the only ways today to hide content behind an interaction, and both fully block the page. Accordion is for content that belongs on the page but doesn't need to be visible all the time — per-account detail sections, grouped settings. Chevron rotates 180° on expand; no separate icon swap needed.\n\nHit area — pointer: the whole header row (48 high). On touch, extend the hit area to 48 × 48 px (hit/touch) without changing the visual. See Target size on the Accessibility page.\n\nSlots — Title is a text property. Leading icon (swap) and Show count (a Badge Info, set from its own Label) are optional and off by default, so the plain disclosure row is unchanged; they let a list of sections carry an icon and a tally without a second component. To put your own rows under an expanded header, hide the body text on the instance and stack the rows beneath it: an instance cannot take children, so the rows are siblings, not a slot.\n\nRow spacing — 12px between icon, title, count and chevron, so the optional slots never touch the title; the plain header is unchanged because the title fills the row.\n\nSize — MD is the original (14px title, flush to the edges, for desktop and dense pages). LG is the touch size: 16px title, 16px side padding, a 56 high header and a 20px chevron. On a phone put LG headers inside a soft container: a frame on surface/container with a border/subtle edge and radius/lg that clips its headers and the Count Rows beneath an expanded one."
+    },
     "AccordionItem": {
       "figma": "Accordion",
       "nodeId": "2403:124",
@@ -20,11 +26,23 @@
       "page": "Navigation",
       "description": "Top bar for a phone-width screen: menu button, Date Indicator (date and week tag) and Avatar, 56 high, on surface/container over a border/subtle hairline. Show date is a boolean property.\n\nWhy — Navbar / Mobile above is a static frame that keeps only the menu and the avatar, which suits a content app. A field or operations app needs the day and the week on every screen — a record belongs to a day — so the bar carries the Date Indicator in the middle, as Topbar / Alt does on the web. It is its own component rather than a Navbar variant because Navbar is a slot shell that responsive code is meant to collapse.\n\nContrast — the hairline is a container edge (border/subtle, not held to 3:1); text/primary on surface/container 18.6:1 Light / 13.0 Dark.\n\nHit area — Menu is an Icon Button LG (48). The Avatar is 32 and carries an invisible 48 × 48 Hit area frame on touch (hit/touch), the visual unchanged."
     },
+    "ApprovalRequest": {
+      "figma": "Approval Request",
+      "nodeId": "2905:539",
+      "page": "AI",
+      "description": "A decision an agent can’t make alone: what it wants to do, how risky it is and the facts to check, then Deny, Always allow or Allow once. Once answered, the buttons give way to the outcome.\n\nWhy — Tool Call’s Approval state is for one step inside a running thread; this card is for a consequential action that needs reading first (an amount, an account, what can’t be undone), often asked outside the chat: an inbox, a notification, a queue. Risk is stated in words on a Tag, not by colour alone. High risk adds the warning line and drops Always allow, so an irreversible action is approved one at a time. Deny is never the Primary, and the outcome replaces the buttons in place, so the record stays where the question was."
+    },
     "AreaChart": {
       "figma": "Area Chart",
       "nodeId": "2310:71",
       "page": "Data Display",
       "description": "Area chart — magnitude/volume over time. Fills at ~18% opacity with a 2px line on top (chart/series-N). Best for 1–2 non-overlapping series or a stacked total; for 3+ crossing series use Line Chart.\n\nWhy — The area fill is bound to opacity/chart-fill rather than a hardcoded value, so the whole chart family shifts together if that reading changes. Best for one or two series — stacked areas hide the series behind them.\n\nHit area — not interactive (a labelled image). Point targets, if added, need at least 24 × 24. See Target size on the Accessibility page.\n\nHover — in code, hovering (or tapping on touch) shows a Chart Tooltip with the exact values; a crosshair snaps to the nearest point on lines and areas, and the hovered column is tinted on bars. Turn it off with tooltip={false}. Chart Tooltip on this page is the readout."
+    },
+    "AssistantMark": {
+      "figma": "Chat Message",
+      "nodeId": "2839:1635",
+      "page": "AI",
+      "description": "One turn in a conversation with an agent: the person's message, or the assistant's answer as it streams in. In code, Chat Thread is the log that holds them.\n\nWhy — the two sides are told apart by layout, not only colour: the person's turn is a bubble on surface/container-high aligned right; the assistant's answer is unboxed full-width text on the left, because it is often long and holds tables, lists and charts that a bubble would cramp. The assistant is marked by the Sparkles mark, never a face. While streaming, a caret ends the text and the message is busy; the thread is a polite live log, so screen readers hear the answer once it settles.\n\nCopy rules for agent output — say what happened in plain words (\"I couldn't reach the sales data\"), never a code or stack trace; offer the next step (Retry); never apologise twice. Status text is short and present tense: \"Thinking…\", \"Searching 3 sources…\"."
     },
     "Avatar": {
       "figma": "Avatar",
@@ -74,11 +92,35 @@
       "page": "Core",
       "description": "Action trigger. Type sets emphasis (Primary > Secondary > Outline > Ghost); Size sets density; toggle Leading icon for an optional icon. Use one Primary per view. States: Default/Hover/Focus/Disabled/Loading.\n\nWhy — Focus and Loading were added using existing tokens rather than new ones. Loading is the one state with no CSS pseudo-class equivalent, so in code it becomes a real prop while Hover/Focus/Disabled stay pseudo-classes. Icon: a swap property. Pick any icon/<name> from the instance, then switch Leading icon on to show it.\n\nHit area — pointer: the button itself (SM 32, MD 36, LG 48 high). On touch, extend the hit area to 48 × 48 px (hit/touch) without changing the visual. See Target size on the Accessibility page.\n\nLabel — a text property, so the label is set from the instance panel (and from Action Bar, Bottom Sheet and any composition) instead of drilling into the layer.\n\nLabel size — LG uses Headline Small / Medium (18/28), one step above MD, with a 20px icon: the label reads at arm's length on a phone. LG is 48 high, the same as LG fields, so a button and a field line up in a form row (it was 52 until v0.99).\n\nSecondary — a filled button. Its edge is border/subtle, not border/default: the fill and the label identify it (label on fill 14.1:1 Light / 11.5 Dark), so a heavy outline only made it look like a wireframe. Outline is the type that depends on its border and keeps border/default (3:1).\n\nWhy — Hover is a state layer, not a hover colour: a \"State layer\" child in the label colour at opacity/state-hover (8%) over the Default fill. Every Type gets the same treatment, so a fill never needs its own hover token and any future colour gets a hover for free. Pressed is the same layer at opacity/state-pressed (12%) and exists in code only (:active), so the variant grid does not grow. Replaced interactive/hover and interactive/primary-hover in v0.89 (Material 3 audit).\n\nFocus — a Focus ring frame, focus/ring at border-width/focus (2px, 3px in High contrast), 2px outside the button (focus/offset). Why — an outline on the fill disappears on Primary in dark and on Ghost over a busy surface; a ring outside the control is visible on any fill, and the same treatment on every control means one rule to learn.\n\nTrailing icon — a boolean plus its own icon swap (Trailing icon · Icon, chevron-down by default), the same pattern as Leading. Use it for a trigger that opens something, such as a menu; not for decoration."
     },
+    "ButtonGroup": {
+      "figma": "Button Group",
+      "nodeId": "2833:2653",
+      "page": "Core",
+      "description": "Related Buttons and Icon Buttons joined into one control — Previous / Today / Next, a split Export button, zoom out / in.\n\nWhy — buttons that act on the same thing should read as one object. The group squares the inner corners and overlaps the 1px borders so the seam is one line. Use Secondary buttons: a Primary in a group competes with the page's one Primary. In code every group needs an aria-label so a screen reader announces what the buttons share."
+    },
     "Card": {
       "figma": "Card",
       "nodeId": "2220:29",
       "page": "Data Display",
       "description": "Generic surface for grouping related content.\n\nWhy — Empty, Loading and Error are states of the same surface rather than separate components, so a caller swaps one property instead of conditionally rendering three things. Every non-Default variant is padded to the Default's height on purpose: without that, swapping a populated card for its Empty state collapsed the container and the whole layout jumped.\n\nHit area — not interactive. If a whole card becomes a link or button, the card itself is the target. See Target size on the Accessibility page."
+    },
+    "CardDescription": {
+      "figma": "Card",
+      "nodeId": "2220:29",
+      "page": "Data Display",
+      "description": "Generic surface for grouping related content.\n\nWhy — Empty, Loading and Error are states of the same surface rather than separate components, so a caller swaps one property instead of conditionally rendering three things. Every non-Default variant is padded to the Default's height on purpose: without that, swapping a populated card for its Empty state collapsed the container and the whole layout jumped.\n\nHit area — not interactive. If a whole card becomes a link or button, the card itself is the target. See Target size on the Accessibility page."
+    },
+    "CardTitle": {
+      "figma": "Card",
+      "nodeId": "2220:29",
+      "page": "Data Display",
+      "description": "Generic surface for grouping related content.\n\nWhy — Empty, Loading and Error are states of the same surface rather than separate components, so a caller swaps one property instead of conditionally rendering three things. Every non-Default variant is padded to the Default's height on purpose: without that, swapping a populated card for its Empty state collapsed the container and the whole layout jumped.\n\nHit area — not interactive. If a whole card becomes a link or button, the card itself is the target. See Target size on the Accessibility page."
+    },
+    "ChartTexturePattern": {
+      "figma": "Chart Texture",
+      "nodeId": "2777:838",
+      "page": "Data Display",
+      "description": "Chart Texture — the pattern that goes with each chart series: 1 Solid, 2 Diagonal, 3 Dots, 4 Horizontal, 5 Crosshatch, 6 Vertical, 7 Diagonal reverse, 8 Grid. Lines are white at 50% over chart/series-N, an 8px tile.\n\nWhy — the palette passes contrast in both themes, but colour alone still carries each series. Textures make a series identifiable in print, in greyscale and for colour-blind readers. They are opt-in (texture in code; Texture=Pattern on Stacked Bar Chart), because on screen, with a legend and direct labels, flat fills read more calmly. Series 1 stays solid: it is the one every chart has. Fixed slot order, like the colours: series 3 is always Dots.\n\nFigma note — the tiles are image fills (TILE, scale 25%), because pattern fills cannot be written through the plugin API. Use the variant as a fill reference: copy its fills onto a shape."
     },
     "chartTextureStyle": {
       "figma": "Chart Texture",
@@ -92,6 +134,18 @@
       "page": "Data Display",
       "description": "Crosshair/hover readout for line & area charts. Header = x value; one row per series (color dot + label + value). surface/container-high + shadow-md; values wear text/primary, tabular.\n\nWhy — One row per series with a colour dot, so the reading never depends on matching a line's colour by eye across the plot.\n\nHit area — not interactive; it only appears on hover or focus of a data point. See Target size on the Accessibility page."
     },
+    "ChatMessage": {
+      "figma": "Chat Message",
+      "nodeId": "2839:1635",
+      "page": "AI",
+      "description": "One turn in a conversation with an agent: the person's message, or the assistant's answer as it streams in. In code, Chat Thread is the log that holds them.\n\nWhy — the two sides are told apart by layout, not only colour: the person's turn is a bubble on surface/container-high aligned right; the assistant's answer is unboxed full-width text on the left, because it is often long and holds tables, lists and charts that a bubble would cramp. The assistant is marked by the Sparkles mark, never a face. While streaming, a caret ends the text and the message is busy; the thread is a polite live log, so screen readers hear the answer once it settles.\n\nCopy rules for agent output — say what happened in plain words (\"I couldn't reach the sales data\"), never a code or stack trace; offer the next step (Retry); never apologise twice. Status text is short and present tense: \"Thinking…\", \"Searching 3 sources…\"."
+    },
+    "ChatThread": {
+      "figma": "Chat Message",
+      "nodeId": "2839:1635",
+      "page": "AI",
+      "description": "One turn in a conversation with an agent: the person's message, or the assistant's answer as it streams in. In code, Chat Thread is the log that holds them.\n\nWhy — the two sides are told apart by layout, not only colour: the person's turn is a bubble on surface/container-high aligned right; the assistant's answer is unboxed full-width text on the left, because it is often long and holds tables, lists and charts that a bubble would cramp. The assistant is marked by the Sparkles mark, never a face. While streaming, a caret ends the text and the message is busy; the thread is a polite live log, so screen readers hear the answer once it settles.\n\nCopy rules for agent output — say what happened in plain words (\"I couldn't reach the sales data\"), never a code or stack trace; offer the next step (Retry); never apologise twice. Status text is short and present tense: \"Thinking…\", \"Searching 3 sources…\"."
+    },
     "Checkbox": {
       "figma": "Checkbox",
       "nodeId": "2102:16",
@@ -104,17 +158,47 @@
       "page": "Core",
       "description": "Selectable tile for picking one option from a short set — a number, a category, a plan, a reason — where the answer must be hit fast with a gloved or wet thumb. Size MD 48 / LG 56 high; Align Center (numbers, chips) or Left (names). States: Default, Hover, Focus (the shared Focus ring, 2px wide, 2px outside), Disabled, Selected (solid interactive/primary fill) and Done (surface/highlight tint with a check and a Badge holding the count: this one already has a value) and Counted (the same tint and Badge without the check, 12px side padding). Properties: Label, Leading icon (swap). Set the count on the nested Badge (its Label property).\n\nWhy — Button is an action trigger. Using Outline Buttons as choices put a 3:1 border on every option, left the selected one barely different from the rest and centred every label. A choice needs its own selected state, and that state is a fill, not a border: Selected is the strongest signal in the system so the answer reads at a glance in bright, messy surroundings (outdoors, on a shop floor). The unselected edge is deliberately soft (border/subtle) so a grid of options reads as finished UI, not as a form of boxes.\n\nContrast — a tile is identified by its content, not its outline. Default label on the tile 18.6:1 Light / 13.0 Dark; the border/subtle edge is a container edge and is not held to 3:1 (see the Touch choices entry on About). Selected: label 13.2 / 14.1, fill against page 12.6 / 14.1. Done: label 15.2 / 11.3, check 15.2 / 11.3, the Badge fill against the tint 4.3 / 2.8 and its white label 5.2:1. The tint is surface/highlight (blue 100 Light, blue 950 Dark). In Dark the Badge edge sits under 3:1 on the tint; the count it carries is 5.2:1, and the Badge is not a control, so the count, not the edge, identifies it.\n\nWhy Counted — in a half-width tile (≈167px) the check, gaps and Badge of Done leave ≈75px for the label, and long labels (International transfer, Direct debit) broke mid-word. Counted drops the check because the tint plus the numeric Badge already say \"done\" without relying on colour, and frees ≈40px. Use Done where the tile is wide, Counted in two-column grids.\n\nHit area — the visual is the target: MD 48 and LG 56 are both above hit/touch. For a narrow chip (a two-digit number in a six-column grid) override the horizontal padding; the height keeps the target."
     },
+    "Citation": {
+      "figma": "Citation",
+      "nodeId": "2840:1736",
+      "page": "AI",
+      "description": "The numbered marker inside an answer's text that points to a source. In code, hover or focus previews the source in a Hover Card.\n\nWhy — a number does not break the sentence the way a link text would, and it matches the numbering in Sources."
+    },
+    "ClarifyingQuestion": {
+      "figma": "Clarifying Question",
+      "nodeId": "2910:654",
+      "page": "AI",
+      "description": "The agent stops to ask before it guesses: the question, the context that made it ask, up to four numbered answers and a field for another one. Once answered, it folds to the choice and who made it.\n\nWhy — an agent that guesses on an ambiguous instruction does the wrong work quickly; asking costs one click when the answers are ready-made. The context line says what is ambiguous, so the person can answer without scrolling back. Answers are keys 1–4 (a radio group in code), Skip is always there so the question never blocks, and Continue is the only Primary. The answered state keeps the record in the thread."
+    },
     "Combobox": {
       "figma": "Combobox",
       "nodeId": "2400:116",
       "page": "Core",
       "description": "Searchable single-value picker: type to filter, pick one. State=Default/Hover/Focus/Disabled/Error/Focus + Error mirrors Select's field exactly; State=Open shows the field with its filtered results panel, matching how Dropdown Menu documents its own open state.\n\nWhy — Select's own description already draws this line: \"a searchable... picker is a separate component (Multi-select), never a variant of this one\" — but that only named the multi-value case. Multi-select covers several values; nothing covered a searchable single value, which is the more common of the two. Reuses Select's field styling and Menu's panel styling rather than inventing either.\n\nSize — SM 32, MD 36 and LG 48 high (260, 280 and 300 wide), the same scale as Input and Button. Open keeps the field at its Size and widens the list to match.\n\nStates — Default, Hover (border/emphasis), Focus (focus/ring), Disabled, Error, and Focus + Error: the error border with a 2px focus/ring outside it, so an invalid field that is being edited still shows keyboard focus. Hover is pointer only.\n\nHit area — pointer: the whole field (32, 36 or 48 high by Size). On touch, extend the hit area to 48 × 48 px (hit/touch) without changing the visual. See Target size on the Accessibility page."
     },
+    "CommandMenu": {
+      "figma": "Command Menu",
+      "nodeId": "2835:2828",
+      "page": "Feedback & Overlays",
+      "description": "The ⌘K palette: a search field over grouped commands and destinations, run from the keyboard. With an AI handler, the first row hands the typed text to an agent (\"Ask AI\").\n\nWhy — reopened from the Roadmap's Accepted list (2026-11-17): AI elements are the system's focus, and a command entry is the usual way to reach an agent from anywhere; the analytics set now has enough surfaces to need a way to jump between them. A modal dialog over the scrim, 560 wide, placed high so results grow downward without the field moving. The footer teaches the keys with Kbd. \"Ask AI\" comes first whenever there is text, so \"no match\" is never a dead end.\n\nAccessibility — the field is a combobox that owns the listbox; arrows move the active option, Enter runs it, Escape closes and returns focus; ⌘K / Ctrl+K toggles it from anywhere."
+    },
     "ContentPanel": {
       "figma": "Content Panel",
       "nodeId": "2340:17",
       "page": "Product Patterns",
       "description": "Titled surface that frames a graph, table, or content block: header (title + optional controls) over a content area. The graph/table sits inside borderless; the panel owns the card chrome. Primary dashboard container for the product.\n\nWhy — The nested chart instance is overridden to be borderless rather than rebuilt without a border. Keeping it a real instance means chart fixes still propagate here.\n\nHit area — pointer: the Segmented Control segments (32 high). On touch, extend each to 48 high without changing the visual. See Target size on the Accessibility page."
+    },
+    "ContextMenu": {
+      "figma": "Context Menu",
+      "nodeId": "2835:2121",
+      "page": "Navigation",
+      "description": "The menu opened by a right click (or the Menu key / Shift+F10) on an area — a table row, a chart, a canvas — at the point where it was opened.\n\nWhy — context menus are fast for people who know they exist and invisible to everyone else, so they are a shortcut, never the only route: every item must also be reachable from a visible control (a row's ⋯ button, a toolbar). It looks like Menu, with shortcuts in Kbd. Destructive items go last, after a separator, in text/error.\n\nKeyboard — focus moves to the first item; arrows move, Home / End jump, Enter runs, Escape or Tab closes and returns focus."
+    },
+    "ContextMeter": {
+      "figma": "Context Meter",
+      "nodeId": "2909:620",
+      "page": "AI",
+      "description": "How much of the model’s context window a conversation has used: a small ring and the percentage, for the foot of Prompt Input or a chat header. The exact token counts are in its tooltip.\n\nWhy — people lose earlier messages without warning when a context window fills; this makes the limit visible before it bites. Three levels, not a gradient: Normal stays quiet, High (from 80%) turns warning so there is time to start fresh, Full (from 95%) turns error. The level is in the words and the arc length, not only the colour, and the label can hide where space is tight; the tooltip and accessible name keep the number."
     },
     "Counter": {
       "figma": "Counter",
@@ -128,6 +212,12 @@
       "page": "Core",
       "description": "A row for entering a small count against one item: label on the left, a Stepper LG on the right. 64 high. State = Default, Filled. Filled adds a full-width surface/highlight band and a semibold label: this item already holds a value. Property: Label; set the value on the nested Stepper (its Value property).\n\nWhy — The first Option B pass put a label and a Stepper in a bare 56px row and marked entered values only by bolding the label; among eight rows the filled ones disappeared. The row is 64 high with no outline of its own (the Stepper carries the control border), and a filled row gets a highlight band, the same resource Choice Tile's Done state uses, so 'already has a value' reads the same everywhere. Stack rows edge to edge under an expanded Accordion header, with no hairlines between them.\n\nContrast — label text/primary on surface/highlight 15.9:1 Light / 13.3 Dark (18.6 / 13.0 on the plain row). The Stepper keeps its own border/default boundary (3.2 / 3.9) on its own surface/container fill, so it does not depend on the band. The highlight is never the only signal: a filled row also has a semibold label and a non-zero value.\n\nHit area — the Stepper's − and + are 48 × 48 (Stepper LG) inside the 64 row."
     },
+    "DataTable": {
+      "figma": "Data Table",
+      "nodeId": "2823:1004",
+      "page": "Data Display",
+      "description": "A full analytics table: toolbar (search, faceted filters, Columns menu, actions), sortable and selectable rows, and a footer with the row count and Pagination. Built from Search, Faceted Filter, Button, Icon Button, Checkbox, Tag and Pagination instances.\n\nWhy — Table is the presentational shell; most dashboards also need to narrow, order and act on rows, and every team was rebuilding that toolbar slightly differently. Data Table fixes the order (search, filters, then view controls, then actions on the right) and keeps the count in the footer so a filtered view always says what it hides (\"1–7 of 7 (filtered from 26)\"). Loading, Empty and Error come from Table's state pattern, keeping the header visible.\n\nHit area — rows stay 44 high on desktop; sort controls are full header-cell buttons, never only the arrow. Selected rows use surface/highlight, the same tint as the range in Date Range Picker."
+    },
     "DateIndicator": {
       "figma": "Date Indicator",
       "nodeId": "2163:42",
@@ -139,6 +229,12 @@
       "nodeId": "2609:283",
       "page": "Core",
       "description": "Calendar for date selection, shown in a popover from a date input. Selected day = interactive/primary; today = ring; navigate months via chevrons. Use with disableFuture where future dates are invalid.\n\nWhy — Single date only — a range picker is not modelled here and should not be faked with two instances. Selected day uses interactive/primary; today is marked with a ring so the two never look the same.\n\nStates — Default shows today (ringed) and a selected day. Hover lays an 8% text/primary state layer on the day under the pointer, with a 1px border/default outline, so it still shows on the dark surface (pointer only). Focus draws a 2px focus/ring on the day that has keyboard focus. Disabled greys the days that cannot be chosen, such as dates after today when disableFuture is on, and a disabled day can never be selected.\n\nHit area — pointer: each day cell is 30 × 30; the month arrows need 24 × 24. On touch, extend the hit area to 48 × 48 px (hit/touch) without changing the visual. See Target size on the Accessibility page."
+    },
+    "DateRangePicker": {
+      "figma": "Date Range Picker",
+      "nodeId": "2822:2646",
+      "page": "Core",
+      "description": "A trigger showing the active range and a panel with presets on the left and two months on the right. A preset applies at once; a custom range is two clicks (start, then end), with the days between tinted.\n\nWhy — analytics questions are almost always about a period, and most periods are standard ones (last 7 days, this quarter). Presets make the common case one click and name it in the trigger (\"Last 30 days\"), which reads better in a report header than two raw dates. Date Picker stays the single-date control; this is the range one, built from the same day cells. Future days are disabled by default because reports rarely look forward.\n\nAccessibility — every day is a button named with its full date; start and end are pressed, days between say \"in range\". Escape closes and returns focus to the trigger."
     },
     "DetailedLineChart": {
       "figma": "Line Chart · Detailed",
@@ -176,6 +272,12 @@
       "page": "Product Patterns",
       "description": "A whole page or panel with nothing in it yet — icon badge, heading, one line of guidance, one primary action. Distinct from Card/Stat/List/Table's own built-in Empty state, which fills only that one component’s bounds; this is the bigger version, for a page or section that has never had data at all. It has no border of its own and fills whatever space it is given, like Divider and Spinner.\n\nWhy — the per-component Empty states already in the library answer \"this list has no rows right now.\" They don't answer \"this product surface has never been set up\" (no accounts registered, no campaigns created) — a first-run moment that deserves an action, not just an icon and a sentence.\n\nHit area — pointer: the Add button (36 high). On touch, extend it to 48 × 48 without changing the visual. See Target size on the Accessibility page."
     },
+    "FacetedFilter": {
+      "figma": "Faceted Filter",
+      "nodeId": "2821:1034",
+      "page": "Data Display",
+      "description": "A dashed trigger that opens a checklist of one column's values, each with its count. Once values are picked, the trigger shows them as chips (or \"3 selected\" past two).\n\nWhy — Table Toolbar showed active filter chips but had no way to choose them; analytics tables are filtered far more often than they are searched. Counts come with each option so the reader knows what a filter will leave before choosing it. The dashed edge marks it as an optional refinement, not a required field."
+    },
     "FileUpload": {
       "figma": "File Upload",
       "nodeId": "2326:65",
@@ -188,6 +290,30 @@
       "page": "Core",
       "description": "Standard form building block: label + control + helper/error. Compose with Input, Select, etc.\n\nWhy — A composition wrapper, not a control. It owns the label/helper/error slots so that individual controls never have to, which keeps error handling consistent across every field type.\n\nHit area — pointer: the field inside it; the label should also focus it. On touch, extend the hit area to 48 × 48 px (hit/touch) without changing the visual. See Target size on the Accessibility page.\n\nSize — MD is the desktop field: 12px label (Label Large / Medium; it was 11px, the text floor, but a label is something a user must read), Input MD, 12px helper and error. LG is the touch field, 358 wide: 14px label (Title Small / Medium), Input LG (48 high), 13px helper and error (Body Small), 8px between the three. Use LG on phones, where Input must be Size LG anyway. Each Size has State = Default and Error.\n\nContrast — label text/primary on surface/page 17.8:1 Light / 14.1 Dark; helper text/secondary 6.9 / 6.8; error text/error 9.8 / 15.1. The Error state is the red border plus a written message, never colour alone."
     },
+    "GaugeChart": {
+      "figma": "Gauge Chart",
+      "nodeId": "2826:1434",
+      "page": "Data Display",
+      "description": "One value against its range on a half-circle arc, with the value and its label in the middle and an optional target tick. For a single measure with a known ceiling — quota attainment, budget used, uptime — never to compare categories.\n\nWhy — a gauge earns its space only when the range matters as much as the number. The arc is 12px on a border/subtle track; the fill is chart/series-1, or a status colour (semantic/success, warning, error) when the value has crossed a threshold the product defines — the gauge never decides that by itself. The target is a neutral tick so it reads without colour. The value is the largest text (Title Large) because it is the answer."
+    },
+    "Heatmap": {
+      "figma": "Heatmap",
+      "nodeId": "2826:1460",
+      "page": "Data Display",
+      "description": "A grid of rows × columns where each cell's tint shows its value — sessions by weekday and hour, conversion by channel and week. Hover a cell for its exact value in a Chart Tooltip.\n\nWhy — the eye compares tints well only in a few steps, so values fall into five steps of one hue (chart/series-1 at 20–100% over the surface), never a rainbow. Steps are equal intervals between min and max; the scale under the grid names both ends. Cells sit on a 2px gap so equal neighbours still read as separate cells. An empty cell keeps the bare surface with a border, so \"no data\" never looks like \"low\". Cells carry no text; exact values come from the tooltip and the text alternative."
+    },
+    "HorizontalBarChart": {
+      "figma": "Horizontal Bar Chart",
+      "nodeId": "2826:1370",
+      "page": "Data Display",
+      "description": "Horizontal bars, one row per category: label, bar, exact value at the bar's end. For rankings and long category names (accounts, campaigns, pages).\n\nWhy — rankings are read top to bottom, so code's sort=\"desc\" puts the largest first; leave it unsorted when the order means something (a funnel, a fixed list of regions). Bars use chart/series-1; Highlight keeps one row in colour and turns the rest icon/muted, the same \"where to look\" rule as Bar Chart's Highlight latest. Values are printed, so there is no axis to read. Bars are 12px high on a 32px row: the label sets the rhythm, not the bar."
+    },
+    "HoverCard": {
+      "figma": "Hover Card",
+      "nodeId": "2835:2810",
+      "page": "Feedback & Overlays",
+      "description": "A preview card that opens when a pointer rests on a trigger, or the trigger takes keyboard focus — an account, a person, a linked record, a metric's definition.\n\nWhy — dashboards are dense with references. A Hover Card answers \"what is this?\" without leaving the page; a Tooltip is for a short label, a Popover for something you act on. Touch screens have no hover, so a Hover Card may only preview what the trigger already leads to — never hold the only copy of information or an action. It opens after 400ms so passing over a table does not flash cards, and closes 150ms after leaving or on Escape."
+    },
     "IconButton": {
       "figma": "Icon Button",
       "nodeId": "2282:63",
@@ -199,6 +325,18 @@
       "nodeId": "2101:26",
       "page": "Core",
       "description": "Single-line text field. Wrap in a Form Field for label + helper/error. Supports a leading icon. States: Default/Hover/Focus/Disabled/Error/Focus + Error.\n\nWhy — This is the baseline for every field in the system — Textarea, Select and Search deliberately mirror its padding, radius and state tokens so a form reads as one control family rather than four. Icon: a swap property for the leading icon. Pick any icon/<name> from the instance, then switch Leading icon on.\n\nStates — Default, Hover (border/emphasis), Focus (focus/ring), Disabled, Error, and Focus + Error: the error border with a 2px focus/ring outside it, so an invalid field that is being edited still shows keyboard focus. Hover is pointer only.\n\nHit area — pointer: the whole field (32, 36 or 48 high). On touch, extend the hit area to 48 × 48 px (hit/touch) without changing the visual. See Target size on the Accessibility page."
+    },
+    "InputGroup": {
+      "figma": "Input Group",
+      "nodeId": "2833:2689",
+      "page": "Core",
+      "description": "An Input with add-ons: fixed text before or after the value (\"https://\", \"USD\", \"%\"), an icon inside, or a small control at the end (a Kbd hint, a copy Icon Button).\n\nWhy — values with a unit or fixed prefix are typed more accurately when the fixed part is shown but not editable; in a placeholder it vanishes as soon as typing starts. Prefix and suffix sit on surface/container-high behind a border/subtle seam so they read as part of the field but not the value. The whole group is one field: one border, one focus ring, one error state, at the Input heights."
+    },
+    "Kbd": {
+      "figma": "Kbd",
+      "nodeId": "2833:2647",
+      "page": "Core",
+      "description": "A keyboard key, shown inline in text, menus, tooltips and the Command Menu footer. In code, keys={['⌘','K']} renders a chord as keys side by side.\n\nWhy — shortcuts help only if they are visible where the action is. One key per Kbd keeps the keycap readable; a chord has no \"+\" between keys, which is how macOS menus show it and reads faster. Keys sit on surface/container-high with a border/default edge so they read as objects, not as code. Text is 11px Medium on text/secondary: a hint, never the most important thing in its row."
     },
     "Legend": {
       "figma": "Legend",
@@ -254,6 +392,12 @@
       "page": "Feedback & Overlays",
       "description": "Blocking dialog for focused tasks or confirmations; header, body, and footer actions.\n\nWhy — Destructive recolours the confirm button through an instance override rather than adding a Type to Button. One dialog's needs did not justify widening Button's API for every consumer. The backdrop is the separate Scrim component (surface/scrim at opacity/scrim); see Modal over scrim.\n\nHit area — pointer: the close icon (20px visual) has a 24 × 24 target (marked Hit area). On touch, extend the hit area to 48 × 48 px (hit/touch) without changing the visual. See Target size on the Accessibility page."
     },
+    "ModelSelector": {
+      "figma": "Model Selector",
+      "nodeId": "2840:1773",
+      "page": "AI",
+      "description": "A compact control in the Prompt Input toolbar that picks which model answers, named by what it is good at, with one line on the trade-off.\n\nWhy — people choose between speed, depth and cost, not version numbers. Each option says what it is for and can carry short capability tags. The trigger is a quiet ghost control showing only the current name, because it is set once and rarely changed; it must never compete with Send. The list is a radio group and opens upward from the toolbar."
+    },
     "MultiSelect": {
       "figma": "Multi-select",
       "nodeId": "2606:5360",
@@ -261,6 +405,12 @@
       "description": "Multi-select / combobox — a select that holds multiple values as removable chips (Tag, dismissible) with a chevron affordance. Opens the same Menu panel as Dropdown Menu. For a single value use Select.\n\nWhy — Chips are real Tag instances with Dismissible enabled, not a bespoke chip. They inherit Tag's semantic colours and dismiss affordance, so a filter chip means the same thing wherever it appears.\n\nSize — SM 32, MD 36 and LG 48 high (260, 280 and 300 wide), the same scale as Input and Button. Chips stay 24 high at every Size.\n\nStates — Default, Hover (border/emphasis), Focus (focus/ring), Disabled, Error, and Focus + Error: the error border with a 2px focus/ring outside it, so an invalid field that is being edited still shows keyboard focus. Hover is pointer only.\n\nOpen — the field at its Size with a Focus border, chips kept, and the list panel below: each option is a Checkbox row, checked when its chip is in the field. Unlike Select, the list stays open while you pick, because several values are chosen.\n\nHit area — pointer: the whole field (32, 36 or 48 high by Size). Each chip dismiss needs its own 24 × 24 target. On touch, extend the hit area to 48 × 48 px (hit/touch) without changing the visual. See Target size on the Accessibility page."
     },
     "Navbar": {
+      "figma": "Navbar",
+      "nodeId": "2126:19",
+      "page": "Navigation",
+      "description": "Top application bar: brand/logo, primary nav links, and actions (search, avatar).\n\nWhy — A slot-based shell, not a fixed composition: brand, links and actions are regions to fill. The mobile form should become responsive behaviour on this component rather than a second component callers swap manually.\n\nHit area — pointer: each link has a 24px-high target and the search icon a 24 × 24 target (marked Hit area); the avatar is 32. On touch, extend the hit area to 48 × 48 px (hit/touch) without changing the visual. See Target size on the Accessibility page.\n\nLogo — the horizontal lockup at 108 px wide, the product-UI minimum. Keep clear space X (37.5% of the symbol width, about 8 px) free on every side, so nothing sits against the logo; the mobile bar drops the logo and keeps only the menu button and avatar. See the Logo and Brand page."
+    },
+    "NavbarLink": {
       "figma": "Navbar",
       "nodeId": "2126:19",
       "page": "Navigation",
@@ -296,6 +446,12 @@
       "page": "Feedback & Overlays",
       "description": "Determinate progress bar for an ongoing task, with an optional value label.\n\nWhy — Determinate only. Indeterminate progress is Spinner's job — a progress bar that does not represent a proportion is a misleading affordance.\n\nTrack — a 1px border/default outline, so the full length of the bar stays visible on any surface, including grey ones where the soft track fill alone disappears (1.3:1 on white).\n\nHit area — not interactive (a labelled bar). See Target size on the Accessibility page.\n\nValue — 0, 20, 40, 60, 80 and 100 % (65 % is the original sample). The fill scales with the track (its horizontal constraint is Scale), so the same variant is right at 300px or at a phone's full width; a product picks the nearest variant rather than typing a number; a step flow of five steps lands exactly on 20 / 40 / 60 / 80 / 100. Label is a text property."
     },
+    "PromptInput": {
+      "figma": "Prompt Input",
+      "nodeId": "2839:1677",
+      "page": "AI",
+      "description": "Where a person writes to an agent: a text area that grows with the message, a send button, and a toolbar for attachments and the Model Selector.\n\nWhy — prompts range from three words to a pasted brief, so the field starts at one line and grows to eight before it scrolls. Enter sends, Shift+Enter adds a line. Send is the one Primary control and stays disabled while the field is empty; while the agent answers it becomes Stop in the same place, so stopping never needs a hunt. One focus ring for the whole box, like Input Group."
+    },
     "Radio": {
       "figma": "Radio",
       "nodeId": "2102:27",
@@ -313,6 +469,30 @@
       "nodeId": "2409:5442",
       "page": "Core",
       "description": "A compact 3-tier scale indicator: three fixed segments (semantic/error, semantic/warning, semantic/success in order), the current tier at full opacity and the other two dimmed to 25%, with a label in the matching text token (text/error, text/warning, text/success), which stays readable in both themes. Severity=Critical/Moderate/Healthy. The labels shown are Critical, Moderate and Healthy, the same words as the property values.\n\nWhy — Benchmark Table’s Status column already expresses this exact 3-point scale, but only as a colored Tag chip naming one tier at a time. This generalizes the same tier semantics into a form that also shows where the current value sits relative to the other two, for anywhere a single Tag doesn’t carry enough context (a compact table cell, a card footer, a dashboard tile). Same fixed tier order and colors as Benchmark Table, not a new palette."
+    },
+    "Reasoning": {
+      "figma": "Reasoning",
+      "nodeId": "2840:1609",
+      "page": "AI",
+      "description": "The agent's thinking as a quiet disclosure above its answer: open while it thinks, folded to one line (\"Thought for 12 seconds\") once the answer starts.\n\nWhy — showing the steps builds trust and lets people catch a wrong assumption early, but the answer is what they came for. So the trace is open only while there is nothing else to read, then folds away, one click from reopening. It is set in text/secondary behind a border/subtle rule — visibly a side channel. The label carries the state in words, with a pulse only while thinking."
+    },
+    "ResizablePanels": {
+      "figma": "Resizable Panels",
+      "nodeId": "2828:1521",
+      "page": "Data Display",
+      "description": "Two or more panels side by side (or stacked) with a handle between each pair that drags to resize — a chart beside its table, a list beside its detail, an AI chat beside the canvas it works on.\n\nWhy — dashboards are read differently by different people, so the split should be theirs to set, inside limits the layout can survive (minSizes in code). The handle is a 1px border/subtle line, the same weight as a card edge, so a resizable layout looks like a normal one until it is touched; hover and drag raise it to border/emphasis. Show grip adds a grip for layouts where the affordance must be obvious (a first-run dashboard, touch screens).\n\nAccessibility — each handle is a focusable separator with its panel's size as its value. Arrow keys move it 2% (Shift: 10%), Home / End go to the limits, Enter or a double click resets the default split, so dragging is never the only way.\n\nHit area — the line is 1px but its hit area is 17px (25px on touch), centred on the line."
+    },
+    "RunCard": {
+      "figma": "Run Card",
+      "nodeId": "2907:650",
+      "page": "AI",
+      "description": "An agent run while it happens and after: the task, its status in words, each step with its own status and timing, and the one action that fits the moment (Stop while running, Retry after a failure).\n\nWhy — a long agent task must stay legible and interruptible. The plan is shown up front, pending steps dimmed rather than hidden, so the person sees what will happen before it does. Stop is always one click away while running and is a Secondary, never hidden in a menu. A failed step says what happened and that nothing was changed, so retrying is a safe choice. Status is a Tag with words, not a colour alone."
+    },
+    "ScrollArea": {
+      "figma": "Scroll Area",
+      "nodeId": "2833:2720",
+      "page": "Core",
+      "description": "A region that scrolls inside a fixed height or width — a long list, a chat history, a side panel — with a thin token-coloured scrollbar and a soft edge that says there is more.\n\nWhy — native scrollbars can be invisible on macOS until you scroll, so a clipped list can look complete. The 16px edge fade (surface to transparent) appears only on a side that has more content. The scrollbar is the browser's own, thinned and coloured border/default, so it keeps native behaviour. In code the region is focusable and named, so keyboard users can reach and scroll it."
     },
     "Search": {
       "figma": "Search",
@@ -338,6 +518,18 @@
       "page": "Navigation",
       "description": "Primary side navigation: the workspace name at top, as text (no logo), nav items, and a user-menu profile at the bottom.\n\nWhy — Collapsed is a 72px icon-only rail where labels are hidden rather than deleted, so expanding restores the content and any instance overrides survive the round trip. Icon · Overview, Transactions, Reports, Clients and Settings: one swap property per nav item. Pick any icon/<name> from the instance.\n\nHit area — pointer: each nav item row (36 high). On touch, extend the hit area to 48 × 48 px (hit/touch) without changing the visual. See Target size on the Accessibility page."
     },
+    "SidebarBrand": {
+      "figma": "Sidebar",
+      "nodeId": "2227:286",
+      "page": "Navigation",
+      "description": "Primary side navigation: the workspace name at top, as text (no logo), nav items, and a user-menu profile at the bottom.\n\nWhy — Collapsed is a 72px icon-only rail where labels are hidden rather than deleted, so expanding restores the content and any instance overrides survive the round trip. Icon · Overview, Transactions, Reports, Clients and Settings: one swap property per nav item. Pick any icon/<name> from the instance.\n\nHit area — pointer: each nav item row (36 high). On touch, extend the hit area to 48 × 48 px (hit/touch) without changing the visual. See Target size on the Accessibility page."
+    },
+    "SidebarItem": {
+      "figma": "Sidebar",
+      "nodeId": "2227:286",
+      "page": "Navigation",
+      "description": "Primary side navigation: the workspace name at top, as text (no logo), nav items, and a user-menu profile at the bottom.\n\nWhy — Collapsed is a 72px icon-only rail where labels are hidden rather than deleted, so expanding restores the content and any instance overrides survive the round trip. Icon · Overview, Transactions, Reports, Clients and Settings: one swap property per nav item. Pick any icon/<name> from the instance.\n\nHit area — pointer: each nav item row (36 high). On touch, extend the hit area to 48 × 48 px (hit/touch) without changing the visual. See Target size on the Accessibility page."
+    },
     "Skeleton": {
       "figma": "Skeleton",
       "nodeId": "2278:44",
@@ -355,6 +547,12 @@
       "nodeId": "2774:755",
       "page": "Data Display",
       "description": "Small Multiples — the same small area chart repeated once per category, in a grid, so shapes compare at a glance. Use it instead of a Line Chart with more than four crossing series.\n\nWhy — every panel shares one y-scale by default: independent scales make a flat series look as volatile as a steep one, which is the mistake small multiples exist to avoid. The shared range is stated once in the footer, not on every panel. One series colour throughout: panels are told apart by label and position, not hue, so the 8-hue palette stays free. In code, highlight draws one panel in the series colour and the rest in border/default for 'this one versus the field'; independentScales is opt-in and rewrites the footer to say heights no longer compare."
+    },
+    "Sources": {
+      "figma": "Sources",
+      "nodeId": "2840:1734",
+      "page": "AI",
+      "description": "Where an answer came from: a folded list under the answer (\"4 sources\"), with Citation as the numbered marker inside the text.\n\nWhy — an agent's claim is only as good as what it read, so every factual sentence can point to its source and every source is one click away. Folded by default: most readers trust the answer, some want to verify it, and the count alone says evidence exists. Your own documents and web pages get different icons, since \"from your data\" and \"from the web\" carry different weight."
     },
     "Sparkline": {
       "figma": "Sparkline",
@@ -386,6 +584,12 @@
       "page": "Core",
       "description": "Numeric stepper for small precise values (hours, counts). − / value / + segments in a bordered field; disable − at min and + at max. For free numeric entry use Input; for a range use Slider.\n\nWhy — For small precise values only (hours, counts). Use Input for anything free-form — a stepper implies a bounded range and a meaningful increment.\n\nSize — SM 32, MD 36 and LG 48 high (120, 140 and 160 wide), the same scale as Input and Button.\n\nStates — Default, Hover (border/emphasis), Focus (focus/ring), Disabled, Error, and Focus + Error: the error border with a 2px focus/ring outside it, so an invalid field that is being edited still shows keyboard focus. Hover is pointer only.\n\nHit area — pointer: each button cell is square, as tall as the control: 32, 36 or 48 (marked Hit area). On touch, extend the hit area to 48 × 48 px (hit/touch) without changing the visual. See Target size on the Accessibility page.\n\nValue — a text property, so a Stepper nested in Count Row, or in any composition, is set from its own instance panel.\n\nValue centring — the number is a text box spanning the whole middle segment, centred, so a single digit, 12 and 100 all sit on the segment's centre (it was left-aligned at a fixed spot that was only centred for 12)."
     },
+    "Suggestions": {
+      "figma": "Suggestions",
+      "nodeId": "2839:1637",
+      "page": "AI",
+      "description": "Prompt starters and follow-ups as a row of pills — on an empty chat, or under an answer.\n\nWhy — a blank prompt box is the hardest screen in an AI product: people do not know what the agent can do. Suggestions show it by example, written in the person's voice as full questions they could have typed, so choosing one sends exactly what it says. Three or four at most. Pills are outlined, not filled, so they never compete with Send; they wrap rather than scroll out of sight."
+    },
     "Switch": {
       "figma": "Switch",
       "nodeId": "2103:14",
@@ -409,6 +613,12 @@
       "nodeId": "2404:72",
       "page": "Product Patterns",
       "description": "Search + active filter chips on the left, a secondary icon action and one primary action on the right — the header row that sits above Table or Benchmark Table.\n\nWhy — Content Panel solved this exact problem for charts (a Segmented Control in its own header slot); tables had no equivalent, so callers were re-solving \"search + filters + action\" by hand above every table. Built from Search's own field styling and Tag's chip styling, not new treatments.\n\nHit area — pointer: the search field, the export and add buttons are 36 high; each filter chip is 24 high and its remove icon (12px visual) has a 24 × 24 target (marked Hit area). On touch, extend each to 48 × 48 without changing the visual. See Target size on the Accessibility page."
+    },
+    "Tabs": {
+      "figma": "Tabs",
+      "nodeId": "2123:17",
+      "page": "Navigation",
+      "description": "Switch between peer views in the same context. The active tab shows the primary underline indicator.\n\nWhy — Only the Active tab shows the underline — the indicator exists on every variant but stays hidden, so switching state never reflows the row. In code this set becomes two things: Tabs (the tablist) and Tab (the item), because a single Figma variant set is doing both jobs.\n\nHit area — pointer: each tab (40 high). On touch, extend the hit area to 48 × 48 px (hit/touch) without changing the visual. See Target size on the Accessibility page."
     },
     "Tag": {
       "figma": "Tag",
@@ -434,6 +644,18 @@
       "page": "Feedback & Overlays",
       "description": "Transient, auto-dismissing notification (corner/bottom).\n\nWhy — Keeps a neutral surface with a coloured icon, deliberately unlike Banner's tinted background. A toast overlays arbitrary content, so a neutral surface stays legible wherever it lands and the icon carries the meaning.\n\nHit area — pointer: the close icon (16px visual) has a 24 × 24 target (marked Hit area). On touch, extend the hit area to 48 × 48 px (hit/touch) without changing the visual. See Target size on the Accessibility page."
     },
+    "ToggleGroup": {
+      "figma": "Toggle Group",
+      "nodeId": "2833:2704",
+      "page": "Core",
+      "description": "A row of toggle buttons where one or several can be on — which series a chart shows, text formatting, view options.\n\nWhy — Segmented Control already covers \"choose exactly one scope\" as a radio group. Toggle Group is for on/off options: multiple lets several be on, and single allows none, which a radio group cannot. Pressed items take surface/highlight, the same selection tint as a Data Table row, so \"on\" means one thing across the system. Icon-only items still carry a label, used as their name and tooltip."
+    },
+    "ToolCall": {
+      "figma": "Tool Call",
+      "nodeId": "2840:1689",
+      "page": "AI",
+      "description": "One action the agent takes — querying data, sending an email, creating a record — with its status, and the input and output one click away. State=Approval asks the person to approve or deny first.\n\nWhy — an agent acting on someone's data must show what it did, in words first (\"Query sales for May 2026\") and the raw call second, folded. Status reads from the icon and the label, not colour alone. Actions with side effects stop at Approval: the card states what will happen, and Deny is never the Primary. Input and output are monospace because they are data, not prose."
+    },
     "Tooltip": {
       "figma": "Tooltip",
       "nodeId": "2106:4",
@@ -446,143 +668,11 @@
       "page": "Navigation",
       "description": "Alternate top bar: breadcrumbs (left), Date Indicator (center), and actions incl. search + alerts (right).\n\nWhy — A composition of parts that already exist — Breadcrumb, Date Indicator, search and alerts. Kept as a component so the arrangement is documented, not because it introduces anything new.\n\nHit area — pointer: search and alerts each carry a 24 × 24 target (marked Hit area). On touch, extend the hit area to 48 × 48 px (hit/touch) without changing the visual. See Target size on the Accessibility page."
     },
-    "DataTable": {
-      "figma": "Data Table",
-      "nodeId": "2823:1004",
-      "page": "Data Display",
-      "description": "A full analytics table: toolbar (search, faceted filters, Columns menu, actions), sortable and selectable rows, and a footer with the row count and Pagination. Built from Search, Faceted Filter, Button, Icon Button, Checkbox, Tag and Pagination instances.\n\nWhy — Table is the presentational shell; most dashboards also need to narrow, order and act on rows, and every team was rebuilding that toolbar slightly differently. Data Table fixes the order (search, filters, then view controls, then actions on the right) and keeps the count in the footer so a filtered view always says what it hides (\"1–7 of 7 (filtered from 26)\"). Loading, Empty and Error come from Table's state pattern, keeping the header visible.\n\nHit area — rows stay 44 high on desktop; sort controls are full header-cell buttons, never only the arrow. Selected rows use surface/highlight, the same tint as the range in Date Range Picker."
-    },
-    "FacetedFilter": {
-      "figma": "Faceted Filter",
-      "nodeId": "2821:1034",
-      "page": "Data Display",
-      "description": "A dashed trigger that opens a checklist of one column's values, each with its count. Once values are picked, the trigger shows them as chips (or \"3 selected\" past two).\n\nWhy — Table Toolbar showed active filter chips but had no way to choose them; analytics tables are filtered far more often than they are searched. Counts come with each option so the reader knows what a filter will leave before choosing it. The dashed edge marks it as an optional refinement, not a required field."
-    },
-    "DateRangePicker": {
-      "figma": "Date Range Picker",
-      "nodeId": "2822:2646",
-      "page": "Core",
-      "description": "A trigger showing the active range and a panel with presets on the left and two months on the right. A preset applies at once; a custom range is two clicks (start, then end), with the days between tinted.\n\nWhy — analytics questions are almost always about a period, and most periods are standard ones (last 7 days, this quarter). Presets make the common case one click and name it in the trigger (\"Last 30 days\"), which reads better in a report header than two raw dates. Date Picker stays the single-date control; this is the range one, built from the same day cells. Future days are disabled by default because reports rarely look forward.\n\nAccessibility — every day is a button named with its full date; start and end are pressed, days between say \"in range\". Escape closes and returns focus to the trigger."
-    },
-    "HorizontalBarChart": {
-      "figma": "Horizontal Bar Chart",
-      "nodeId": "2826:1370",
-      "page": "Data Display",
-      "description": "Horizontal bars, one row per category: label, bar, exact value at the bar's end. For rankings and long category names (accounts, campaigns, pages).\n\nWhy — rankings are read top to bottom, so code's sort=\"desc\" puts the largest first; leave it unsorted when the order means something (a funnel, a fixed list of regions). Bars use chart/series-1; Highlight keeps one row in colour and turns the rest icon/muted, the same \"where to look\" rule as Bar Chart's Highlight latest. Values are printed, so there is no axis to read. Bars are 12px high on a 32px row: the label sets the rhythm, not the bar."
-    },
-    "GaugeChart": {
-      "figma": "Gauge Chart",
-      "nodeId": "2826:1434",
-      "page": "Data Display",
-      "description": "One value against its range on a half-circle arc, with the value and its label in the middle and an optional target tick. For a single measure with a known ceiling — quota attainment, budget used, uptime — never to compare categories.\n\nWhy — a gauge earns its space only when the range matters as much as the number. The arc is 12px on a border/subtle track; the fill is chart/series-1, or a status colour (semantic/success, warning, error) when the value has crossed a threshold the product defines — the gauge never decides that by itself. The target is a neutral tick so it reads without colour. The value is the largest text (Title Large) because it is the answer."
-    },
-    "Heatmap": {
-      "figma": "Heatmap",
-      "nodeId": "2826:1460",
-      "page": "Data Display",
-      "description": "A grid of rows × columns where each cell's tint shows its value — sessions by weekday and hour, conversion by channel and week. Hover a cell for its exact value in a Chart Tooltip.\n\nWhy — the eye compares tints well only in a few steps, so values fall into five steps of one hue (chart/series-1 at 20–100% over the surface), never a rainbow. Steps are equal intervals between min and max; the scale under the grid names both ends. Cells sit on a 2px gap so equal neighbours still read as separate cells. An empty cell keeps the bare surface with a border, so \"no data\" never looks like \"low\". Cells carry no text; exact values come from the tooltip and the text alternative."
-    },
-    "ResizablePanels": {
-      "figma": "Resizable Panels",
-      "nodeId": "2828:1521",
-      "page": "Data Display",
-      "description": "Two or more panels side by side (or stacked) with a handle between each pair that drags to resize — a chart beside its table, a list beside its detail, an AI chat beside the canvas it works on.\n\nWhy — dashboards are read differently by different people, so the split should be theirs to set, inside limits the layout can survive (minSizes in code). The handle is a 1px border/subtle line, the same weight as a card edge, so a resizable layout looks like a normal one until it is touched; hover and drag raise it to border/emphasis. Show grip adds a grip for layouts where the affordance must be obvious (a first-run dashboard, touch screens).\n\nAccessibility — each handle is a focusable separator with its panel's size as its value. Arrow keys move it 2% (Shift: 10%), Home / End go to the limits, Enter or a double click resets the default split, so dragging is never the only way.\n\nHit area — the line is 1px but its hit area is 17px (25px on touch), centred on the line."
-    },
-    "Kbd": {
-      "figma": "Kbd",
-      "nodeId": "2833:2647",
-      "page": "Core",
-      "description": "A keyboard key, shown inline in text, menus, tooltips and the Command Menu footer. In code, keys={['⌘','K']} renders a chord as keys side by side.\n\nWhy — shortcuts help only if they are visible where the action is. One key per Kbd keeps the keycap readable; a chord has no \"+\" between keys, which is how macOS menus show it and reads faster. Keys sit on surface/container-high with a border/default edge so they read as objects, not as code. Text is 11px Medium on text/secondary: a hint, never the most important thing in its row."
-    },
-    "ButtonGroup": {
-      "figma": "Button Group",
-      "nodeId": "2833:2653",
-      "page": "Core",
-      "description": "Related Buttons and Icon Buttons joined into one control — Previous / Today / Next, a split Export button, zoom out / in.\n\nWhy — buttons that act on the same thing should read as one object. The group squares the inner corners and overlaps the 1px borders so the seam is one line. Use Secondary buttons: a Primary in a group competes with the page's one Primary. In code every group needs an aria-label so a screen reader announces what the buttons share."
-    },
-    "InputGroup": {
-      "figma": "Input Group",
-      "nodeId": "2833:2689",
-      "page": "Core",
-      "description": "An Input with add-ons: fixed text before or after the value (\"https://\", \"USD\", \"%\"), an icon inside, or a small control at the end (a Kbd hint, a copy Icon Button).\n\nWhy — values with a unit or fixed prefix are typed more accurately when the fixed part is shown but not editable; in a placeholder it vanishes as soon as typing starts. Prefix and suffix sit on surface/container-high behind a border/subtle seam so they read as part of the field but not the value. The whole group is one field: one border, one focus ring, one error state, at the Input heights."
-    },
-    "ToggleGroup": {
-      "figma": "Toggle Group",
-      "nodeId": "2833:2704",
-      "page": "Core",
-      "description": "A row of toggle buttons where one or several can be on — which series a chart shows, text formatting, view options.\n\nWhy — Segmented Control already covers \"choose exactly one scope\" as a radio group. Toggle Group is for on/off options: multiple lets several be on, and single allows none, which a radio group cannot. Pressed items take surface/highlight, the same selection tint as a Data Table row, so \"on\" means one thing across the system. Icon-only items still carry a label, used as their name and tooltip."
-    },
-    "ScrollArea": {
-      "figma": "Scroll Area",
-      "nodeId": "2833:2720",
-      "page": "Core",
-      "description": "A region that scrolls inside a fixed height or width — a long list, a chat history, a side panel — with a thin token-coloured scrollbar and a soft edge that says there is more.\n\nWhy — native scrollbars can be invisible on macOS until you scroll, so a clipped list can look complete. The 16px edge fade (surface to transparent) appears only on a side that has more content. The scrollbar is the browser's own, thinned and coloured border/default, so it keeps native behaviour. In code the region is focusable and named, so keyboard users can reach and scroll it."
-    },
-    "ContextMenu": {
-      "figma": "Context Menu",
-      "nodeId": "2835:2121",
+    "TopbarAction": {
+      "figma": "Topbar / Alt",
+      "nodeId": "2164:44",
       "page": "Navigation",
-      "description": "The menu opened by a right click (or the Menu key / Shift+F10) on an area — a table row, a chart, a canvas — at the point where it was opened.\n\nWhy — context menus are fast for people who know they exist and invisible to everyone else, so they are a shortcut, never the only route: every item must also be reachable from a visible control (a row's ⋯ button, a toolbar). It looks like Menu, with shortcuts in Kbd. Destructive items go last, after a separator, in text/error.\n\nKeyboard — focus moves to the first item; arrows move, Home / End jump, Enter runs, Escape or Tab closes and returns focus."
-    },
-    "HoverCard": {
-      "figma": "Hover Card",
-      "nodeId": "2835:2810",
-      "page": "Feedback & Overlays",
-      "description": "A preview card that opens when a pointer rests on a trigger, or the trigger takes keyboard focus — an account, a person, a linked record, a metric's definition.\n\nWhy — dashboards are dense with references. A Hover Card answers \"what is this?\" without leaving the page; a Tooltip is for a short label, a Popover for something you act on. Touch screens have no hover, so a Hover Card may only preview what the trigger already leads to — never hold the only copy of information or an action. It opens after 400ms so passing over a table does not flash cards, and closes 150ms after leaving or on Escape."
-    },
-    "CommandMenu": {
-      "figma": "Command Menu",
-      "nodeId": "2835:2828",
-      "page": "Feedback & Overlays",
-      "description": "The ⌘K palette: a search field over grouped commands and destinations, run from the keyboard. With an AI handler, the first row hands the typed text to an agent (\"Ask AI\").\n\nWhy — reopened from the Roadmap's Accepted list (2026-11-17): AI elements are the system's focus, and a command entry is the usual way to reach an agent from anywhere; the analytics set now has enough surfaces to need a way to jump between them. A modal dialog over the scrim, 560 wide, placed high so results grow downward without the field moving. The footer teaches the keys with Kbd. \"Ask AI\" comes first whenever there is text, so \"no match\" is never a dead end.\n\nAccessibility — the field is a combobox that owns the listbox; arrows move the active option, Enter runs it, Escape closes and returns focus; ⌘K / Ctrl+K toggles it from anywhere."
-    },
-    "ChatMessage": {
-      "figma": "Chat Message",
-      "nodeId": "2839:1635",
-      "page": "AI",
-      "description": "One turn in a conversation with an agent: the person's message, or the assistant's answer as it streams in. In code, Chat Thread is the log that holds them.\n\nWhy — the two sides are told apart by layout, not only colour: the person's turn is a bubble on surface/container-high aligned right; the assistant's answer is unboxed full-width text on the left, because it is often long and holds tables, lists and charts that a bubble would cramp. The assistant is marked by the Sparkles mark, never a face. While streaming, a caret ends the text and the message is busy; the thread is a polite live log, so screen readers hear the answer once it settles.\n\nCopy rules for agent output — say what happened in plain words (\"I couldn't reach the sales data\"), never a code or stack trace; offer the next step (Retry); never apologise twice. Status text is short and present tense: \"Thinking…\", \"Searching 3 sources…\"."
-    },
-    "PromptInput": {
-      "figma": "Prompt Input",
-      "nodeId": "2839:1677",
-      "page": "AI",
-      "description": "Where a person writes to an agent: a text area that grows with the message, a send button, and a toolbar for attachments and the Model Selector.\n\nWhy — prompts range from three words to a pasted brief, so the field starts at one line and grows to eight before it scrolls. Enter sends, Shift+Enter adds a line. Send is the one Primary control and stays disabled while the field is empty; while the agent answers it becomes Stop in the same place, so stopping never needs a hunt. One focus ring for the whole box, like Input Group."
-    },
-    "Suggestions": {
-      "figma": "Suggestions",
-      "nodeId": "2839:1637",
-      "page": "AI",
-      "description": "Prompt starters and follow-ups as a row of pills — on an empty chat, or under an answer.\n\nWhy — a blank prompt box is the hardest screen in an AI product: people do not know what the agent can do. Suggestions show it by example, written in the person's voice as full questions they could have typed, so choosing one sends exactly what it says. Three or four at most. Pills are outlined, not filled, so they never compete with Send; they wrap rather than scroll out of sight."
-    },
-    "Reasoning": {
-      "figma": "Reasoning",
-      "nodeId": "2840:1609",
-      "page": "AI",
-      "description": "The agent's thinking as a quiet disclosure above its answer: open while it thinks, folded to one line (\"Thought for 12 seconds\") once the answer starts.\n\nWhy — showing the steps builds trust and lets people catch a wrong assumption early, but the answer is what they came for. So the trace is open only while there is nothing else to read, then folds away, one click from reopening. It is set in text/secondary behind a border/subtle rule — visibly a side channel. The label carries the state in words, with a pulse only while thinking."
-    },
-    "ToolCall": {
-      "figma": "Tool Call",
-      "nodeId": "2840:1689",
-      "page": "AI",
-      "description": "One action the agent takes — querying data, sending an email, creating a record — with its status, and the input and output one click away. State=Approval asks the person to approve or deny first.\n\nWhy — an agent acting on someone's data must show what it did, in words first (\"Query sales for May 2026\") and the raw call second, folded. Status reads from the icon and the label, not colour alone. Actions with side effects stop at Approval: the card states what will happen, and Deny is never the Primary. Input and output are monospace because they are data, not prose."
-    },
-    "Sources": {
-      "figma": "Sources",
-      "nodeId": "2840:1734",
-      "page": "AI",
-      "description": "Where an answer came from: a folded list under the answer (\"4 sources\"), with Citation as the numbered marker inside the text.\n\nWhy — an agent's claim is only as good as what it read, so every factual sentence can point to its source and every source is one click away. Folded by default: most readers trust the answer, some want to verify it, and the count alone says evidence exists. Your own documents and web pages get different icons, since \"from your data\" and \"from the web\" carry different weight."
-    },
-    "Citation": {
-      "figma": "Citation",
-      "nodeId": "2840:1736",
-      "page": "AI",
-      "description": "The numbered marker inside an answer's text that points to a source. In code, hover or focus previews the source in a Hover Card.\n\nWhy — a number does not break the sentence the way a link text would, and it matches the numbering in Sources."
-    },
-    "ModelSelector": {
-      "figma": "Model Selector",
-      "nodeId": "2840:1773",
-      "page": "AI",
-      "description": "A compact control in the Prompt Input toolbar that picks which model answers, named by what it is good at, with one line on the trade-off.\n\nWhy — people choose between speed, depth and cost, not version numbers. Each option says what it is for and can carry short capability tags. The trigger is a quiet ghost control showing only the current name, because it is set once and rarely changed; it must never compete with Send. The list is a radio group and opens upward from the toolbar."
+      "description": "Alternate top bar: breadcrumbs (left), Date Indicator (center), and actions incl. search + alerts (right).\n\nWhy — A composition of parts that already exist — Breadcrumb, Date Indicator, search and alerts. Kept as a component so the arrangement is documented, not because it introduces anything new.\n\nHit area — pointer: search and alerts each carry a 24 × 24 target (marked Hit area). On touch, extend the hit area to 48 × 48 px (hit/touch) without changing the visual. See Target size on the Accessibility page."
     }
   }
 }
