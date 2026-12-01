@@ -2,6 +2,12 @@
 
 > Small count or status indicator (e.g. notification counts), in solid semantic colors.
 
+## When to use
+
+**Use it when** showing a small count or status on another element, such as unread items on a nav item.
+
+**Try instead:** Tag for a readable category or status label; Avatar status for presence.
+
 ## Import
 
 ```tsx
@@ -16,6 +22,12 @@ import '@anm/design-system/styles.css' // once, at the app root
 | `color` | `'neutral' \| 'success' \| 'warning' \| 'error' \| 'info'` | no | Default 'neutral'. |
 | `children` | `ReactNode` | yes |  |
 | `className` | `string` | no |  |
+
+## Keyboard & accessibility
+
+No keyboard input of its own.
+
+A count or status as text in a solid colour; give the element it sits on a name that includes the count when the count matters.
 
 ## Design notes (from Figma)
 

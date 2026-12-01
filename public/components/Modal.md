@@ -2,6 +2,12 @@
 
 > Blocking dialog for focused tasks or confirmations; header, body, and footer actions.
 
+## When to use
+
+**Use it when** a short task or confirmation must be finished before continuing.
+
+**Try instead:** Drawer for longer side flows; Banner or Toast for messages; Bottom Sheet on phones.
+
 ## Import
 
 ```tsx
@@ -24,6 +30,15 @@ import '@anm/design-system/styles.css' // once, at the app root
 | `overlay` | `boolean` | no | Render on the Scrim (fixed, full-viewport). Default false: body only. |
 
 Also accepts every attribute of `HTMLAttributes<HTMLDivElement>` (spread onto the root element).
+
+## Keyboard & accessibility
+
+| Key | Does |
+|---|---|
+| Tab / Shift+Tab | Moves within the dialog; focus stays inside while it is open |
+| Escape | Closes |
+
+role="dialog" with aria-modal, named by its title. Focus moves in on open and returns on close.
 
 ## Design notes (from Figma)
 

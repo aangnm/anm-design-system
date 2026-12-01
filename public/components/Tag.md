@@ -2,6 +2,12 @@
 
 > Compact category or status label. Set Color by semantic meaning; enable Dismissible for removable filter chips.
 
+## When to use
+
+**Use it when** labelling an item with a category or status, or showing an active filter as a removable chip.
+
+**Try instead:** Badge for a count or a dot; Button for an action; Toggle Group for a filter people switch on and off.
+
 ## Import
 
 ```tsx
@@ -18,6 +24,14 @@ import '@anm/design-system/styles.css' // once, at the app root
 | `className` | `string` | no |  |
 | `dismissible` | `boolean` | no | Shows a close icon — maps to Figma's "Dismissible" boolean prop. |
 | `onDismiss` | `ButtonHTMLAttributes<HTMLButtonElement>['onClick']` | no |  |
+
+## Keyboard & accessibility
+
+| Key | Does |
+|---|---|
+| Enter / Space | Removes a dismissible tag |
+
+Text in a tint; the remove button is named "Remove <label>" when the label is plain text.
 
 ## Design notes (from Figma)
 

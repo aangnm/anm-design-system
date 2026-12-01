@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Copy, Download, KeyRound, Paperclip, RefreshCw, Share2, ThumbsDown, ThumbsUp } from 'lucide-react'
+import { Download, KeyRound, Paperclip, Share2 } from 'lucide-react'
 import { Button } from '@/components/Button'
 import { ButtonGroup } from '@/components/ButtonGroup'
 import { ChatMessage, ChatThread } from '@/components/ChatMessage'
@@ -32,6 +32,8 @@ import { ApprovalRequest } from '@/components/ApprovalRequest'
 import { ClarifyingQuestion } from '@/components/ClarifyingQuestion'
 import { ContextMeter } from '@/components/ContextMeter'
 import { RunCard } from '@/components/RunCard'
+import { AttachmentChip } from '@/components/AttachmentChip'
+import { MessageActions, type MessageFeedback } from '@/components/MessageActions'
 import { WithSidebar } from './shell'
 
 // Blocks (Figma Templates page, v1.5): three complete screens assembled only
@@ -190,18 +192,20 @@ const sources: Source[] = [
   { title: 'Subscriptions pipeline', url: 'https://app.example.com/reports/subscriptions', kind: 'document' },
   { title: 'SaaS benchmarks 2026', url: 'https://www.example.org/benchmarks/saas-2026', kind: 'web', snippet: 'Median monthly growth for B2B subscriptions was 2.1%.' },
 ]
-const answerActions = (
-  <>
-    <IconButton variant="ghost" size="sm" icon={<Copy />} aria-label="Copy answer" />
-    <IconButton variant="ghost" size="sm" icon={<RefreshCw />} aria-label="Regenerate" />
-    <IconButton variant="ghost" size="sm" icon={<ThumbsUp />} aria-label="Good answer" />
-    <IconButton variant="ghost" size="sm" icon={<ThumbsDown />} aria-label="Bad answer" />
-  </>
-)
+const answerText = 'Subscriptions grew 21.4% in May, mostly from three accounts that moved to annual plans.'
 
 function WorkspaceBlock() {
   const [draft, setDraft] = useState('')
   const [model, setModel] = useState('balanced')
+  const [feedback, setFeedback] = useState<MessageFeedback>(null)
+  const answerActions = (
+    <MessageActions
+      copyText={answerText}
+      onRegenerate={() => {}}
+      feedback={feedback}
+      onFeedback={setFeedback}
+    />
+  )
   return (
     <WithSidebar active="assistant">
       <PageHeader
@@ -223,7 +227,13 @@ function WorkspaceBlock() {
           <ScrollArea aria-label="Conversation" className="min-h-0 flex-1" style={{ height: '100%' }}>
             <div className="p-container-sm">
               <ChatThread aria-label="Conversation with the assistant">
-                <ChatMessage from="user" initials="LR" name="Laura Romero" time="2:14 PM">
+                <ChatMessage
+                  from="user"
+                  initials="LR"
+                  name="Laura Romero"
+                  time="2:14 PM"
+                  attachments={<AttachmentChip name="may-sales.xlsx" meta="XLSX · 248 KB" kind="sheet" />}
+                >
                   <p>Draft the May review for leadership. Start with why Subscriptions grew so fast.</p>
                 </ChatMessage>
                 <ChatMessage

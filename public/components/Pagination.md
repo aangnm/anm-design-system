@@ -2,6 +2,12 @@
 
 > Navigate paged data sets; the active page is filled.
 
+## When to use
+
+**Use it when** splitting a long set of records into pages.
+
+**Try instead:** infinite scroll for feeds; Scroll Area for a short list in a fixed region.
+
 ## Import
 
 ```tsx
@@ -17,6 +23,15 @@ import '@anm/design-system/styles.css' // once, at the app root
 | `pageCount` | `number` | yes |  |
 | `onPageChange` | `(page: number) => void` | no |  |
 | `className` | `string` | no |  |
+
+## Keyboard & accessibility
+
+| Key | Does |
+|---|---|
+| Tab | Moves through Previous, the pages and Next |
+| Enter / Space | Goes to that page |
+
+A nav landmark named Pagination; the current page has aria-current="page".
 
 ## Design notes (from Figma)
 

@@ -2,6 +2,12 @@
 
 > A date with an optional context tag. Date is a text property; the tag is an optional slot controlled by Show tag. The sample copy shows a week label (WK 32) — illustrative content, not part of the component's contract. Retype or swap the tag for any short context label.
 
+## When to use
+
+**Use it when** showing the current date with a context tag in a top bar.
+
+**Try instead:** plain text for dates in content; Date Picker to choose a date.
+
 ## Import
 
 ```tsx
@@ -17,6 +23,12 @@ import '@anm/design-system/styles.css' // once, at the app root
 | `tag` | `ReactNode` | no | Optional short context label shown as a Tag, e.g. "SEM 22". Figma's "Show tag". |
 
 Also accepts every attribute of `HTMLAttributes<HTMLDivElement>` (spread onto the root element).
+
+## Keyboard & accessibility
+
+No keyboard input of its own.
+
+The date and its tag are plain text.
 
 ## Design notes (from Figma)
 

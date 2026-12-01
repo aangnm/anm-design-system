@@ -2,6 +2,12 @@
 
 > A full analytics table: toolbar (search, faceted filters, Columns menu, actions), sortable and selectable rows, and a footer with the row count and Pagination. Built from Search, Faceted Filter, Button, Icon Button, Checkbox, Tag and Pagination instances.
 
+## When to use
+
+**Use it when** people search, filter, sort, select and act on rows of data.
+
+**Try instead:** Table for a small read-only table; List for single-column items; Benchmark Table for ranked comparisons.
+
 ## Import
 
 ```tsx
@@ -27,6 +33,15 @@ import '@anm/design-system/styles.css' // once, at the app root
 | `emptyMessage` | `string` | no |  |
 | `errorMessage` | `string` | no |  |
 | `className` | `string` | no |  |
+
+## Keyboard & accessibility
+
+| Key | Does |
+|---|---|
+| Tab | Moves through the toolbar, sort buttons, row checkboxes and actions |
+| Enter / Space | Sorts by a column or toggles a row |
+
+A real table in a scrollable region; sorted columns carry aria-sort, and selection and result counts are announced.
 
 ## Design notes (from Figma)
 

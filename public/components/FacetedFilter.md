@@ -2,6 +2,12 @@
 
 > A dashed trigger that opens a checklist of one column's values, each with its count. Once values are picked, the trigger shows them as chips (or "3 selected" past two).
 
+## When to use
+
+**Use it when** filtering a table by one column's values, with counts.
+
+**Try instead:** Multi-select inside a form; Search for free-text filtering.
+
 ## Import
 
 ```tsx
@@ -19,6 +25,16 @@ import '@anm/design-system/styles.css' // once, at the app root
 | `onChange` | `(selected: string[]) => void` | yes |  |
 | `searchable` | `boolean` | no | Show a search field above the list (on by default past 7 options). |
 | `className` | `string` | no |  |
+
+## Keyboard & accessibility
+
+| Key | Does |
+|---|---|
+| Enter / Space | Opens the checklist or toggles a value |
+| Tab | Moves through the search field and values |
+| Escape | Closes |
+
+Values are checkboxes with their counts in the name; the panel is a labelled dialog.
 
 ## Design notes (from Figma)
 

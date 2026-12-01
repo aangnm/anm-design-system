@@ -2,6 +2,12 @@
 
 > Calendar for date selection, shown in a popover from a date input. Selected day = interactive/primary; today = ring; navigate months via chevrons. Use with disableFuture where future dates are invalid.
 
+## When to use
+
+**Use it when** picking a single date, ideally near today.
+
+**Try instead:** Date Range Picker for a period; Input with a format hint for dates far in the past, such as birthdays.
+
 ## Import
 
 ```tsx
@@ -19,6 +25,15 @@ import '@anm/design-system/styles.css' // once, at the app root
 | `disableFuture` | `boolean` | no | Disable every date after today (Figma: "use with disableFuture"). |
 | `isDateDisabled` | `(date: Date) => boolean` | no | Return true for days that cannot be chosen; they render greyed and never fire onChange. |
 | `className` | `string` | no |  |
+
+## Keyboard & accessibility
+
+| Key | Does |
+|---|---|
+| Tab | Moves to the month buttons and the days |
+| Enter / Space | Picks the focused day |
+
+Days are buttons named with the full date ("Wednesday, May 27, 2026"); the selected day is aria-pressed and today is aria-current="date".
 
 ## Design notes (from Figma)
 

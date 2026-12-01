@@ -2,6 +2,12 @@
 
 > Determinate progress bar for an ongoing task, with an optional value label.
 
+## When to use
+
+**Use it when** a task's progress can be measured.
+
+**Try instead:** Spinner when it cannot; Stepper for steps in a process people control.
+
 ## Import
 
 ```tsx
@@ -18,6 +24,12 @@ import '@anm/design-system/styles.css' // once, at the app root
 | `showLabel` | `boolean` | no | Hide the "label / value%" row and render only the track. |
 
 Also accepts every attribute of `HTMLAttributes<HTMLDivElement>` (spread onto the root element).
+
+## Keyboard & accessibility
+
+No keyboard input of its own.
+
+role="progressbar" with aria-valuenow and a label.
 
 ## Design notes (from Figma)
 

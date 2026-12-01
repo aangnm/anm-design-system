@@ -2,6 +2,12 @@
 
 > A grid of rows × columns where each cell's tint shows its value — sessions by weekday and hour, conversion by channel and week. Hover a cell for its exact value in a Chart Tooltip.
 
+## When to use
+
+**Use it when** showing values across two dimensions, such as weekday by hour.
+
+**Try instead:** Bar Chart for one dimension; Table when exact values matter more than the pattern.
+
 ## Import
 
 ```tsx
@@ -23,6 +29,12 @@ import '@anm/design-system/styles.css' // once, at the app root
 | `valueLabel` | `string` | no | Name of the measure in the tooltip. |
 
 Also accepts every attribute of `HTMLAttributes<HTMLDivElement>` (spread onto the root element).
+
+## Keyboard & accessibility
+
+No keyboard input of its own.
+
+role="img" with an aria-label summarising the range and the highest cell; cell values show on hover.
 
 ## Design notes (from Figma)
 

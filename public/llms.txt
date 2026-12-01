@@ -4,7 +4,7 @@
 
 The anm design system is for building products: by hand in Figma, by hand in code, or with **AI agents** prototyping in either. All three draw on the same components and tokens. Two sets get extra depth: **analytics dashboards** (charts, the Data Table, filters, date ranges, KPIs) and **AI elements** (chat, prompt input, reasoning, tool calls, sources, and agent runs, approvals and clarifying questions). This page is the short version of the rules, for designers, engineers and agents alike; every component's docs page adds its own **Design notes** from Figma (the "Why —" behind it).
 
-Machine-readable index: [`/llms.txt`](./llms.txt) lists every component with its import and design notes in one plain-text file.
+Machine-readable index: [`/llms.txt`](./llms.txt) lists every component with its import and design notes in one plain-text file; [`/llms-full.txt`](./llms-full.txt) inlines every component page (when to use it, props, keyboard, design notes) for one-fetch loading. Each component page says when to use it and what to try instead; read that before picking a component.
 
 ## Use what exists
 
@@ -78,14 +78,18 @@ Every story runs as a test in CI with axe. To pass:
 ### AI
 
 - [ApprovalRequest](https://aangnm.github.io/anm-design-system/components/ApprovalRequest.md): A decision an agent can’t make alone: what it wants to do, how risky it is and the facts to check, then Deny, Always allow or Allow once. Once answered, the buttons give way to the outcome.
+- [AttachmentChip](https://aangnm.github.io/anm-design-system/components/AttachmentChip.md): A file going with a message: in Prompt Input's attachments row before sending, and above the person's own message after. A tile with the file's kind, the name, one line of meta and Remove.
+- [BranchSwitcher](https://aangnm.github.io/anm-design-system/components/BranchSwitcher.md): Steps between versions of an answer, or of an edited prompt: Previous, "2 / 3", Next. Previous is disabled on the first version and Next on the last.
 - [ChatMessage](https://aangnm.github.io/anm-design-system/components/ChatMessage.md): One turn in a conversation with an agent: the person's message, or the assistant's answer as it streams in. In code, Chat Thread is the log that holds them.
 - [ClarifyingQuestion](https://aangnm.github.io/anm-design-system/components/ClarifyingQuestion.md): The agent stops to ask before it guesses: the question, the context that made it ask, up to four numbered answers and a field for another one. Once answered, it folds to the choice and who made it.
 - [ContextMeter](https://aangnm.github.io/anm-design-system/components/ContextMeter.md): How much of the model’s context window a conversation has used: a small ring and the percentage, for the foot of Prompt Input or a chat header. The exact token counts are in its tooltip.
+- [MessageActions](https://aangnm.github.io/anm-design-system/components/MessageActions.md): The quiet row under an assistant answer: Copy, Regenerate, Good answer and Bad answer, with a Branch Switcher first when the answer has more than one version. In code it goes in Chat Message's actions slot, which shows it only once the answer has settled.
 - [ModelSelector](https://aangnm.github.io/anm-design-system/components/ModelSelector.md): A compact control in the Prompt Input toolbar that picks which model answers, named by what it is good at, with one line on the trade-off.
 - [PromptInput](https://aangnm.github.io/anm-design-system/components/PromptInput.md): Where a person writes to an agent: a text area that grows with the message, a send button, and a toolbar for attachments and the Model Selector.
 - [Reasoning](https://aangnm.github.io/anm-design-system/components/Reasoning.md): The agent's thinking as a quiet disclosure above its answer: open while it thinks, folded to one line ("Thought for 12 seconds") once the answer starts.
 - [RunCard](https://aangnm.github.io/anm-design-system/components/RunCard.md): An agent run while it happens and after: the task, its status in words, each step with its own status and timing, and the one action that fits the moment (Stop while running, Retry after a failure).
 - [Sources](https://aangnm.github.io/anm-design-system/components/Sources.md): Where an answer came from: a folded list under the answer ("4 sources"), with Citation as the numbered marker inside the text.
+- [StarterCards](https://aangnm.github.io/anm-design-system/components/StarterCards.md): One way to start a conversation, on an empty chat: an icon, a title and one line saying what the answer will contain. Choosing it sends its prompt. Two to four sit in a grid.
 - [Suggestions](https://aangnm.github.io/anm-design-system/components/Suggestions.md): Prompt starters and follow-ups as a row of pills — on an empty chat, or under an answer.
 - [ToolCall](https://aangnm.github.io/anm-design-system/components/ToolCall.md): One action the agent takes — querying data, sending an email, creating a record — with its status, and the input and output one click away. State=Approval asks the person to approve or deny first.
 
@@ -198,3 +202,7 @@ Every story runs as a test in CI with axe. To pass:
 - [PageHeader](https://aangnm.github.io/anm-design-system/components/PageHeader.md): Page/section header — title + subtitle on the left, actions (Icon Button + primary Button) on the right, over a bottom hairline. Add a Breadcrumb above for nested pages. Built from Button + Icon Button.
 - [TableToolbar](https://aangnm.github.io/anm-design-system/components/TableToolbar.md): Search + active filter chips on the left, a secondary icon action and one primary action on the right — the header row that sits above Table or Benchmark Table.
 - [Timeline](https://aangnm.github.io/anm-design-system/components/Timeline.md): An ordered event history per account — payments, reconciliations, transfers — a colored marker per event type joined by a connecting line, with a relative timestamp and one line of detail per entry. Event colors reuse the semantic palette already established by Benchmark Table’s tier chips (success/info/warning), not a new marker palette.
+
+## Everything in one file
+
+- [llms-full.txt](https://aangnm.github.io/anm-design-system/llms-full.txt): this file with every component page inlined.

@@ -2,6 +2,12 @@
 
 > Multi-line text input for notes and longer entries. States: Default/Hover/Focus/Disabled/Error/Focus + Error. Atomic — pair with Form Field for label + helper.
 
+## When to use
+
+**Use it when** entering several lines of text: notes, descriptions, feedback.
+
+**Try instead:** Input for one line; Prompt Input for messages to an agent.
+
 ## Import
 
 ```tsx
@@ -16,6 +22,12 @@ import '@anm/design-system/styles.css' // once, at the app root
 | `error` | `boolean` | no | Default false. |
 
 Also accepts every attribute of `TextareaHTMLAttributes<HTMLTextAreaElement>` (spread onto the root element).
+
+## Keyboard & accessibility
+
+No keyboard input of its own.
+
+A native textarea; wrap it in a Form Field for its label and messages.
 
 ## Design notes (from Figma)
 

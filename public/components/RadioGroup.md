@@ -2,6 +2,12 @@
 
 > A legend + optional helper text over a stack of Radio options — the wrapper Form Field never generalized to. Form Field labels one control; this labels a set.
 
+## When to use
+
+**Use it when** a labelled set of two to six mutually exclusive options.
+
+**Try instead:** Choice Tile when each option needs a description; Select for more options; Segmented Control to switch views.
+
 ## Import
 
 ```tsx
@@ -22,6 +28,15 @@ import '@anm/design-system/styles.css' // once, at the app root
 | `onValueChange` | `(value: string) => void` | no |  |
 | `disabled` | `boolean` | no |  |
 | `className` | `string` | no |  |
+
+## Keyboard & accessibility
+
+| Key | Does |
+|---|---|
+| Tab | Enters the group on the chosen option |
+| ↑ ↓ ← → | Change the choice |
+
+A fieldset with a legend and helper text.
 
 ## Design notes (from Figma)
 

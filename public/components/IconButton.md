@@ -2,6 +2,12 @@
 
 > Icon-only button. Type (Primary / Secondary / Ghost) x Size (SM 32 / MD 36 / LG 48) x State (Default / Hover / Focus / Disabled). State mirrors Button exactly: Hover adds the 8% state layer in the icon colour, Focus adds the shared Focus ring, 2px wide and 2px outside, over the default fill, Disabled uses interactive/disabled with the icon on text/disabled. Swap the icon instance for any Lucide glyph; always give it an accessible label in code.
 
+## When to use
+
+**Use it when** an action is clear from a familiar icon and space is tight; it always carries an accessible name.
+
+**Try instead:** Button when the action needs words; Toggle Group for options that stay on.
+
 ## Import
 
 ```tsx
@@ -19,6 +25,14 @@ import '@anm/design-system/styles.css' // once, at the app root
 | `aria-label` | `string` | yes | Required — an icon-only control has no visible label. |
 
 Also accepts every attribute of `ButtonHTMLAttributes<HTMLButtonElement>` (spread onto the root element).
+
+## Keyboard & accessibility
+
+| Key | Does |
+|---|---|
+| Enter / Space | Runs the action |
+
+Requires an aria-label; a Tooltip should show the same name.
 
 ## Design notes (from Figma)
 

@@ -2,6 +2,12 @@
 
 > Multi-select / combobox — a select that holds multiple values as removable chips (Tag, dismissible) with a chevron affordance. Opens the same Menu panel as Dropdown Menu. For a single value use Select.
 
+## When to use
+
+**Use it when** choosing several values from a list, seeing each choice as a chip.
+
+**Try instead:** Checkbox group for up to about six visible options; Faceted Filter for filtering a table column; Combobox for one value.
+
 ## Import
 
 ```tsx
@@ -23,6 +29,16 @@ import '@anm/design-system/styles.css' // once, at the app root
 | `disabled` | `boolean` | no | Maps to Figma's State=Disabled. |
 | `defaultOpen` | `boolean` | no | Maps to Figma's State=Open — the initial open state; the component tracks it afterwards. |
 | `className` | `string` | no |  |
+
+## Keyboard & accessibility
+
+| Key | Does |
+|---|---|
+| Enter / Space | Opens the list |
+| Tab | Moves through the options and chips |
+| Escape | Closes |
+
+role="combobox" with aria-expanded; each chip's remove button names the value it removes.
 
 ## Design notes (from Figma)
 

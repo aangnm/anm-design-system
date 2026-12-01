@@ -2,12 +2,24 @@
 
 > Generic surface for grouping related content.
 
+## When to use
+
+**Use it when** grouping related content on one surface, such as a chart with its title.
+
+**Try instead:** Content Panel for a titled panel with controls; Metric Card for a KPI; List for rows.
+
 ## Import
 
 ```tsx
 import { CardDescription } from '@anm/design-system'
 import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+## Keyboard & accessibility
+
+No keyboard input of its own.
+
+Secondary text under the card title.
 
 ## Design notes (from Figma)
 

@@ -2,6 +2,12 @@
 
 > Elevated list of actions or options. Compose from Menu Item.
 
+## When to use
+
+**Use it when** listing actions or options inside a dropdown, context menu or popover.
+
+**Try instead:** List for content; Select for form values.
+
 ## Import
 
 ```tsx
@@ -10,6 +16,16 @@ import '@anm/design-system/styles.css' // once, at the app root
 ```
 
 Also accepts every attribute of `HTMLAttributes<HTMLDivElement>` (spread onto the root element).
+
+## Keyboard & accessibility
+
+| Key | Does |
+|---|---|
+| ↓ ↑ | Move through enabled items, wrapping |
+| Home / End | First or last item |
+| Enter / Space | Runs the item |
+
+role="menu" with menuitem buttons; disabled items are skipped.
 
 ## Design notes (from Figma)
 

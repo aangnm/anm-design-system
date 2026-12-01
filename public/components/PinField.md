@@ -2,6 +2,12 @@
 
 > Four-box entry for a short numeric code, such as a 4-digit PIN: a label, four masked digit boxes and a helper or error line. 358 wide, boxes 56 high. State = Default, Focus (the next empty box takes the focus/ring), Error (all four boxes semantic/error) and Disabled; Filled = 0–4 shows how many digits are entered, each as a masked dot. Property: Label.
 
+## When to use
+
+**Use it when** entering a short numeric code such as a 4-digit PIN.
+
+**Try instead:** Input for codes longer than six digits or with letters.
+
 ## Import
 
 ```tsx
@@ -22,6 +28,15 @@ import '@anm/design-system/styles.css' // once, at the app root
 | `disabled` | `boolean` | no |  |
 | `onComplete` | `(value: string) => void` | no | Called once all digits are entered. |
 | `className` | `string` | no |  |
+
+## Keyboard & accessibility
+
+| Key | Does |
+|---|---|
+| 0–9 | Types the next digit |
+| Backspace | Deletes the last digit |
+
+One labelled input with one-time-code autocomplete drawn as four boxes, so paste and autofill fill every box; the helper and error are announced.
 
 ## Design notes (from Figma)
 

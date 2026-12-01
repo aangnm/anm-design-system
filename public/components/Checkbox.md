@@ -2,6 +2,12 @@
 
 > Multi-select or indeterminate choice within a group. Two axes: Value (Unchecked, Checked, Indeterminate) × State (Default, Hover, Focus, Disabled), so every combination exists, including Checked + Disabled and Checked + Focus.
 
+## When to use
+
+**Use it when** people choose any number of options, or confirm one statement (I agree).
+
+**Try instead:** Switch for a setting that applies at once; Radio for one choice of several; Multi-select for a long list.
+
 ## Import
 
 ```tsx
@@ -17,6 +23,14 @@ import '@anm/design-system/styles.css' // once, at the app root
 | `label` | `string` | no |  |
 
 Also accepts every attribute of `Omit<InputHTMLAttributes<HTMLInputElement>, 'type' | 'size'>` (spread onto the root element).
+
+## Keyboard & accessibility
+
+| Key | Does |
+|---|---|
+| Space | Checks or unchecks |
+
+A native checkbox with a visible label; indeterminate is set on the input itself.
 
 ## Design notes (from Figma)
 

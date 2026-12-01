@@ -2,6 +2,12 @@
 
 > A decision an agent can’t make alone: what it wants to do, how risky it is and the facts to check, then Deny, Always allow or Allow once. Once answered, the buttons give way to the outcome.
 
+## When to use
+
+**Use it when** an agent wants to do something consequential that a person should read before allowing: an amount, an account, a deletion.
+
+**Try instead:** Tool Call's Approval state for a quick yes/no on one step inside a running thread; Modal (Destructive) for a person's own irreversible action.
+
 ## Import
 
 ```tsx
@@ -28,6 +34,15 @@ import '@anm/design-system/styles.css' // once, at the app root
 | `onDeny` | `() => void` | no |  |
 | `icon` | `ReactNode` | no | Replaces the shield in the app tile. |
 | `className` | `string` | no |  |
+
+## Keyboard & accessibility
+
+| Key | Does |
+|---|---|
+| Tab | Moves through Deny, Always allow and Allow once |
+| Enter / Space | Makes the decision |
+
+An article named by its title. Risk is a word on a Tag, not only a colour. After a decision, focus moves to the outcome line, a status region, so the result is announced.
 
 ## Design notes (from Figma)
 

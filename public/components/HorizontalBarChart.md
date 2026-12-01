@@ -2,6 +2,12 @@
 
 > Horizontal bars, one row per category: label, bar, exact value at the bar's end. For rankings and long category names (accounts, campaigns, pages).
 
+## When to use
+
+**Use it when** ranking categories, or comparing many or long-named categories.
+
+**Try instead:** Bar Chart for a few short categories over time; Donut Chart for parts of one total.
+
 ## Import
 
 ```tsx
@@ -20,6 +26,12 @@ import '@anm/design-system/styles.css' // once, at the app root
 | `formatValue` | `(value: number) => string` | no |  |
 
 Also accepts every attribute of `HTMLAttributes<HTMLDivElement>` (spread onto the root element).
+
+## Keyboard & accessibility
+
+No keyboard input of its own.
+
+role="img"; every value is printed at its bar's end.
 
 ## Design notes (from Figma)
 

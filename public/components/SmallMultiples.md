@@ -2,6 +2,12 @@
 
 > Small Multiples — the same small area chart repeated once per category, in a grid, so shapes compare at a glance. Use it instead of a Line Chart with more than four crossing series.
 
+## When to use
+
+**Use it when** comparing the shape of the same measure across many categories.
+
+**Try instead:** Line Chart with a few series on one axis; Heatmap for values across two dimensions.
+
 ## Import
 
 ```tsx
@@ -24,6 +30,12 @@ import '@anm/design-system/styles.css' // once, at the app root
 | `plotHeight` | `number` | no | Plot height of each panel, px. |
 
 Also accepts every attribute of `HTMLAttributes<HTMLDivElement>` (spread onto the root element).
+
+## Keyboard & accessibility
+
+No keyboard input of its own.
+
+Each panel is its own labelled image.
 
 ## Design notes (from Figma)
 

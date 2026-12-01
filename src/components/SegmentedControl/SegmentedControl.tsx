@@ -1,3 +1,4 @@
+import { moveFocus } from '@/lib/rovingFocus'
 import { cn } from '@/lib/utils'
 
 // Mirrors the Segmented Control component (Core page): a mutually exclusive
@@ -22,18 +23,29 @@ export interface SegmentedControlProps {
 
 export function SegmentedControl({ options, value, onChange, className }: SegmentedControlProps) {
   return (
-    <div role="radiogroup" className={cn('inline-flex items-center gap-2px rounded-md bg-surface-container-high p-2px', className)}>
-      {options.map((option) => {
+    <div
+      role="radiogroup"
+      className={cn('inline-flex items-center gap-2px rounded-md bg-surface-container-high p-2px', className)}
+      onKeyDown={(e) => {
+        // A radio group: arrows move the selection with the focus.
+        const to = moveFocus(e, '[role="radio"]', 'both')
+        if (to?.dataset.value) onChange(to.dataset.value)
+      }}
+    >
+      {options.map((option, i) => {
         const active = option.value === value
+        const stop = active || (i === 0 && !options.some((o) => o.value === value))
         return (
           <button
             key={option.value}
             type="button"
             role="radio"
             aria-checked={active}
+            data-value={option.value}
+            tabIndex={stop ? 0 : -1}
             onClick={() => onChange(option.value)}
             className={cn(
-              'rounded-sm px-12px py-6px text-text-xs font-medium leading-5 transition-colors',
+              'rounded-sm px-12px py-6px text-text-xs font-medium leading-5 outline-none transition-colors focus-visible:focus-ring',
               active ? 'bg-surface-page text-text-primary' : 'text-text-secondary hover:text-text-primary',
             )}
           >

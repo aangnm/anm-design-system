@@ -16,9 +16,9 @@ Every pull request runs `.github/workflows/ci.yml`: typecheck, a check that `src
 
 ## Docs for people and agents
 
-Storybook opens on **Start here** (the short rules) and **Foundations** (color, type, spacing and density, radius and elevation, motion — generated from the token export, each colour token with the components that use it). Every component's docs page starts with its import line, offers **Copy for AI** and **View as Markdown**, and carries its Figma design notes under the props table.
+Storybook opens on **Start here** (the short rules) and **Foundations** (color, type, spacing and density, radius and elevation, motion — generated from the token export, each colour token with the components that use it). Every component's docs page starts with its import line, says **when to use it** and what to try instead, offers **Copy page**, **Copy prompt** and **View as Markdown**, has a **Keyboard & accessibility** table, and carries its Figma design notes.
 
-`npm run docs:build` (`scripts/build-docs.mjs`, also run before every Storybook build) generates the data behind this: `src/docs/component-api.json` (props read from each component's TypeScript), `src/docs/token-usage.json`, one Markdown page per component in `public/components/`, and `public/llms.txt`, which links them. The hosted Storybook serves them at `/components/<Name>.md` and `/llms.txt`. The content is plain Markdown and JSON, so it moves unchanged to a future docs site.
+`npm run docs:build` (`scripts/build-docs.mjs`, also run before every Storybook build) generates the data behind this: `src/docs/component-api.json` (props read from each component's TypeScript), `src/docs/token-usage.json`, one Markdown page per component in `public/components/`, `public/llms.txt`, which links them, and `public/llms-full.txt`, which inlines them all. Keyboard tables come from `src/docs/keyboard.json` (hand-kept: change an entry when a component's keys change). The hosted Storybook serves them at `/components/<Name>.md`, `/llms.txt` and `/llms-full.txt`. The content is plain Markdown and JSON, so it moves unchanged to a future docs site.
 
 ## Figma scripts
 

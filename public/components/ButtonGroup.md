@@ -2,6 +2,12 @@
 
 > Related Buttons and Icon Buttons joined into one control — Previous / Today / Next, a split Export button, zoom out / in.
 
+## When to use
+
+**Use it when** related actions belong together as one control: Previous / Today / Next, a split button, zoom in / out.
+
+**Try instead:** Segmented Control for choosing one view; Toggle Group for options that stay on.
+
 ## Import
 
 ```tsx
@@ -18,6 +24,14 @@ import '@anm/design-system/styles.css' // once, at the app root
 | `size` | `'sm' \| 'md'` | no | Corner radius of the outer ends: match the Button size (SM uses sm, MD and LG use md). |
 
 Also accepts every attribute of `HTMLAttributes<HTMLDivElement>` (spread onto the root element).
+
+## Keyboard & accessibility
+
+| Key | Does |
+|---|---|
+| Tab | Moves through each button |
+
+role="group"; give it an aria-label when the buttons alone do not say what they control.
 
 ## Design notes (from Figma)
 

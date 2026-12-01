@@ -2,6 +2,12 @@
 
 > The menu opened by a right click (or the Menu key / Shift+F10) on an area — a table row, a chart, a canvas — at the point where it was opened.
 
+## When to use
+
+**Use it when** power users need actions on an area by right click or the Menu key, as a shortcut.
+
+**Try instead:** Dropdown Menu as the visible way to the same actions, which must always exist.
+
 ## Import
 
 ```tsx
@@ -17,6 +23,18 @@ import '@anm/design-system/styles.css' // once, at the app root
 | `children` | `ReactNode` | yes | The area that opens the menu. |
 | `label` | `string` | no | Accessible name of the menu. |
 | `className` | `string` | no |  |
+
+## Keyboard & accessibility
+
+| Key | Does |
+|---|---|
+| Menu key / Shift+F10 | Opens the menu on the focused area |
+| ↓ ↑ | Move through items |
+| Home / End | First or last item |
+| Enter | Runs the item |
+| Escape / Tab | Closes |
+
+A shortcut only: the same actions must also be reachable from a visible Dropdown Menu.
 
 ## Design notes (from Figma)
 

@@ -2,6 +2,12 @@
 
 > Brief helper text on hover/focus. Keep to a short phrase; never place essential-only info here.
 
+## When to use
+
+**Use it when** a control needs a short name or hint on hover and focus, such as an Icon Button.
+
+**Try instead:** Hover Card for a richer preview; Popover for interactive content; visible text for anything people must read.
+
 ## Import
 
 ```tsx
@@ -15,6 +21,12 @@ import '@anm/design-system/styles.css' // once, at the app root
 |---|---|---|---|
 | `children` | `ReactNode` | yes |  |
 | `className` | `string` | no |  |
+
+## Keyboard & accessibility
+
+No keyboard input of its own.
+
+The bubble only. Attach it to a control that also has the same name, so nothing is hover-only.
 
 ## Design notes (from Figma)
 

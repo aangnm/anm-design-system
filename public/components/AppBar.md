@@ -2,6 +2,12 @@
 
 > Top bar for a phone-width screen: menu button, Date Indicator (date and week tag) and Avatar, 56 high, on surface/container over a border/subtle hairline. Show date is a boolean property.
 
+## When to use
+
+**Use it when** the top of a phone-width screen.
+
+**Try instead:** Navbar or Topbar on wider screens.
+
 ## Import
 
 ```tsx
@@ -19,6 +25,14 @@ import '@anm/design-system/styles.css' // once, at the app root
 | `trailing` | `ReactNode` | no | Right slot, usually an Avatar (wrap it in a button if it opens a menu). |
 
 Also accepts every attribute of `HTMLAttributes<HTMLElement>` (spread onto the root element).
+
+## Keyboard & accessibility
+
+| Key | Does |
+|---|---|
+| Tab | Moves to the menu button and the avatar |
+
+The menu button carries an accessible name; the date is text.
 
 ## Design notes (from Figma)
 

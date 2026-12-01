@@ -2,6 +2,12 @@
 
 > Single-line text field. Wrap in a Form Field for label + helper/error. Supports a leading icon. States: Default/Hover/Focus/Disabled/Error/Focus + Error.
 
+## When to use
+
+**Use it when** entering a short single-line value: a name, an email, an amount.
+
+**Try instead:** Textarea for several lines; Input Group for units or prefixes; Select or Combobox to choose from a list.
+
 ## Import
 
 ```tsx
@@ -18,6 +24,12 @@ import '@anm/design-system/styles.css' // once, at the app root
 | `leadingIcon` | `ReactNode` | no | Icon rendered before the value — maps to Figma's "Leading icon" slot. |
 
 Also accepts every attribute of `Omit<InputHTMLAttributes<HTMLInputElement>, 'size'>` (spread onto the root element).
+
+## Keyboard & accessibility
+
+No keyboard input of its own.
+
+A native input; wrap it in a Form Field for its label and messages. Error sets aria-invalid.
 
 ## Design notes (from Figma)
 

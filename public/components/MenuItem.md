@@ -2,6 +2,12 @@
 
 > A single row within a Menu — icon + label, with Default/Hover/Disabled states.
 
+## When to use
+
+**Use it when** one action or option inside a Menu.
+
+**Try instead:** List Row for content rows.
+
 ## Import
 
 ```tsx
@@ -17,6 +23,14 @@ import '@anm/design-system/styles.css' // once, at the app root
 | `leadingIcon` | `boolean` | no | Maps to Figma's "Leading icon" boolean. Default true. |
 
 Also accepts every attribute of `ButtonHTMLAttributes<HTMLButtonElement>` (spread onto the root element).
+
+## Keyboard & accessibility
+
+| Key | Does |
+|---|---|
+| Enter / Space | Runs the item |
+
+role="menuitem"; the icon is decorative.
 
 ## Design notes (from Figma)
 

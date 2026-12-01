@@ -2,6 +2,12 @@
 
 > The agent stops to ask before it guesses: the question, the context that made it ask, up to four numbered answers and a field for another one. Once answered, it folds to the choice and who made it.
 
+## When to use
+
+**Use it when** an instruction is ambiguous and a wrong guess would waste work, and the likely answers can be listed.
+
+**Try instead:** Suggestions for optional follow-ups that do not block; a plain Chat Message question when the answer is open-ended.
+
 ## Import
 
 ```tsx
@@ -25,6 +31,17 @@ import '@anm/design-system/styles.css' // once, at the app root
 | `onSkip` | `() => void` | no | Shows Skip. |
 | `answeredNote` | `string` | no | Under the answer once given: "Answered by Laura Romero · 9:44 AM". |
 | `className` | `string` | no |  |
+
+## Keyboard & accessibility
+
+| Key | Does |
+|---|---|
+| ↑ ↓ ← → | Move between answers |
+| 1–4 | Pick an answer from anywhere in the card except the text field |
+| Enter | In the text field, sends the typed answer |
+| Tab | Moves to the text field, Skip and Continue |
+
+Answers are a radio group with one Tab stop. The card is an article named by the question.
 
 ## Design notes (from Figma)
 

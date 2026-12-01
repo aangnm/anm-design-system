@@ -2,6 +2,12 @@
 
 > Pinned bottom bar for a phone screen: an optional summary line, one Primary Button LG and an optional Secondary. Properties: Summary (text), Show summary, Show secondary. Bottom padding of 32 clears the home indicator.
 
+## When to use
+
+**Use it when** a phone screen has one main action that must stay in reach.
+
+**Try instead:** a Button at the end of the content on wider screens; Page Header actions on desktop.
+
 ## Import
 
 ```tsx
@@ -21,6 +27,14 @@ import '@anm/design-system/styles.css' // once, at the app root
 | `onSecondary` | `() => void` | no |  |
 
 Also accepts every attribute of `HTMLAttributes<HTMLDivElement>` (spread onto the root element).
+
+## Keyboard & accessibility
+
+| Key | Does |
+|---|---|
+| Tab | Moves through its buttons |
+
+Holds ordinary Buttons; the summary line is plain text, so it is read in order before them.
 
 ## Design notes (from Figma)
 

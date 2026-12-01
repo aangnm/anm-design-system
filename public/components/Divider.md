@@ -2,6 +2,12 @@
 
 > 1px rule separating content. Orientation: Horizontal (spans width) or Vertical (spans height). Bound to border/subtle, the one decorative rule colour.
 
+## When to use
+
+**Use it when** separating groups of content that spacing alone does not separate clearly.
+
+**Try instead:** Spacing between sections when it is enough; Card when the groups need their own surface.
+
 ## Import
 
 ```tsx
@@ -16,6 +22,12 @@ import '@anm/design-system/styles.css' // once, at the app root
 | `orientation` | `DividerOrientation` | no |  |
 
 Also accepts every attribute of `HTMLAttributes<HTMLDivElement>` (spread onto the root element).
+
+## Keyboard & accessibility
+
+No keyboard input of its own.
+
+role="separator" with its orientation.
 
 ## Design notes (from Figma)
 

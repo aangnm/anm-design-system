@@ -43,6 +43,8 @@ export interface ChatMessageProps extends Omit<HTMLAttributes<HTMLDivElement>, '
   before?: ReactNode
   /** Parts below the answer: Sources, Suggestions. */
   after?: ReactNode
+  /** Attachment Chips sent with a user message, above the bubble (v1.11). */
+  attachments?: ReactNode
 }
 
 /** The assistant's mark — Sparkles on a neutral disc, never a face. */
@@ -65,6 +67,7 @@ export function ChatMessage({
   actions,
   before,
   after,
+  attachments,
   className,
   children,
   ...props
@@ -81,6 +84,11 @@ export function ChatMessage({
       <div className={cn('flex justify-end gap-12px', className)} {...props}>
         <div className="flex max-w-[80%] flex-col items-end gap-4px">
           {header}
+          {attachments ? (
+            <div role="group" aria-label="Attachments" className="flex flex-wrap justify-end gap-8px">
+              {attachments}
+            </div>
+          ) : null}
           <div className="rounded-lg rounded-tr-xs bg-surface-container-high px-14px py-10px text-sm leading-6 text-text-primary [&_p]:m-0 [&_p+p]:mt-8px">{children}</div>
         </div>
         {initials ? <Avatar initials={initials} size="md" /> : null}

@@ -24,6 +24,8 @@ export interface PromptInputProps extends Omit<TextareaHTMLAttributes<HTMLTextAr
   onStop?: () => void
   /** Controls at the bottom left: attach, Model Selector. */
   toolbar?: ReactNode
+  /** Attachment Chips above the text, before sending (v1.11). */
+  attachments?: ReactNode
   /** One quiet line under the box. */
   hint?: ReactNode
   /** Rows before the field scrolls (default 8). */
@@ -40,6 +42,7 @@ export function PromptInput({
   status = 'idle',
   onStop,
   toolbar,
+  attachments,
   hint,
   maxRows = 8,
   placeholder = 'Ask about your data…',
@@ -71,6 +74,11 @@ export function PromptInput({
           disabled ? 'border-border-subtle bg-interactive-disabled' : 'border-border-default hover:border-border-emphasis',
         )}
       >
+        {attachments ? (
+          <div role="group" aria-label="Attachments" className="flex flex-wrap gap-8px">
+            {attachments}
+          </div>
+        ) : null}
         <textarea
           ref={ref}
           rows={1}

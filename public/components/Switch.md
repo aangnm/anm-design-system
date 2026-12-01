@@ -2,6 +2,12 @@
 
 > Immediate on/off toggle for settings that apply instantly (no explicit save). Focus state uses the focus/ring token, matching Input/Button.
 
+## When to use
+
+**Use it when** a setting takes effect immediately, with no save step.
+
+**Try instead:** Checkbox in a form that is submitted; Segmented Control for more than two states.
+
 ## Import
 
 ```tsx
@@ -16,6 +22,14 @@ import '@anm/design-system/styles.css' // once, at the app root
 | `label` | `string` | no |  |
 
 Also accepts every attribute of `Omit<InputHTMLAttributes<HTMLInputElement>, 'type' | 'size'>` (spread onto the root element).
+
+## Keyboard & accessibility
+
+| Key | Does |
+|---|---|
+| Space | Turns it on or off |
+
+A native checkbox with role="switch" and a visible label.
 
 ## Design notes (from Figma)
 

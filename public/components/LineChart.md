@@ -2,6 +2,12 @@
 
 > Line Chart — trend over time for 1–8 series (chart/series-N in fixed order). 2px lines, end markers with a 2px surface ring, recessive gridlines/axes, legend always present. Sample series are illustrative.
 
+## When to use
+
+**Use it when** showing a trend over time, for one to eight series.
+
+**Try instead:** Area Chart for volume; Detailed Line Chart for targets and forecasts; Sparkline inside a row.
+
 ## Import
 
 ```tsx
@@ -21,6 +27,12 @@ import '@anm/design-system/styles.css' // once, at the app root
 | `tooltip` | `boolean` | no | Hover readout with a crosshair and Chart Tooltip (default on). |
 
 Also accepts every attribute of `HTMLAttributes<HTMLDivElement>` (spread onto the root element).
+
+## Keyboard & accessibility
+
+No keyboard input of its own.
+
+role="img" with an aria-label from describeChart. Hover or tap shows a crosshair and the Chart Tooltip.
 
 ## Design notes (from Figma)
 

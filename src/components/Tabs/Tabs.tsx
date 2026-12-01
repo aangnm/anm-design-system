@@ -1,5 +1,6 @@
-import { forwardRef } from 'react'
+import { forwardRef, useEffect, useRef } from 'react'
 import type { ButtonHTMLAttributes, HTMLAttributes } from 'react'
+import { moveFocus } from '@/lib/rovingFocus'
 import { cn } from '@/lib/utils'
 
 // The Figma "Tabs" component set is actually a single tab (State=Default/
@@ -12,9 +13,27 @@ import { cn } from '@/lib/utils'
 
 export interface TabsProps extends HTMLAttributes<HTMLDivElement> {}
 
-export function Tabs({ className, children, ...props }: TabsProps) {
+// Keyboard (v1.10): the tab list is one Tab stop, on the active tab; Left /
+// Right and Home / End move focus between tabs and Enter or Space opens the
+// focused one (manual activation, so a slow panel never loads on every
+// arrow press). If no tab is active, the first enabled tab takes the stop.
+export function Tabs({ className, children, onKeyDown, ...props }: TabsProps) {
+  const ref = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const tabs = Array.from(ref.current?.querySelectorAll<HTMLElement>('[role="tab"]:not([disabled])') ?? [])
+    if (tabs.length && !tabs.some((t) => t.tabIndex === 0)) tabs[0].tabIndex = 0
+  })
   return (
-    <div role="tablist" className={cn('flex items-end', className)} {...props}>
+    <div
+      ref={ref}
+      role="tablist"
+      className={cn('flex items-end', className)}
+      onKeyDown={(e) => {
+        onKeyDown?.(e)
+        if (!e.defaultPrevented) moveFocus(e, '[role="tab"]', 'horizontal')
+      }}
+      {...props}
+    >
       {children}
     </div>
   )
@@ -31,6 +50,7 @@ export const Tab = forwardRef<HTMLButtonElement, TabProps>(
       role="tab"
       type="button"
       aria-selected={active}
+      tabIndex={active ? 0 : -1}
       disabled={disabled}
       className={cn(
         'group relative flex flex-col items-center rounded-sm outline-none pointer-coarse:after:absolute pointer-coarse:after:left-1/2 pointer-coarse:after:top-1/2 pointer-coarse:after:h-48px pointer-coarse:after:w-full pointer-coarse:after:min-w-48px pointer-coarse:after:-translate-x-1/2 pointer-coarse:after:-translate-y-1/2 focus-visible:focus-ring',

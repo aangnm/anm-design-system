@@ -2,6 +2,12 @@
 
 > Vertical rows with icon, title/subtitle, and trailing content; dividers between rows.
 
+## When to use
+
+**Use it when** showing a short set of read-only items with a title and a detail each.
+
+**Try instead:** List Row for tappable rows; Table for data across columns.
+
 ## Import
 
 ```tsx
@@ -20,6 +26,12 @@ import '@anm/design-system/styles.css' // once, at the app root
 | `loadingRows` | `number` | no | Skeleton rows rendered while loading. |
 
 Also accepts every attribute of `HTMLAttributes<HTMLDivElement>` (spread onto the root element).
+
+## Keyboard & accessibility
+
+No keyboard input of its own.
+
+A list of rows; trailing controls keep their own keys.
 
 ## Design notes (from Figma)
 

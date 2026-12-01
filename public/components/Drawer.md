@@ -2,6 +2,12 @@
 
 > Side panel for secondary flows without leaving the current page.
 
+## When to use
+
+**Use it when** a secondary flow or detail view alongside the current page.
+
+**Try instead:** Modal for a short blocking task; Bottom Sheet on phones; a new page for long flows.
+
 ## Import
 
 ```tsx
@@ -24,6 +30,15 @@ import '@anm/design-system/styles.css' // once, at the app root
 | `overlay` | `boolean` | no | Render on the Scrim, docked right (fixed, full-height). Default false: body only. |
 
 Also accepts every attribute of `HTMLAttributes<HTMLDivElement>` (spread onto the root element).
+
+## Keyboard & accessibility
+
+| Key | Does |
+|---|---|
+| Tab / Shift+Tab | Moves within the drawer; focus stays inside while it is open |
+| Escape | Closes |
+
+role="dialog" with aria-modal, named by its title. Focus returns to the trigger on close.
 
 ## Design notes (from Figma)
 

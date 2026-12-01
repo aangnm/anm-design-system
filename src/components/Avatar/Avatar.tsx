@@ -56,7 +56,10 @@ export function Avatar({ initials, src, alt, size = 'sm', status = 'none', class
             dotSize[size ?? 'sm'],
             dotColor[status],
           )}
-        />
+        >
+          {/* Presence in words, not only the dot's colour (v1.10). */}
+          <span className="sr-only">{status === 'online' ? 'Online' : 'Offline'}</span>
+        </span>
       ) : null}
     </span>
   )

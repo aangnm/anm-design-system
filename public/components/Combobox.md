@@ -2,6 +2,12 @@
 
 > Searchable single-value picker: type to filter, pick one. State=Default/Hover/Focus/Disabled/Error/Focus + Error mirrors Select's field exactly; State=Open shows the field with its filtered results panel, matching how Dropdown Menu documents its own open state.
 
+## When to use
+
+**Use it when** choosing one value from a list long enough to need typing to filter.
+
+**Try instead:** Select for under about ten options; Multi-select for several values; Search for finding rather than choosing.
+
 ## Import
 
 ```tsx
@@ -24,6 +30,18 @@ import '@anm/design-system/styles.css' // once, at the app root
 | `wrapperClassName` | `string` | no |  |
 
 Also accepts every attribute of `Omit<InputHTMLAttributes<HTMLInputElement>, 'size' | 'value' | 'defaultValue' | 'onChange'>` (spread onto the root element).
+
+## Keyboard & accessibility
+
+| Key | Does |
+|---|---|
+| ↓ ↑ | Open the list and move through options |
+| Home / End | First or last option |
+| Enter | Picks the highlighted option |
+| Escape | Closes the list |
+| Tab | Picks nothing and moves on |
+
+role="combobox" with aria-activedescendant, so focus stays in the field while options are announced.
 
 ## Design notes (from Figma)
 

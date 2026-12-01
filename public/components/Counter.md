@@ -2,6 +2,12 @@
 
 > Large numeric entry for a small count: − / value / + with 64px buttons and a 36px value (Display XL). For a compact value inside a form row use Stepper; for free text use Input. State = Default, Focus, Disabled, Error. Value is a text property.
 
+## When to use
+
+**Use it when** one small count is the whole task on a phone screen.
+
+**Try instead:** Count Row for a count per list item; Stepper inside a form; Input for large or free numbers.
+
 ## Import
 
 ```tsx
@@ -22,6 +28,15 @@ import '@anm/design-system/styles.css' // once, at the app root
 | `error` | `boolean` | no |  |
 | `label` | `string` | no | Accessible name for the value field. |
 | `className` | `string` | no |  |
+
+## Keyboard & accessibility
+
+| Key | Does |
+|---|---|
+| Tab | Moves between −, the value and + |
+| Enter / Space | Steps down or up |
+
+The value is a labelled number input; the buttons say what they do ("Decrease", "Increase").
 
 ## Design notes (from Figma)
 

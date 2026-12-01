@@ -2,6 +2,12 @@
 
 > The agent's thinking as a quiet disclosure above its answer: open while it thinks, folded to one line ("Thought for 12 seconds") once the answer starts.
 
+## When to use
+
+**Use it when** the agent's thinking is worth showing but should not compete with its answer.
+
+**Try instead:** Run Card for a multi-step task with actions; Accordion for ordinary collapsible content.
+
 ## Import
 
 ```tsx
@@ -18,6 +24,14 @@ import '@anm/design-system/styles.css' // once, at the app root
 | `defaultOpen` | `boolean` | no | Open or closed regardless of status (stories). |
 | `children` | `ReactNode` | yes |  |
 | `className` | `string` | no |  |
+
+## Keyboard & accessibility
+
+| Key | Does |
+|---|---|
+| Enter / Space | Opens or folds the reasoning |
+
+A disclosure button with aria-expanded; "Thinking…" is announced politely.
 
 ## Design notes (from Figma)
 

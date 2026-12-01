@@ -2,6 +2,12 @@
 
 > Area chart — magnitude/volume over time. Fills at ~18% opacity with a 2px line on top (chart/series-N). Best for 1–2 non-overlapping series or a stacked total; for 3+ crossing series use Line Chart.
 
+## When to use
+
+**Use it when** showing volume over time for one or two series.
+
+**Try instead:** Line Chart for three or more crossing series; Stacked Bar Chart for parts of a total by period.
+
 ## Import
 
 ```tsx
@@ -21,6 +27,12 @@ import '@anm/design-system/styles.css' // once, at the app root
 | `tooltip` | `boolean` | no | Hover readout with a crosshair and Chart Tooltip (default on). |
 
 Also accepts every attribute of `HTMLAttributes<HTMLDivElement>` (spread onto the root element).
+
+## Keyboard & accessibility
+
+No keyboard input of its own.
+
+role="img" with an aria-label from describeChart (series, range, latest values). Hover or tap shows the Chart Tooltip; it adds detail, never the only copy of a value.
 
 ## Design notes (from Figma)
 

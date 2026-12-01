@@ -37,7 +37,12 @@ export const Link = forwardRef<HTMLAnchorElement, LinkProps>(
       {...props}
     >
       {children}
-      {external ? <ArrowUpRight className="size-3 shrink-0" aria-hidden /> : null}
+      {external ? (
+        <>
+          <ArrowUpRight className="size-3 shrink-0" aria-hidden />
+          <span className="sr-only"> (opens in a new tab)</span>
+        </>
+      ) : null}
     </a>
   ),
 )

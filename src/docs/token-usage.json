@@ -57,6 +57,7 @@
   "text-primary": [
     "Accordion",
     "ApprovalRequest",
+    "AttachmentChip",
     "Avatar",
     "Badge",
     "BarChart",
@@ -96,6 +97,7 @@
     "List",
     "ListRow",
     "Menu",
+    "MessageActions",
     "MetricCard",
     "Modal",
     "ModelSelector",
@@ -118,6 +120,7 @@
     "SmallMultiples",
     "Sources",
     "StackedBarChart",
+    "StarterCards",
     "Stat",
     "Stepper",
     "Suggestions",
@@ -137,6 +140,7 @@
     "ActionBar",
     "ApprovalRequest",
     "AreaChart",
+    "AttachmentChip",
     "BarChart",
     "BenchmarkTable",
     "BottomSheet",
@@ -169,6 +173,7 @@
     "Link",
     "List",
     "ListRow",
+    "MessageActions",
     "MetricCard",
     "Modal",
     "ModelSelector",
@@ -189,6 +194,7 @@
     "SmallMultiples",
     "Sources",
     "StackedBarChart",
+    "StarterCards",
     "Stat",
     "Table",
     "Tabs",
@@ -212,6 +218,7 @@
   "icon-muted": [
     "Accordion",
     "ApprovalRequest",
+    "AttachmentChip",
     "BarChart",
     "BottomSheet",
     "Breadcrumb",
@@ -240,6 +247,7 @@
     "Search",
     "Select",
     "Sidebar",
+    "StarterCards",
     "Stat",
     "Suggestions",
     "Switch",
@@ -253,6 +261,7 @@
     "AppBar",
     "ApprovalRequest",
     "AreaChart",
+    "AttachmentChip",
     "BenchmarkTable",
     "BottomSheet",
     "Card",
@@ -290,6 +299,7 @@
     "SmallMultiples",
     "Sources",
     "StackedBarChart",
+    "StarterCards",
     "Stat",
     "Stepper",
     "Table",
@@ -299,6 +309,7 @@
   ],
   "surface-container-high": [
     "ApprovalRequest",
+    "AttachmentChip",
     "Avatar",
     "Badge",
     "BarChart",
@@ -322,6 +333,7 @@
     "ScrollArea",
     "SegmentedControl",
     "Sources",
+    "StarterCards",
     "Stat",
     "Table",
     "Tag",
@@ -331,6 +343,7 @@
   ],
   "border-default": [
     "ApprovalRequest",
+    "AttachmentChip",
     "Button",
     "ClarifyingQuestion",
     "ContextMeter",
@@ -357,6 +370,7 @@
     "Slider",
     "SmallMultiples",
     "Sources",
+    "StarterCards",
     "Stepper",
     "Suggestions",
     "Switch",
@@ -375,6 +389,7 @@
   ],
   "text-error": [
     "ApprovalRequest",
+    "AttachmentChip",
     "ChatMessage",
     "ContextMenu",
     "ContextMeter",
@@ -404,10 +419,43 @@
     "RunCard",
     "Search",
     "Select",
+    "StarterCards",
     "Stepper",
     "Suggestions",
     "Textarea",
     "Timeline"
+  ],
+  "semantic-error": [
+    "AttachmentChip",
+    "Badge",
+    "Card",
+    "Combobox",
+    "ContextMeter",
+    "Counter",
+    "DataTable",
+    "GaugeChart",
+    "Input",
+    "InputGroup",
+    "List",
+    "Modal",
+    "MultiSelect",
+    "PinField",
+    "Rating",
+    "Select",
+    "Stat",
+    "Stepper",
+    "Table",
+    "Textarea"
+  ],
+  "semantic-error-foreground": [
+    "AttachmentChip",
+    "Banner",
+    "Tag"
+  ],
+  "semantic-error-surface": [
+    "AttachmentChip",
+    "Banner",
+    "Tag"
   ],
   "surface-page": [
     "Avatar",
@@ -429,27 +477,6 @@
     "Rating",
     "Timeline"
   ],
-  "semantic-error": [
-    "Badge",
-    "Card",
-    "Combobox",
-    "ContextMeter",
-    "Counter",
-    "DataTable",
-    "GaugeChart",
-    "Input",
-    "InputGroup",
-    "List",
-    "Modal",
-    "MultiSelect",
-    "PinField",
-    "Rating",
-    "Select",
-    "Stat",
-    "Stepper",
-    "Table",
-    "Textarea"
-  ],
   "semantic-info": [
     "Badge",
     "ChoiceTile",
@@ -468,14 +495,6 @@
     "Tag"
   ],
   "semantic-warning-surface": [
-    "Banner",
-    "Tag"
-  ],
-  "semantic-error-foreground": [
-    "Banner",
-    "Tag"
-  ],
-  "semantic-error-surface": [
     "Banner",
     "Tag"
   ],

@@ -63,6 +63,14 @@ export function DropdownMenu({
   const [query, setQuery] = useState('')
   const rootRef = useRef<HTMLDivElement>(null)
   const menuId = useId()
+  // Opened by the person (not defaultOpen): focus goes into the menu, and
+  // Escape brings it back to the trigger (v1.10 keyboard pass).
+  const openedByUser = useRef(false)
+  const firstItem = () => rootRef.current?.querySelector<HTMLElement>('[role="menuitem"]:not([disabled])')
+
+  useEffect(() => {
+    if (open && openedByUser.current && !searchable) firstItem()?.focus()
+  }, [open, searchable])
 
   useEffect(() => {
     if (!open) return
@@ -71,7 +79,10 @@ export function DropdownMenu({
       if (rootRef.current && !rootRef.current.contains(event.target as Node)) setOpen(false)
     }
     function onKeyDown(event: KeyboardEvent) {
-      if (event.key === 'Escape') setOpen(false)
+      if (event.key !== 'Escape') return
+      const inside = rootRef.current?.contains(document.activeElement)
+      setOpen(false)
+      if (inside) rootRef.current?.querySelector<HTMLElement>('button, [tabindex="0"]')?.focus()
     }
 
     document.addEventListener('mousedown', onPointerDown)
@@ -84,7 +95,7 @@ export function DropdownMenu({
 
   return (
     <div ref={rootRef} className={cn('relative inline-block', className)}>
-      <div onClick={() => setOpen((v) => !v)}>
+      <div onClick={() => { openedByUser.current = true; setOpen((v) => !v) }}>
         {trigger ?? (
           <Button
             variant="outline"
@@ -109,6 +120,13 @@ export function DropdownMenu({
           // menu items, not a text field).
           role={searchable ? 'group' : 'menu'}
           aria-label={searchable ? label : undefined}
+          onKeyDown={(e) => {
+            // From the search field, Down moves into the list.
+            if (e.key === 'ArrowDown' && e.target instanceof HTMLInputElement) {
+              e.preventDefault()
+              firstItem()?.focus()
+            }
+          }}
           className="absolute left-0 top-[calc(100%+8px)] z-[var(--z-index-dropdown)] animate-pop-in"
         >
           {searchable ? (

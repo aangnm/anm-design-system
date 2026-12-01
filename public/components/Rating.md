@@ -2,6 +2,12 @@
 
 > A compact 3-tier scale indicator: three fixed segments (semantic/error, semantic/warning, semantic/success in order), the current tier at full opacity and the other two dimmed to 25%, with a label in the matching text token (text/error, text/warning, text/success), which stays readable in both themes. Severity=Critical/Moderate/Healthy. The labels shown are Critical, Moderate and Healthy, the same words as the property values.
 
+## When to use
+
+**Use it when** showing a three-step rating such as low / medium / high severity.
+
+**Try instead:** Badge or Tag for one status; Progress for completion; Gauge Chart for a value against a range.
+
 ## Import
 
 ```tsx
@@ -16,6 +22,12 @@ import '@anm/design-system/styles.css' // once, at the app root
 | `severity` | `Severity` | yes |  |
 
 Also accepts every attribute of `HTMLAttributes<HTMLDivElement>` (spread onto the root element).
+
+## Keyboard & accessibility
+
+No keyboard input of its own.
+
+role="img" with the tier in words ("Severity: Medium").
 
 ## Design notes (from Figma)
 

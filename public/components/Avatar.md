@@ -2,6 +2,12 @@
 
 > User/entity representation with initials. Size for context; Status shows presence (Online/Offline).
 
+## When to use
+
+**Use it when** identifying a person or account by initials, with optional presence.
+
+**Try instead:** Badge for a count; Tag for a category.
+
 ## Import
 
 ```tsx
@@ -19,6 +25,12 @@ import '@anm/design-system/styles.css' // once, at the app root
 | `alt` | `string` | no |  |
 | `status` | `'none' \| 'online' \| 'offline'` | no |  |
 | `className` | `string` | no |  |
+
+## Keyboard & accessibility
+
+No keyboard input of its own.
+
+Initials are text. Presence (Online / Offline) is also given in words to screen readers, not only by the dot.
 
 ## Design notes (from Figma)
 

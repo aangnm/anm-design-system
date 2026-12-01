@@ -2,6 +2,12 @@
 
 > One turn in a conversation with an agent: the person's message, or the assistant's answer as it streams in. In code, Chat Thread is the log that holds them.
 
+## When to use
+
+**Use it when** showing a turn in a conversation with an agent, including an answer as it streams in.
+
+**Try instead:** Toast or Banner for a system message that is not part of the conversation; Card for content that is not a reply.
+
 ## Import
 
 ```tsx
@@ -23,8 +29,15 @@ import '@anm/design-system/styles.css' // once, at the app root
 | `actions` | `ReactNode` | no | Row of actions under an assistant message (copy, regenerate, feedback). |
 | `before` | `ReactNode` | no | Parts above the answer: Reasoning, Tool Call. |
 | `after` | `ReactNode` | no | Parts below the answer: Sources, Suggestions. |
+| `attachments` | `ReactNode` | no | Attachment Chips sent with a user message, above the bubble (v1.11). |
 
 Also accepts every attribute of `Omit<HTMLAttributes<HTMLDivElement>, 'role'>` (spread onto the root element).
+
+## Keyboard & accessibility
+
+No keyboard input of its own.
+
+Messages sit in a ChatThread, a log region, so new ones are announced. Errors use role="alert". The streaming caret is decorative.
 
 ## Design notes (from Figma)
 

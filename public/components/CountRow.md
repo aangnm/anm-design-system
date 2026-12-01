@@ -2,6 +2,12 @@
 
 > A row for entering a small count against one item: label on the left, a Stepper LG on the right. 64 high. State = Default, Filled. Filled adds a full-width surface/highlight band and a semibold label: this item already holds a value. Property: Label; set the value on the nested Stepper (its Value property).
 
+## When to use
+
+**Use it when** entering a small count against each item in a list, on a touch screen.
+
+**Try instead:** Counter for a single large count; Stepper inside a dense form; Input for free numbers.
+
 ## Import
 
 ```tsx
@@ -22,6 +28,14 @@ import '@anm/design-system/styles.css' // once, at the app root
 | `filled` | `boolean` | no |  |
 | `disabled` | `boolean` | no |  |
 | `className` | `string` | no |  |
+
+## Keyboard & accessibility
+
+| Key | Does |
+|---|---|
+| Tab | Moves to the row's stepper |
+
+The row label names the stepper.
 
 ## Design notes (from Figma)
 

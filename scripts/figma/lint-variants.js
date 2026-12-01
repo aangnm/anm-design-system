@@ -25,6 +25,9 @@ const VARIANT_AXES = {
     // Agent elements (v1.8): a step waits, a run stops, a request is allowed or
     // denied, a clarifying question is answered.
     'Pending', 'Stopped', 'Allowed', 'Denied', 'Answered',
+    // Chat extras (v1.11): where a Branch Switcher is in its versions, and an
+    // attachment's upload.
+    'Middle', 'First', 'Last', 'Ready', 'Uploading',
   ],
   Value: ['Unchecked', 'Checked', 'Indeterminate', 'Unselected', 'Selected', 'Off', 'On'],
   Color: ['Neutral', 'Info', 'Success', 'Warning', 'Error'],
@@ -43,6 +46,8 @@ const VARIANT_AXES = {
   Risk: ['Low', 'High'],
   // How full a context window is (Context Meter, v1.8).
   Level: ['Normal', 'High', 'Full'],
+  // A person's rating of an answer (Message Actions, v1.11).
+  Feedback: ['None', 'Good', 'Bad'],
   // Numeric axes: any non-negative integer, listed in ascending order.
   Depth: 'numeric',
   Filled: 'numeric',

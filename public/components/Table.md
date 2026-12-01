@@ -2,6 +2,12 @@
 
 > Tabular data with a header row and data rows; status shown via Tags.
 
+## When to use
+
+**Use it when** showing a small set of records across columns, read-only.
+
+**Try instead:** Data Table when people search, sort, filter or select; List for single-column items.
+
 ## Import
 
 ```tsx
@@ -22,6 +28,12 @@ import '@anm/design-system/styles.css' // once, at the app root
 | `bordered` | `boolean` | no | Card chrome (border, radius, surface). Turn off when the table sits inside another container that already owns the chrome, e.g. Content Panel. |
 
 Also accepts every attribute of `Omit<HTMLAttributes<HTMLTableElement>, 'children'>` (spread onto the root element).
+
+## Keyboard & accessibility
+
+No keyboard input of its own.
+
+A real table with header cells, in a scrollable region with a name.
 
 ## Design notes (from Figma)
 

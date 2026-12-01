@@ -2,6 +2,12 @@
 
 > Selectable tile for picking one option from a short set — a number, a category, a plan, a reason — where the answer must be hit fast with a gloved or wet thumb. Size MD 48 / LG 56 high; Align Center (numbers, chips) or Left (names). States: Default, Hover, Focus (the shared Focus ring, 2px wide, 2px outside), Disabled, Selected (solid interactive/primary fill) and Done (surface/highlight tint with a check and a Badge holding the count: this one already has a value) and Counted (the same tint and Badge without the check, 12px side padding). Properties: Label, Leading icon (swap). Set the count on the nested Badge (its Label property).
 
+## When to use
+
+**Use it when** picking one of a short set of options that each deserve a visible description, on a phone or a focused step.
+
+**Try instead:** Radio Group for a compact form; Segmented Control for a view switch; Select for more than six options.
+
 ## Import
 
 ```tsx
@@ -21,6 +27,15 @@ import '@anm/design-system/styles.css' // once, at the app root
 | `count` | `number` | no | Count shown in the Badge for Done / Counted. |
 
 Also accepts every attribute of `Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'>` (spread onto the root element).
+
+## Keyboard & accessibility
+
+| Key | Does |
+|---|---|
+| Tab | Moves between tiles |
+| Enter / Space | Picks the focused tile |
+
+Each tile is a button with aria-pressed, so the chosen one is announced as pressed.
 
 ## Design notes (from Figma)
 

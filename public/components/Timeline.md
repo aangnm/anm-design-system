@@ -2,6 +2,12 @@
 
 > An ordered event history per account — payments, reconciliations, transfers — a colored marker per event type joined by a connecting line, with a relative timestamp and one line of detail per entry. Event colors reuse the semantic palette already established by Benchmark Table’s tier chips (success/info/warning), not a new marker palette.
 
+## When to use
+
+**Use it when** showing an ordered history of events for one record.
+
+**Try instead:** Table for comparing events across columns; Run Card for an agent's steps.
+
 ## Import
 
 ```tsx
@@ -16,6 +22,12 @@ import '@anm/design-system/styles.css' // once, at the app root
 | `entries` | `TimelineEntry[]` | yes |  |
 
 Also accepts every attribute of `HTMLAttributes<HTMLOListElement>` (spread onto the root element).
+
+## Keyboard & accessibility
+
+No keyboard input of its own.
+
+An ordered list; each event has a title in words, so the marker colour is never the only cue.
 
 ## Design notes (from Figma)
 

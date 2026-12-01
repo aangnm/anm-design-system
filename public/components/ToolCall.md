@@ -2,6 +2,12 @@
 
 > One action the agent takes — querying data, sending an email, creating a record — with its status, and the input and output one click away. State=Approval asks the person to approve or deny first.
 
+## When to use
+
+**Use it when** the agent calls a tool or takes an action and people should see what it did, with inputs and result.
+
+**Try instead:** Run Card for a whole multi-step run; Approval Request for a consequential action that needs reading first.
+
 ## Import
 
 ```tsx
@@ -23,6 +29,14 @@ import '@anm/design-system/styles.css' // once, at the app root
 | `onDeny` | `() => void` | no |  |
 | `defaultOpen` | `boolean` | no |  |
 | `className` | `string` | no |  |
+
+## Keyboard & accessibility
+
+| Key | Does |
+|---|---|
+| Enter / Space | Opens or folds the details |
+
+A disclosure button with aria-expanded; the status is a word and a status region.
 
 ## Design notes (from Figma)
 

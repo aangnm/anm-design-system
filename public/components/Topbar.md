@@ -2,6 +2,12 @@
 
 > Alternate top bar: breadcrumbs (left), Date Indicator (center), and actions incl. search + alerts (right).
 
+## When to use
+
+**Use it when** a top bar that combines location, the date and global actions.
+
+**Try instead:** Navbar for primary destinations; App Bar on phones.
+
 ## Import
 
 ```tsx
@@ -18,6 +24,14 @@ import '@anm/design-system/styles.css' // once, at the app root
 | `actions` | `ReactNode` | no | Right slot, usually TopbarAction buttons. |
 
 Also accepts every attribute of `HTMLAttributes<HTMLElement>` (spread onto the root element).
+
+## Keyboard & accessibility
+
+| Key | Does |
+|---|---|
+| Tab | Moves through breadcrumbs and actions |
+
+Action buttons are named; the date is text.
 
 ## Design notes (from Figma)
 

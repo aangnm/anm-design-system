@@ -2,6 +2,12 @@
 
 > Shows location in the hierarchy and enables upward navigation.
 
+## When to use
+
+**Use it when** a page sits deep in a hierarchy and people need to go up.
+
+**Try instead:** Tabs for peer views; a back link for a single level.
+
 ## Import
 
 ```tsx
@@ -15,6 +21,14 @@ import '@anm/design-system/styles.css' // once, at the app root
 |---|---|---|---|
 | `items` | `BreadcrumbItem[]` | yes |  |
 | `className` | `string` | no |  |
+
+## Keyboard & accessibility
+
+| Key | Does |
+|---|---|
+| Tab | Moves through the links |
+
+A nav landmark named Breadcrumb over an ordered list; the current page has aria-current="page".
 
 ## Design notes (from Figma)
 

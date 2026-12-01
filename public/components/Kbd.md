@@ -2,6 +2,12 @@
 
 > A keyboard key, shown inline in text, menus, tooltips and the Command Menu footer. In code, keys={['⌘','K']} renders a chord as keys side by side.
 
+## When to use
+
+**Use it when** showing a keyboard shortcut or key in text, menus or tooltips.
+
+**Try instead:** Tag for a label; code formatting for code.
+
 ## Import
 
 ```tsx
@@ -16,6 +22,12 @@ import '@anm/design-system/styles.css' // once, at the app root
 | `keys` | `string[]` | no | Several keys pressed together (a chord), e.g. ['⌘', 'K']. Use children for a single key. |
 
 Also accepts every attribute of `HTMLAttributes<HTMLElement>` (spread onto the root element).
+
+## Keyboard & accessibility
+
+No keyboard input of its own.
+
+A kbd element, so screen readers can treat it as a key.
 
 ## Design notes (from Figma)
 

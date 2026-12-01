@@ -2,6 +2,12 @@
 
 > Prompt starters and follow-ups as a row of pills — on an empty chat, or under an answer.
 
+## When to use
+
+**Use it when** an empty chat needs prompt starters, or an answer has likely next questions.
+
+**Try instead:** Clarifying Question when the agent cannot continue without an answer; Toggle Group for filters.
+
 ## Import
 
 ```tsx
@@ -17,6 +23,15 @@ import '@anm/design-system/styles.css' // once, at the app root
 | `onSelect` | `(prompt: string) => void` | yes |  |
 | `aria-label` | `string` | no | Names the group, e.g. "Suggested questions". |
 | `className` | `string` | no |  |
+
+## Keyboard & accessibility
+
+| Key | Does |
+|---|---|
+| Tab | Moves through the suggestions |
+| Enter / Space | Sends one |
+
+A list of buttons with the full prompt as their name.
 
 ## Design notes (from Figma)
 

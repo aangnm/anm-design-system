@@ -2,12 +2,27 @@
 
 > A row of toggle buttons where one or several can be on — which series a chart shows, text formatting, view options.
 
+## When to use
+
+**Use it when** one or several options can be on at once: series on a chart, text formatting, view options.
+
+**Try instead:** Segmented Control when exactly one is on; Checkbox in a form.
+
 ## Import
 
 ```tsx
 import { ToggleGroup } from '@anm/design-system'
 import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+## Keyboard & accessibility
+
+| Key | Does |
+|---|---|
+| Tab | Moves through each toggle |
+| Enter / Space | Turns the focused one on or off |
+
+role="group" of buttons with aria-pressed.
 
 ## Design notes (from Figma)
 

@@ -2,6 +2,12 @@
 
 > A whole page or panel with nothing in it yet — icon badge, heading, one line of guidance, one primary action. Distinct from Card/Stat/List/Table's own built-in Empty state, which fills only that one component’s bounds; this is the bigger version, for a page or section that has never had data at all. It has no border of its own and fills whatever space it is given, like Divider and Spinner.
 
+## When to use
+
+**Use it when** a page or panel has nothing in it yet, and there is one clear next step.
+
+**Try instead:** Banner for a message on a page that has content; Skeleton while loading.
+
 ## Import
 
 ```tsx
@@ -19,6 +25,12 @@ import '@anm/design-system/styles.css' // once, at the app root
 | `action` | `ReactNode` | no | The one primary action, e.g. `<Button>Add account</Button>`. |
 
 Also accepts every attribute of `Omit<HTMLAttributes<HTMLDivElement>, 'title'>` (spread onto the root element).
+
+## Keyboard & accessibility
+
+No keyboard input of its own.
+
+A heading, one line of guidance and one action; the icon is decorative.
 
 ## Design notes (from Figma)
 

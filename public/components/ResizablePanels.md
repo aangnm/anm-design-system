@@ -2,6 +2,12 @@
 
 > Two or more panels side by side (or stacked) with a handle between each pair that drags to resize — a chart beside its table, a list beside its detail, an AI chat beside the canvas it works on.
 
+## When to use
+
+**Use it when** two views work together and people should set the split: a chart beside its table, a chat beside a canvas.
+
+**Try instead:** a fixed layout when the split never needs to change; Drawer for an occasional side flow.
+
 ## Import
 
 ```tsx
@@ -23,6 +29,17 @@ import '@anm/design-system/styles.css' // once, at the app root
 | `stackBelow` | `number` | no | Container width (px) below which panels stack and handles hide; 0 never stacks. Default 640. |
 
 Also accepts every attribute of `Omit<HTMLAttributes<HTMLDivElement>, 'children'>` (spread onto the root element).
+
+## Keyboard & accessibility
+
+| Key | Does |
+|---|---|
+| ← → / ↑ ↓ | Move the handle 2% |
+| Shift + arrow | Move it 10% |
+| Home / End | Go to the limits |
+| Enter | Reset the default split |
+
+Each handle is a focusable separator with its panel's size as aria-valuenow, so dragging is never the only way.
 
 ## Design notes (from Figma)
 

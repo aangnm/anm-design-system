@@ -2,12 +2,24 @@
 
 > Primary side navigation: the workspace name at top, as text (no logo), nav items, and a user-menu profile at the bottom.
 
+## When to use
+
+**Use it when** an app has many primary destinations and people move between them often.
+
+**Try instead:** Navbar for a few destinations; Tabs for views within a page.
+
 ## Import
 
 ```tsx
 import { SidebarBrand } from '@anm/design-system'
 import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+## Keyboard & accessibility
+
+No keyboard input of its own.
+
+The workspace name as text.
 
 ## Design notes (from Figma)
 

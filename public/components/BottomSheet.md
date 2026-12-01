@@ -2,6 +2,12 @@
 
 > Panel that rises from the bottom of a phone screen for one focused task — entering a count, picking from a short list — over a Scrim. Optional handle, a title with a one-line context, a swappable Content slot (Counter by default) and a two-button footer. 390 wide, top corners radius/xl, elevation/shadow-xl. Properties: Title, Context, Show handle, Content (swap).
 
+## When to use
+
+**Use it when** one focused task on a phone screen without leaving the page.
+
+**Try instead:** Modal on wider screens; Drawer for a side panel on desktop.
+
 ## Import
 
 ```tsx
@@ -25,6 +31,15 @@ import '@anm/design-system/styles.css' // once, at the app root
 | `overlay` | `boolean` | no | Render fixed to the viewport bottom on the Scrim. |
 
 Also accepts every attribute of `Omit<HTMLAttributes<HTMLDivElement>, 'title'>` (spread onto the root element).
+
+## Keyboard & accessibility
+
+| Key | Does |
+|---|---|
+| Tab / Shift+Tab | Moves within the sheet; focus stays inside while it is open |
+| Escape | Closes the sheet |
+
+role="dialog" with aria-modal and a name from its title. Focus moves in on open and returns to the trigger on close.
 
 ## Design notes (from Figma)
 

@@ -1,0 +1,1047 @@
+{
+  "$comment": "Keyboard & accessibility per component, as the code behaves (v1.10). Read by .storybook/DocsPage.tsx and scripts/build-docs.mjs. Keep it true: when a component's keys change, change its entry. An empty keys list means the component takes no keyboard input of its own.",
+  "Accordion": {
+    "keys": [
+      [
+        "Tab",
+        "Moves to each item's header"
+      ],
+      [
+        "Enter / Space",
+        "Opens or closes the focused item"
+      ]
+    ],
+    "a11y": "Each header is a button with aria-expanded and aria-controls; the body is a labelled region."
+  },
+  "AccordionItem": {
+    "keys": [
+      [
+        "Enter / Space",
+        "Opens or closes this item"
+      ]
+    ],
+    "a11y": "A button with aria-expanded over a region labelled by the header."
+  },
+  "ActionBar": {
+    "keys": [
+      [
+        "Tab",
+        "Moves through its buttons"
+      ]
+    ],
+    "a11y": "Holds ordinary Buttons; the summary line is plain text, so it is read in order before them."
+  },
+  "AppBar": {
+    "keys": [
+      [
+        "Tab",
+        "Moves to the menu button and the avatar"
+      ]
+    ],
+    "a11y": "The menu button carries an accessible name; the date is text."
+  },
+  "ApprovalRequest": {
+    "keys": [
+      [
+        "Tab",
+        "Moves through Deny, Always allow and Allow once"
+      ],
+      [
+        "Enter / Space",
+        "Makes the decision"
+      ]
+    ],
+    "a11y": "An article named by its title. Risk is a word on a Tag, not only a colour. After a decision, focus moves to the outcome line, a status region, so the result is announced."
+  },
+  "AreaChart": {
+    "keys": [],
+    "a11y": "role=\"img\" with an aria-label from describeChart (series, range, latest values). Hover or tap shows the Chart Tooltip; it adds detail, never the only copy of a value."
+  },
+  "AttachmentChip": {
+    "keys": [
+      [
+        "Tab",
+        "Moves to Remove"
+      ],
+      [
+        "Enter / Space",
+        "Removes the file"
+      ]
+    ],
+    "a11y": "Remove is named for the file (\"Remove may-sales.xlsx\"). Uploading is aria-busy with \"Uploading…\" in words; an error is an alert with the reason."
+  },
+  "Avatar": {
+    "keys": [],
+    "a11y": "Initials are text. Presence (Online / Offline) is also given in words to screen readers, not only by the dot."
+  },
+  "Badge": {
+    "keys": [],
+    "a11y": "A count or status as text in a solid colour; give the element it sits on a name that includes the count when the count matters."
+  },
+  "Banner": {
+    "keys": [
+      [
+        "Tab",
+        "Moves to the action and the close button"
+      ],
+      [
+        "Enter / Space",
+        "Runs the action or closes the banner"
+      ]
+    ],
+    "a11y": "role=\"status\", so new banners are announced politely. The close button is named \"Close\"."
+  },
+  "BarChart": {
+    "keys": [],
+    "a11y": "role=\"img\" with an aria-label from describeChart. Values can also be printed on the bars (showValues). Hover or tap shows the Chart Tooltip."
+  },
+  "BenchmarkTable": {
+    "keys": [],
+    "a11y": "A real table with column headers; status chips use words, not only colour."
+  },
+  "BottomSheet": {
+    "keys": [
+      [
+        "Tab / Shift+Tab",
+        "Moves within the sheet; focus stays inside while it is open"
+      ],
+      [
+        "Escape",
+        "Closes the sheet"
+      ]
+    ],
+    "a11y": "role=\"dialog\" with aria-modal and a name from its title. Focus moves in on open and returns to the trigger on close."
+  },
+  "BranchSwitcher": {
+    "keys": [
+      [
+        "Tab",
+        "Moves to Previous and Next"
+      ],
+      [
+        "Enter / Space",
+        "Shows the previous or next version"
+      ]
+    ],
+    "a11y": "The position is announced as \"Answer 2 of 3\"; Previous is disabled on the first version and Next on the last."
+  },
+  "Breadcrumb": {
+    "keys": [
+      [
+        "Tab",
+        "Moves through the links"
+      ]
+    ],
+    "a11y": "A nav landmark named Breadcrumb over an ordered list; the current page has aria-current=\"page\"."
+  },
+  "Button": {
+    "keys": [
+      [
+        "Enter / Space",
+        "Runs the action"
+      ]
+    ],
+    "a11y": "A native button (or a link when given href). Loading keeps the label for screen readers and blocks repeat clicks."
+  },
+  "ButtonGroup": {
+    "keys": [
+      [
+        "Tab",
+        "Moves through each button"
+      ]
+    ],
+    "a11y": "role=\"group\"; give it an aria-label when the buttons alone do not say what they control."
+  },
+  "Card": {
+    "keys": [],
+    "a11y": "A plain surface. Use CardTitle for its heading so the content has structure."
+  },
+  "CardDescription": {
+    "keys": [],
+    "a11y": "Secondary text under the card title."
+  },
+  "CardTitle": {
+    "keys": [],
+    "a11y": "The card's heading; choose the level that fits the page."
+  },
+  "ChartTooltip": {
+    "keys": [],
+    "a11y": "A visual readout. Charts keep their values in the aria-label, so nothing is only in the tooltip."
+  },
+  "ChatMessage": {
+    "keys": [],
+    "a11y": "Messages sit in a ChatThread, a log region, so new ones are announced. Errors use role=\"alert\". The streaming caret is decorative."
+  },
+  "Checkbox": {
+    "keys": [
+      [
+        "Space",
+        "Checks or unchecks"
+      ]
+    ],
+    "a11y": "A native checkbox with a visible label; indeterminate is set on the input itself."
+  },
+  "ChoiceTile": {
+    "keys": [
+      [
+        "Tab",
+        "Moves between tiles"
+      ],
+      [
+        "Enter / Space",
+        "Picks the focused tile"
+      ]
+    ],
+    "a11y": "Each tile is a button with aria-pressed, so the chosen one is announced as pressed."
+  },
+  "ClarifyingQuestion": {
+    "keys": [
+      [
+        "↑ ↓ ← →",
+        "Move between answers"
+      ],
+      [
+        "1–4",
+        "Pick an answer from anywhere in the card except the text field"
+      ],
+      [
+        "Enter",
+        "In the text field, sends the typed answer"
+      ],
+      [
+        "Tab",
+        "Moves to the text field, Skip and Continue"
+      ]
+    ],
+    "a11y": "Answers are a radio group with one Tab stop. The card is an article named by the question."
+  },
+  "Combobox": {
+    "keys": [
+      [
+        "↓ ↑",
+        "Open the list and move through options"
+      ],
+      [
+        "Home / End",
+        "First or last option"
+      ],
+      [
+        "Enter",
+        "Picks the highlighted option"
+      ],
+      [
+        "Escape",
+        "Closes the list"
+      ],
+      [
+        "Tab",
+        "Picks nothing and moves on"
+      ]
+    ],
+    "a11y": "role=\"combobox\" with aria-activedescendant, so focus stays in the field while options are announced."
+  },
+  "CommandMenu": {
+    "keys": [
+      [
+        "⌘K / Ctrl+K",
+        "Opens and closes the menu"
+      ],
+      [
+        "↓ ↑",
+        "Move through commands"
+      ],
+      [
+        "Home / End",
+        "First or last command"
+      ],
+      [
+        "Enter",
+        "Runs the highlighted command"
+      ],
+      [
+        "Escape",
+        "Closes"
+      ]
+    ],
+    "a11y": "A modal dialog holding a combobox and a grouped listbox; the result count is a status region."
+  },
+  "ContentPanel": {
+    "keys": [],
+    "a11y": "A titled surface; its controls keep their own keys."
+  },
+  "ContextMenu": {
+    "keys": [
+      [
+        "Menu key / Shift+F10",
+        "Opens the menu on the focused area"
+      ],
+      [
+        "↓ ↑",
+        "Move through items"
+      ],
+      [
+        "Home / End",
+        "First or last item"
+      ],
+      [
+        "Enter",
+        "Runs the item"
+      ],
+      [
+        "Escape / Tab",
+        "Closes"
+      ]
+    ],
+    "a11y": "A shortcut only: the same actions must also be reachable from a visible Dropdown Menu."
+  },
+  "ContextMeter": {
+    "keys": [
+      [
+        "Tab",
+        "Focuses the meter and shows the token counts"
+      ],
+      [
+        "Escape",
+        "Hides the counts"
+      ]
+    ],
+    "a11y": "role=\"meter\" with aria-valuetext in words (\"38% of context used\"); the level is in the words and the arc, not only the colour."
+  },
+  "Counter": {
+    "keys": [
+      [
+        "Tab",
+        "Moves between −, the value and +"
+      ],
+      [
+        "Enter / Space",
+        "Steps down or up"
+      ]
+    ],
+    "a11y": "The value is a labelled number input; the buttons say what they do (\"Decrease\", \"Increase\")."
+  },
+  "CountRow": {
+    "keys": [
+      [
+        "Tab",
+        "Moves to the row's stepper"
+      ]
+    ],
+    "a11y": "The row label names the stepper."
+  },
+  "DataTable": {
+    "keys": [
+      [
+        "Tab",
+        "Moves through the toolbar, sort buttons, row checkboxes and actions"
+      ],
+      [
+        "Enter / Space",
+        "Sorts by a column or toggles a row"
+      ]
+    ],
+    "a11y": "A real table in a scrollable region; sorted columns carry aria-sort, and selection and result counts are announced."
+  },
+  "DateIndicator": {
+    "keys": [],
+    "a11y": "The date and its tag are plain text."
+  },
+  "DatePicker": {
+    "keys": [
+      [
+        "Tab",
+        "Moves to the month buttons and the days"
+      ],
+      [
+        "Enter / Space",
+        "Picks the focused day"
+      ]
+    ],
+    "a11y": "Days are buttons named with the full date (\"Wednesday, May 27, 2026\"); the selected day is aria-pressed and today is aria-current=\"date\"."
+  },
+  "DateRangePicker": {
+    "keys": [
+      [
+        "Enter / Space",
+        "Opens the panel or picks a preset or day"
+      ],
+      [
+        "← → ↑ ↓",
+        "Move by a day or a week in the calendar"
+      ],
+      [
+        "Home / End",
+        "Start or end of the week"
+      ],
+      [
+        "Escape",
+        "Closes the panel"
+      ]
+    ],
+    "a11y": "The panel is a labelled dialog; the chosen range is announced in words."
+  },
+  "DetailedLineChart": {
+    "keys": [],
+    "a11y": "role=\"img\" with an aria-label that includes target, range and forecast. Hover or tap shows the readout."
+  },
+  "Divider": {
+    "keys": [],
+    "a11y": "role=\"separator\" with its orientation."
+  },
+  "DonutChart": {
+    "keys": [],
+    "a11y": "role=\"img\" with an aria-label listing each part and its share; the legend repeats them as text."
+  },
+  "Drawer": {
+    "keys": [
+      [
+        "Tab / Shift+Tab",
+        "Moves within the drawer; focus stays inside while it is open"
+      ],
+      [
+        "Escape",
+        "Closes"
+      ]
+    ],
+    "a11y": "role=\"dialog\" with aria-modal, named by its title. Focus returns to the trigger on close."
+  },
+  "DropdownMenu": {
+    "keys": [
+      [
+        "Enter / Space",
+        "Opens the menu and focuses its first item"
+      ],
+      [
+        "↓ ↑",
+        "Move through items"
+      ],
+      [
+        "Home / End",
+        "First or last item"
+      ],
+      [
+        "Escape",
+        "Closes and returns focus to the trigger"
+      ],
+      [
+        "↓ (search field)",
+        "Moves from the search field into the list"
+      ]
+    ],
+    "a11y": "The trigger has aria-haspopup and aria-expanded; items are menuitems."
+  },
+  "EmptyState": {
+    "keys": [],
+    "a11y": "A heading, one line of guidance and one action; the icon is decorative."
+  },
+  "FacetedFilter": {
+    "keys": [
+      [
+        "Enter / Space",
+        "Opens the checklist or toggles a value"
+      ],
+      [
+        "Tab",
+        "Moves through the search field and values"
+      ],
+      [
+        "Escape",
+        "Closes"
+      ]
+    ],
+    "a11y": "Values are checkboxes with their counts in the name; the panel is a labelled dialog."
+  },
+  "FileUpload": {
+    "keys": [
+      [
+        "Tab",
+        "Focuses the dropzone's file input"
+      ],
+      [
+        "Enter / Space",
+        "Opens the file browser"
+      ]
+    ],
+    "a11y": "A real file input inside the dropzone, so dragging is never the only way."
+  },
+  "FormField": {
+    "keys": [],
+    "a11y": "Connects the label, helper and error to its control (htmlFor, aria-describedby); errors are announced."
+  },
+  "GaugeChart": {
+    "keys": [],
+    "a11y": "role=\"img\" with the value, range, target and status in words."
+  },
+  "Heatmap": {
+    "keys": [],
+    "a11y": "role=\"img\" with an aria-label summarising the range and the highest cell; cell values show on hover."
+  },
+  "HorizontalBarChart": {
+    "keys": [],
+    "a11y": "role=\"img\"; every value is printed at its bar's end."
+  },
+  "HoverCard": {
+    "keys": [
+      [
+        "Tab",
+        "Focusing the trigger opens the card"
+      ],
+      [
+        "Escape",
+        "Closes it"
+      ]
+    ],
+    "a11y": "Opens on focus as well as hover, so keyboard users get the same preview; it holds no controls of its own."
+  },
+  "IconButton": {
+    "keys": [
+      [
+        "Enter / Space",
+        "Runs the action"
+      ]
+    ],
+    "a11y": "Requires an aria-label; a Tooltip should show the same name."
+  },
+  "Input": {
+    "keys": [],
+    "a11y": "A native input; wrap it in a Form Field for its label and messages. Error sets aria-invalid."
+  },
+  "InputGroup": {
+    "keys": [],
+    "a11y": "Prefixes and suffixes are text next to a labelled input; an inline action is its own button."
+  },
+  "Kbd": {
+    "keys": [],
+    "a11y": "A kbd element, so screen readers can treat it as a key."
+  },
+  "Legend": {
+    "keys": [],
+    "a11y": "A list of series names; swatches are decorative and the chart's aria-label carries the data."
+  },
+  "LineChart": {
+    "keys": [],
+    "a11y": "role=\"img\" with an aria-label from describeChart. Hover or tap shows a crosshair and the Chart Tooltip."
+  },
+  "Link": {
+    "keys": [
+      [
+        "Enter",
+        "Follows the link"
+      ]
+    ],
+    "a11y": "A native link; External adds an arrow and \"(opens in a new tab)\" for screen readers."
+  },
+  "List": {
+    "keys": [],
+    "a11y": "A list of rows; trailing controls keep their own keys."
+  },
+  "ListRow": {
+    "keys": [
+      [
+        "Enter / Space",
+        "Opens or picks the row"
+      ]
+    ],
+    "a11y": "A button; when selectable it is aria-pressed."
+  },
+  "Menu": {
+    "keys": [
+      [
+        "↓ ↑",
+        "Move through enabled items, wrapping"
+      ],
+      [
+        "Home / End",
+        "First or last item"
+      ],
+      [
+        "Enter / Space",
+        "Runs the item"
+      ]
+    ],
+    "a11y": "role=\"menu\" with menuitem buttons; disabled items are skipped."
+  },
+  "MenuItem": {
+    "keys": [
+      [
+        "Enter / Space",
+        "Runs the item"
+      ]
+    ],
+    "a11y": "role=\"menuitem\"; the icon is decorative."
+  },
+  "MessageActions": {
+    "keys": [
+      [
+        "Tab",
+        "Moves through Copy, Regenerate, Good answer and Bad answer"
+      ],
+      [
+        "Enter / Space",
+        "Runs the action or toggles the rating"
+      ]
+    ],
+    "a11y": "A group named \"Answer actions\". The ratings are toggle buttons (aria-pressed) that fill their icon when chosen; Copy announces \"Copied to the clipboard\"."
+  },
+  "MetricCard": {
+    "keys": [],
+    "a11y": "Title, value with its unit and the category as text."
+  },
+  "Modal": {
+    "keys": [
+      [
+        "Tab / Shift+Tab",
+        "Moves within the dialog; focus stays inside while it is open"
+      ],
+      [
+        "Escape",
+        "Closes"
+      ]
+    ],
+    "a11y": "role=\"dialog\" with aria-modal, named by its title. Focus moves in on open and returns on close."
+  },
+  "ModelSelector": {
+    "keys": [
+      [
+        "Enter / Space",
+        "Opens the list"
+      ],
+      [
+        "↓ ↑",
+        "Move between models"
+      ],
+      [
+        "Escape",
+        "Closes"
+      ]
+    ],
+    "a11y": "The models are a radio group in a labelled dialog; each says what it is good at."
+  },
+  "MultiSelect": {
+    "keys": [
+      [
+        "Enter / Space",
+        "Opens the list"
+      ],
+      [
+        "Tab",
+        "Moves through the options and chips"
+      ],
+      [
+        "Escape",
+        "Closes"
+      ]
+    ],
+    "a11y": "role=\"combobox\" with aria-expanded; each chip's remove button names the value it removes."
+  },
+  "Navbar": {
+    "keys": [
+      [
+        "Tab",
+        "Moves through links and actions"
+      ]
+    ],
+    "a11y": "A nav landmark; the current page link has aria-current=\"page\"."
+  },
+  "NavbarLink": {
+    "keys": [
+      [
+        "Enter",
+        "Follows the link"
+      ]
+    ],
+    "a11y": "active sets aria-current=\"page\"."
+  },
+  "PageHeader": {
+    "keys": [],
+    "a11y": "The title is the page's heading; actions keep their own keys."
+  },
+  "Pagination": {
+    "keys": [
+      [
+        "Tab",
+        "Moves through Previous, the pages and Next"
+      ],
+      [
+        "Enter / Space",
+        "Goes to that page"
+      ]
+    ],
+    "a11y": "A nav landmark named Pagination; the current page has aria-current=\"page\"."
+  },
+  "PinField": {
+    "keys": [
+      [
+        "0–9",
+        "Types the next digit"
+      ],
+      [
+        "Backspace",
+        "Deletes the last digit"
+      ]
+    ],
+    "a11y": "One labelled input with one-time-code autocomplete drawn as four boxes, so paste and autofill fill every box; the helper and error are announced."
+  },
+  "Popover": {
+    "keys": [],
+    "a11y": "The panel itself; the trigger that opens it owns the keys and must return focus when it closes."
+  },
+  "Progress": {
+    "keys": [],
+    "a11y": "role=\"progressbar\" with aria-valuenow and a label."
+  },
+  "PromptInput": {
+    "keys": [
+      [
+        "Enter",
+        "Sends the message"
+      ],
+      [
+        "Shift+Enter",
+        "New line"
+      ],
+      [
+        "Tab",
+        "Moves to the toolbar and Send"
+      ]
+    ],
+    "a11y": "A labelled textarea; Send is disabled until there is text, and Stop replaces it while the agent answers. Attachment Chips sit in a group named \"Attachments\" above the text."
+  },
+  "Radio": {
+    "keys": [
+      [
+        "↑ ↓ ← →",
+        "Move the choice within its group (native)"
+      ]
+    ],
+    "a11y": "A native radio; always inside a Radio Group."
+  },
+  "RadioGroup": {
+    "keys": [
+      [
+        "Tab",
+        "Enters the group on the chosen option"
+      ],
+      [
+        "↑ ↓ ← →",
+        "Change the choice"
+      ]
+    ],
+    "a11y": "A fieldset with a legend and helper text."
+  },
+  "Rating": {
+    "keys": [],
+    "a11y": "role=\"img\" with the tier in words (\"Severity: Medium\")."
+  },
+  "Reasoning": {
+    "keys": [
+      [
+        "Enter / Space",
+        "Opens or folds the reasoning"
+      ]
+    ],
+    "a11y": "A disclosure button with aria-expanded; \"Thinking…\" is announced politely."
+  },
+  "ResizablePanels": {
+    "keys": [
+      [
+        "← → / ↑ ↓",
+        "Move the handle 2%"
+      ],
+      [
+        "Shift + arrow",
+        "Move it 10%"
+      ],
+      [
+        "Home / End",
+        "Go to the limits"
+      ],
+      [
+        "Enter",
+        "Reset the default split"
+      ]
+    ],
+    "a11y": "Each handle is a focusable separator with its panel's size as aria-valuenow, so dragging is never the only way."
+  },
+  "RunCard": {
+    "keys": [
+      [
+        "Tab",
+        "Moves to Stop, Retry or your action"
+      ]
+    ],
+    "a11y": "An article named by the task, aria-busy while running; the step summary is a live region and each step's status is a hidden word."
+  },
+  "ScrollArea": {
+    "keys": [
+      [
+        "↑ ↓ / Page Up / Page Down",
+        "Scroll when focused"
+      ]
+    ],
+    "a11y": "A focusable region with a name, so keyboard users can scroll it."
+  },
+  "Search": {
+    "keys": [
+      [
+        "Escape",
+        "Clears the field (native search input)"
+      ]
+    ],
+    "a11y": "A labelled native search input."
+  },
+  "SegmentedControl": {
+    "keys": [
+      [
+        "Tab",
+        "Enters on the selected segment"
+      ],
+      [
+        "← → / ↑ ↓",
+        "Move and select, wrapping"
+      ],
+      [
+        "Home / End",
+        "First or last segment"
+      ]
+    ],
+    "a11y": "A radio group with one Tab stop; the selection follows focus."
+  },
+  "Select": {
+    "keys": [
+      [
+        "↑ ↓",
+        "Change the value (native)"
+      ],
+      [
+        "Enter / Space",
+        "Opens the list (native)"
+      ]
+    ],
+    "a11y": "A native select; error sets aria-invalid."
+  },
+  "Sidebar": {
+    "keys": [
+      [
+        "Tab",
+        "Moves through items and the user menu"
+      ]
+    ],
+    "a11y": "An aside labelled \"Sidebar\"; the current item has aria-current=\"page\". Collapsed items keep their names."
+  },
+  "SidebarBrand": {
+    "keys": [],
+    "a11y": "The workspace name as text."
+  },
+  "SidebarItem": {
+    "keys": [
+      [
+        "Enter / Space",
+        "Goes to the item"
+      ]
+    ],
+    "a11y": "active sets aria-current=\"page\"; collapsed, the label stays as the accessible name."
+  },
+  "Skeleton": {
+    "keys": [],
+    "a11y": "aria-hidden; mark the region it fills as busy (aria-busy) while loading."
+  },
+  "Slider": {
+    "keys": [
+      [
+        "← → / ↑ ↓",
+        "Change the value (native)"
+      ],
+      [
+        "Home / End",
+        "Minimum or maximum"
+      ]
+    ],
+    "a11y": "A native range input with a label and the value in words."
+  },
+  "SmallMultiples": {
+    "keys": [],
+    "a11y": "Each panel is its own labelled image."
+  },
+  "Sources": {
+    "keys": [
+      [
+        "Enter / Space",
+        "Opens or folds the list"
+      ],
+      [
+        "Tab",
+        "Moves through the source links"
+      ]
+    ],
+    "a11y": "A disclosure button over an ordered list of links; Citation markers link to the same entries."
+  },
+  "Sparkline": {
+    "keys": [],
+    "a11y": "role=\"img\" with the values in its label (\"Trend: 12, 14, 18\")."
+  },
+  "Spinner": {
+    "keys": [],
+    "a11y": "role=\"status\" with a label (\"Loading\"). It keeps turning under reduced motion, more slowly."
+  },
+  "StackedBarChart": {
+    "keys": [],
+    "a11y": "role=\"img\" with totals and parts in the aria-label; textures keep series apart without colour."
+  },
+  "StarterCards": {
+    "keys": [
+      [
+        "Tab",
+        "Moves between cards"
+      ],
+      [
+        "Enter / Space",
+        "Sends that card’s prompt"
+      ]
+    ],
+    "a11y": "A list of buttons named by their title, with the description read after it."
+  },
+  "Stat": {
+    "keys": [],
+    "a11y": "Label, value and change as text; the arrow shows direction, so keep the delta itself readable (“+12.5%”)."
+  },
+  "Stepper": {
+    "keys": [
+      [
+        "Tab",
+        "Moves between −, the value and +"
+      ],
+      [
+        "Enter / Space",
+        "Steps down or up"
+      ]
+    ],
+    "a11y": "Buttons say what they do; at a limit the button is disabled."
+  },
+  "Suggestions": {
+    "keys": [
+      [
+        "Tab",
+        "Moves through the suggestions"
+      ],
+      [
+        "Enter / Space",
+        "Sends one"
+      ]
+    ],
+    "a11y": "A list of buttons with the full prompt as their name."
+  },
+  "Switch": {
+    "keys": [
+      [
+        "Space",
+        "Turns it on or off"
+      ]
+    ],
+    "a11y": "A native checkbox with role=\"switch\" and a visible label."
+  },
+  "Tab": {
+    "keys": [
+      [
+        "Enter / Space",
+        "Opens this tab"
+      ]
+    ],
+    "a11y": "role=\"tab\" with aria-selected; only the active tab is in the Tab order."
+  },
+  "Table": {
+    "keys": [],
+    "a11y": "A real table with header cells, in a scrollable region with a name."
+  },
+  "TableToolbar": {
+    "keys": [
+      [
+        "Tab",
+        "Moves through search, filter chips and actions"
+      ]
+    ],
+    "a11y": "Each filter chip's remove button names the filter."
+  },
+  "Tabs": {
+    "keys": [
+      [
+        "Tab",
+        "Enters on the active tab"
+      ],
+      [
+        "← →",
+        "Move between tabs, wrapping"
+      ],
+      [
+        "Home / End",
+        "First or last tab"
+      ],
+      [
+        "Enter / Space",
+        "Opens the focused tab"
+      ]
+    ],
+    "a11y": "role=\"tablist\" with one Tab stop. Activation is manual, so a slow panel never loads on every arrow press."
+  },
+  "Tag": {
+    "keys": [
+      [
+        "Enter / Space",
+        "Removes a dismissible tag"
+      ]
+    ],
+    "a11y": "Text in a tint; the remove button is named \"Remove <label>\" when the label is plain text."
+  },
+  "Textarea": {
+    "keys": [],
+    "a11y": "A native textarea; wrap it in a Form Field for its label and messages."
+  },
+  "Timeline": {
+    "keys": [],
+    "a11y": "An ordered list; each event has a title in words, so the marker colour is never the only cue."
+  },
+  "Toast": {
+    "keys": [
+      [
+        "Tab",
+        "Moves to the action and close button"
+      ]
+    ],
+    "a11y": "role=\"status\", announced politely; it does not take focus. The close button is named \"Close\"."
+  },
+  "ToggleGroup": {
+    "keys": [
+      [
+        "Tab",
+        "Moves through each toggle"
+      ],
+      [
+        "Enter / Space",
+        "Turns the focused one on or off"
+      ]
+    ],
+    "a11y": "role=\"group\" of buttons with aria-pressed."
+  },
+  "ToolCall": {
+    "keys": [
+      [
+        "Enter / Space",
+        "Opens or folds the details"
+      ]
+    ],
+    "a11y": "A disclosure button with aria-expanded; the status is a word and a status region."
+  },
+  "Tooltip": {
+    "keys": [],
+    "a11y": "The bubble only. Attach it to a control that also has the same name, so nothing is hover-only."
+  },
+  "Topbar": {
+    "keys": [
+      [
+        "Tab",
+        "Moves through breadcrumbs and actions"
+      ]
+    ],
+    "a11y": "Action buttons are named; the date is text."
+  }
+}

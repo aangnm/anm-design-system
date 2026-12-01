@@ -2,6 +2,12 @@
 
 > Donut chart: how one total splits into 2–6 parts (sample: revenue per account). A ring of arcs starting at 12 o’clock and running clockwise in chart/series-N order, a 2px gap between arcs, and a legend list on the right with each part’s value and its share. The centre carries the total and its unit and can be turned off with Center label.
 
+## When to use
+
+**Use it when** showing how one total splits into two to six parts.
+
+**Try instead:** Stacked Bar Chart to compare splits over time; Horizontal Bar Chart for more than six parts or close values.
+
 ## Import
 
 ```tsx
@@ -20,6 +26,12 @@ import '@anm/design-system/styles.css' // once, at the app root
 | `texture` | `boolean` | no | Give each part its series texture as well as its colour (print, greyscale, colour-blind use). |
 
 Also accepts every attribute of `HTMLAttributes<HTMLDivElement>` (spread onto the root element).
+
+## Keyboard & accessibility
+
+No keyboard input of its own.
+
+role="img" with an aria-label listing each part and its share; the legend repeats them as text.
 
 ## Design notes (from Figma)
 

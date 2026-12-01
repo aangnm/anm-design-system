@@ -555,3 +555,23 @@ Phase 2 of the plan from the 2026-12 UI Stacks comparison, plus the Now item it 
 - **Resizable Panels** description: a *Narrow screens* paragraph (below 640px of container width the panels stack and the handles hide).
 - **Typography:** a *Code note · text sizes* card after the text floor note: 57 `text-sm` and 15 `text-base` classes in 51 components still use Tailwind's sizes rather than the type roles (the Later item).
 - **Roadmap:** the Now Figma pass and Phase 2 are removed.
+
+## v1.10 — Component pages: when to use, keyboard, copy, llms-full
+Phase 3 of the plan from the 2026-12 UI Stacks comparison.
+- **Every component description** (101 sets and components) gains two paragraphs after its summary: *Use it when —* and *Try instead —*, naming the components to reach for instead. Docs pages and the Markdown pages show them as **When to use**, above the import.
+- **Keyboard & accessibility**: `src/docs/keyboard.json` (in the repo, because keys are a code behaviour) gives every exported component a table of the keys it handles and one line on its roles and names. It is shown on each docs page and in each Markdown page.
+- Writing the tables turned up real gaps, fixed in code: **Tabs** (Left / Right, Home / End, one Tab stop, manual activation), **Segmented Control** (arrows move the selection; it had no focus ring at all), **Menu** (Up / Down, Home / End) and **Dropdown Menu** (focus moves into the menu on open, Escape returns it to the trigger, Down from the search field enters the list), on a shared `moveFocus` helper. Smaller fixes: Rating's label was in Spanish ("Severidad"), a dismissible Tag's remove button now names its label, Avatar says its presence in words, an external Link says it opens a new tab, and Date Picker days carry the full date.
+- **Docs pages**: Copy for AI is now **Copy page** and **Copy prompt** (a ready instruction that points an agent at the component's page and the system rules).
+- **`llms-full.txt`**: every component page inlined after the Start here rules, for agents that load everything in one fetch; `llms.txt` links it.
+- **Accessibility page**: the Focus specimen's placeholder was still Spanish ("Escribiendo…"); it reads "Typing…". A new **Coverage** section counts what is checked (see v1.11 for the numbers, which include the chat extras).
+
+## v1.11 — Chat extras
+Phase 4 of the plan from the 2026-12 UI Stacks comparison. Four component sets on the AI page, in both theme sections, each with a "Why —" note, *Use it when* / *Try instead*, and a Code handoff row with its property mapping.
+- **Message Actions** (Feedback None / Good / Bad; Show branch and Show regenerate booleans): Copy, Regenerate, Good answer, Bad answer as Ghost Icon Buttons at SM. A rating fills its icon, so the state is shape as well as colour.
+- **Branch Switcher** (State First / Middle / Last): Previous, "2 / 3", Next; announced as "Answer 2 of 3".
+- **Attachment Chip** (State Ready / Uploading / Error; Name, Meta, Icon, Show remove): kind tile, name, meta line, Remove. Error is a red edge plus the reason in words.
+- **Starter Card** (State Default / Hover / Focus; Title, Description, Icon): what the answer will contain, for an empty chat. In code the grid is `StarterCards`.
+- **Code**: `MessageActions`, `BranchSwitcher`, `AttachmentChip` and `StarterCards`; Prompt Input and Chat Message gain an `attachments` slot. The AI Workspace block uses Message Actions and an Attachment Chip.
+- **Lint**: State gains First / Middle / Last / Ready / Uploading, and a Feedback axis (None / Good / Bad). 1,629 components, no findings.
+- **AI page tidy-up**: twelve label layers were all named "Model Selector" (copied labels); each is now named after its text.
+- **Roadmap**: the UI Stacks plan is done. The docs site stays in Now as a decision; a shadcn registry or MCP server waits on distribution, like npm.

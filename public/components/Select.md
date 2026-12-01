@@ -2,6 +2,12 @@
 
 > Dropdown to pick one option. Mirrors Input styling with a chevron affordance. States: Default/Hover/Focus/Disabled/Error/Focus + Error.
 
+## When to use
+
+**Use it when** choosing one value from a short list in a form.
+
+**Try instead:** Radio Group when the options should be visible; Combobox for long lists; Dropdown Menu for actions.
+
 ## Import
 
 ```tsx
@@ -17,6 +23,15 @@ import '@anm/design-system/styles.css' // once, at the app root
 | `error` | `boolean` | no | Default false. |
 
 Also accepts every attribute of `Omit<SelectHTMLAttributes<HTMLSelectElement>, 'size'>` (spread onto the root element).
+
+## Keyboard & accessibility
+
+| Key | Does |
+|---|---|
+| ↑ ↓ | Change the value (native) |
+| Enter / Space | Opens the list (native) |
+
+A native select; error sets aria-invalid.
 
 ## Design notes (from Figma)
 

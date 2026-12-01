@@ -2,6 +2,12 @@
 
 > Productivity benchmark table — per-account rate (Revenue/month) with a tier-colored Status chip (Critical/Moderate/Healthy vs the 400 min / 800 ideal benchmarks). Table + Tag; numeric column right-aligned.
 
+## When to use
+
+**Use it when** comparing accounts against benchmarks with a status per row.
+
+**Try instead:** Data Table for general data; Horizontal Bar Chart for a visual ranking.
+
 ## Import
 
 ```tsx
@@ -21,6 +27,12 @@ import '@anm/design-system/styles.css' // once, at the app root
 | `ideal` | `number` | no |  |
 
 Also accepts every attribute of `HTMLAttributes<HTMLDivElement>` (spread onto the root element).
+
+## Keyboard & accessibility
+
+No keyboard input of its own.
+
+A real table with column headers; status chips use words, not only colour.
 
 ## Design notes (from Figma)
 

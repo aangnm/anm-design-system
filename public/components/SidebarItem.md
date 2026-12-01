@@ -2,6 +2,12 @@
 
 > Primary side navigation: the workspace name at top, as text (no logo), nav items, and a user-menu profile at the bottom.
 
+## When to use
+
+**Use it when** an app has many primary destinations and people move between them often.
+
+**Try instead:** Navbar for a few destinations; Tabs for views within a page.
+
 ## Import
 
 ```tsx
@@ -17,6 +23,14 @@ import '@anm/design-system/styles.css' // once, at the app root
 | `active` | `boolean` | no |  |
 
 Also accepts every attribute of `ButtonHTMLAttributes<HTMLButtonElement>` (spread onto the root element).
+
+## Keyboard & accessibility
+
+| Key | Does |
+|---|---|
+| Enter / Space | Goes to the item |
+
+active sets aria-current="page"; collapsed, the label stays as the accessible name.
 
 ## Design notes (from Figma)
 

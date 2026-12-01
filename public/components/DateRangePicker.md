@@ -2,6 +2,12 @@
 
 > A trigger showing the active range and a panel with presets on the left and two months on the right. A preset applies at once; a custom range is two clicks (start, then end), with the days between tinted.
 
+## When to use
+
+**Use it when** filtering data by a period, with common presets such as Last 30 days.
+
+**Try instead:** Date Picker for one date; Segmented Control for a fixed set of periods.
+
 ## Import
 
 ```tsx
@@ -21,6 +27,17 @@ import '@anm/design-system/styles.css' // once, at the app root
 | `disableFuture` | `boolean` | no | Disable days after today. |
 | `placeholder` | `string` | no |  |
 | `className` | `string` | no |  |
+
+## Keyboard & accessibility
+
+| Key | Does |
+|---|---|
+| Enter / Space | Opens the panel or picks a preset or day |
+| ← → ↑ ↓ | Move by a day or a week in the calendar |
+| Home / End | Start or end of the week |
+| Escape | Closes the panel |
+
+The panel is a labelled dialog; the chosen range is announced in words.
 
 ## Design notes (from Figma)
 

@@ -2,6 +2,12 @@
 
 > Menu opened from a trigger (button/field). Elevated surface with actions or options.
 
+## When to use
+
+**Use it when** a button or field opens a short list of actions or options.
+
+**Try instead:** Select to choose a form value; Context Menu as a right-click shortcut; Command Menu for global commands.
+
 ## Import
 
 ```tsx
@@ -21,6 +27,18 @@ import '@anm/design-system/styles.css' // once, at the app root
 | `searchable` | `boolean` | no | Maps to Figma's State=Searchable: search field on top, Clear at the bottom. |
 | `searchPlaceholder` | `string` | no |  |
 | `onClear` | `() => void` | no | Called by Clear (after the query is reset) so the owner can clear its selection. |
+
+## Keyboard & accessibility
+
+| Key | Does |
+|---|---|
+| Enter / Space | Opens the menu and focuses its first item |
+| ↓ ↑ | Move through items |
+| Home / End | First or last item |
+| Escape | Closes and returns focus to the trigger |
+| ↓ (search field) | Moves from the search field into the list |
+
+The trigger has aria-haspopup and aria-expanded; items are menuitems.
 
 ## Design notes (from Figma)
 

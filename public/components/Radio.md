@@ -2,6 +2,12 @@
 
 > Single choice within a mutually exclusive group — always use two or more together. Focus state uses the focus/ring token, matching Input/Button.
 
+## When to use
+
+**Use it when** one choice from a small set, always inside a Radio Group.
+
+**Try instead:** Checkbox for several choices; Switch for on/off; Select for long lists.
+
 ## Import
 
 ```tsx
@@ -16,6 +22,14 @@ import '@anm/design-system/styles.css' // once, at the app root
 | `label` | `string` | no |  |
 
 Also accepts every attribute of `Omit<InputHTMLAttributes<HTMLInputElement>, 'type' | 'size'>` (spread onto the root element).
+
+## Keyboard & accessibility
+
+| Key | Does |
+|---|---|
+| ↑ ↓ ← → | Move the choice within its group (native) |
+
+A native radio; always inside a Radio Group.
 
 ## Design notes (from Figma)
 

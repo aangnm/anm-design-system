@@ -2,6 +2,12 @@
 
 > Titled surface that frames a graph, table, or content block: header (title + optional controls) over a content area. The graph/table sits inside borderless; the panel owns the card chrome. Primary dashboard container for the product.
 
+## When to use
+
+**Use it when** framing a chart, table or block with a title and controls.
+
+**Try instead:** Card for a simple surface; Metric Card for a KPI.
+
 ## Import
 
 ```tsx
@@ -18,6 +24,12 @@ import '@anm/design-system/styles.css' // once, at the app root
 | `children` | `ReactNode` | yes |  |
 
 Also accepts every attribute of `HTMLAttributes<HTMLDivElement>` (spread onto the root element).
+
+## Keyboard & accessibility
+
+No keyboard input of its own.
+
+A titled surface; its controls keep their own keys.
 
 ## Design notes (from Figma)
 

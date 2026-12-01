@@ -2,6 +2,12 @@
 
 > Where a person writes to an agent: a text area that grows with the message, a send button, and a toolbar for attachments and the Model Selector.
 
+## When to use
+
+**Use it when** a person writes a message or instruction to an agent.
+
+**Try instead:** Textarea for ordinary multi-line form input; Search for filtering or finding.
+
 ## Import
 
 ```tsx
@@ -19,11 +25,22 @@ import '@anm/design-system/styles.css' // once, at the app root
 | `status` | `'idle' \| 'streaming'` | no | `streaming` turns Send into Stop. |
 | `onStop` | `() => void` | no |  |
 | `toolbar` | `ReactNode` | no | Controls at the bottom left: attach, Model Selector. |
+| `attachments` | `ReactNode` | no | Attachment Chips above the text, before sending (v1.11). |
 | `hint` | `ReactNode` | no | One quiet line under the box. |
 | `maxRows` | `number` | no | Rows before the field scrolls (default 8). |
 | `className` | `string` | no |  |
 
 Also accepts every attribute of `Omit<TextareaHTMLAttributes<HTMLTextAreaElement>, 'onSubmit' | 'onChange' | 'value'>` (spread onto the root element).
+
+## Keyboard & accessibility
+
+| Key | Does |
+|---|---|
+| Enter | Sends the message |
+| Shift+Enter | New line |
+| Tab | Moves to the toolbar and Send |
+
+A labelled textarea; Send is disabled until there is text, and Stop replaces it while the agent answers. Attachment Chips sit in a group named "Attachments" above the text.
 
 ## Design notes (from Figma)
 

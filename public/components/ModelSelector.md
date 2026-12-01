@@ -2,6 +2,12 @@
 
 > A compact control in the Prompt Input toolbar that picks which model answers, named by what it is good at, with one line on the trade-off.
 
+## When to use
+
+**Use it when** people choose which model answers, and the choice changes speed, cost or quality.
+
+**Try instead:** Select inside a settings form; Segmented Control for two or three always-visible modes.
+
 ## Import
 
 ```tsx
@@ -18,6 +24,16 @@ import '@anm/design-system/styles.css' // once, at the app root
 | `onChange` | `(value: string) => void` | yes |  |
 | `defaultOpen` | `boolean` | no | Open on mount (stories). |
 | `className` | `string` | no |  |
+
+## Keyboard & accessibility
+
+| Key | Does |
+|---|---|
+| Enter / Space | Opens the list |
+| ↓ ↑ | Move between models |
+| Escape | Closes |
+
+The models are a radio group in a labelled dialog; each says what it is good at.
 
 ## Design notes (from Figma)
 

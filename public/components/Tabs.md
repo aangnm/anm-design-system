@@ -2,6 +2,12 @@
 
 > Switch between peer views in the same context. The active tab shows the primary underline indicator.
 
+## When to use
+
+**Use it when** switching between peer views within the same context.
+
+**Try instead:** Segmented Control for a compact view switch; Sidebar for app-level navigation; Accordion for stacked sections.
+
 ## Import
 
 ```tsx
@@ -10,6 +16,17 @@ import '@anm/design-system/styles.css' // once, at the app root
 ```
 
 Also accepts every attribute of `HTMLAttributes<HTMLDivElement>` (spread onto the root element).
+
+## Keyboard & accessibility
+
+| Key | Does |
+|---|---|
+| Tab | Enters on the active tab |
+| ← → | Move between tabs, wrapping |
+| Home / End | First or last tab |
+| Enter / Space | Opens the focused tab |
+
+role="tablist" with one Tab stop. Activation is manual, so a slow panel never loads on every arrow press.
 
 ## Design notes (from Figma)
 

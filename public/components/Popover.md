@@ -2,6 +2,12 @@
 
 > Contextual floating panel anchored to a trigger.
 
+## When to use
+
+**Use it when** showing contextual content or a small form anchored to a trigger.
+
+**Try instead:** Tooltip for a short hint; Hover Card for a preview; Modal for blocking tasks.
+
 ## Import
 
 ```tsx
@@ -17,6 +23,12 @@ import '@anm/design-system/styles.css' // once, at the app root
 | `children` | `ReactNode` | yes |  |
 
 Also accepts every attribute of `HTMLAttributes<HTMLDivElement>` (spread onto the root element).
+
+## Keyboard & accessibility
+
+No keyboard input of its own.
+
+The panel itself; the trigger that opens it owns the keys and must return focus when it closes.
 
 ## Design notes (from Figma)
 

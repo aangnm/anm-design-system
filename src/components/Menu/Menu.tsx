@@ -1,6 +1,7 @@
 import { forwardRef } from 'react'
 import type { ButtonHTMLAttributes, HTMLAttributes, ReactNode } from 'react'
 import { Circle } from 'lucide-react'
+import { moveFocus } from '@/lib/rovingFocus'
 import { cn } from '@/lib/utils'
 
 // Mirrors the Menu Item + Menu components (Navigation page). Menu is the
@@ -12,9 +13,16 @@ import { cn } from '@/lib/utils'
 
 export interface MenuProps extends HTMLAttributes<HTMLDivElement> {}
 
-export function Menu({ className, children, ...props }: MenuProps) {
+// Keyboard (v1.10): Up / Down and Home / End move between enabled items
+// (wrapping), Enter or Space runs one. Dropdown Menu adds opening, Escape and
+// returning focus to the trigger.
+export function Menu({ className, children, onKeyDown, ...props }: MenuProps) {
   return (
     <div
+      onKeyDown={(e) => {
+        onKeyDown?.(e)
+        if (!e.defaultPrevented && !(e.target instanceof HTMLInputElement)) moveFocus(e, '[role="menuitem"]', 'vertical')
+      }}
       role="menu"
       className={cn(
         // w-fit + a 232px floor: Figma draws the panel at a fixed 232px, but

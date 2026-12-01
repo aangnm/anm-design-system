@@ -2,6 +2,12 @@
 
 > Switch between peer views in the same context. The active tab shows the primary underline indicator.
 
+## When to use
+
+**Use it when** switching between peer views within the same context.
+
+**Try instead:** Segmented Control for a compact view switch; Sidebar for app-level navigation; Accordion for stacked sections.
+
 ## Import
 
 ```tsx
@@ -16,6 +22,14 @@ import '@anm/design-system/styles.css' // once, at the app root
 | `active` | `boolean` | no |  |
 
 Also accepts every attribute of `ButtonHTMLAttributes<HTMLButtonElement>` (spread onto the root element).
+
+## Keyboard & accessibility
+
+| Key | Does |
+|---|---|
+| Enter / Space | Opens this tab |
+
+role="tab" with aria-selected; only the active tab is in the Tab order.
 
 ## Design notes (from Figma)
 

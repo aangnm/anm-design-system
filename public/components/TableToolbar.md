@@ -2,6 +2,12 @@
 
 > Search + active filter chips on the left, a secondary icon action and one primary action on the right — the header row that sits above Table or Benchmark Table.
 
+## When to use
+
+**Use it when** a table needs search, active filters and an action above it.
+
+**Try instead:** Data Table, which includes its own toolbar; Search alone for one field.
+
 ## Import
 
 ```tsx
@@ -22,6 +28,14 @@ import '@anm/design-system/styles.css' // once, at the app root
 | `primaryAction` | `ReactNode` | no | The one primary action, e.g. `<Button>Add account</Button>`. |
 
 Also accepts every attribute of `Omit<HTMLAttributes<HTMLDivElement>, 'children'>` (spread onto the root element).
+
+## Keyboard & accessibility
+
+| Key | Does |
+|---|---|
+| Tab | Moves through search, filter chips and actions |
+
+Each filter chip's remove button names the filter.
 
 ## Design notes (from Figma)
 

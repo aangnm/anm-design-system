@@ -2,6 +2,12 @@
 
 > Stacked bar chart: how a total splits into parts across categories (sample: revenue per account, by week). Type=Absolute shows the bars on a 0–300 scale with the total above each bar (Show totals boolean); Type=Percent normalises every bar to 100 %. Series use chart/series-N in fixed order with series 1 at the bottom; segments are separated by a 1px gap in the card surface, the top segment has 2px rounded top corners, and bars are capped at 36px wide, centred in equal slots, like Bar Chart. The legend is always present.
 
+## When to use
+
+**Use it when** showing how a total splits into parts across categories or periods.
+
+**Try instead:** Bar Chart for a single value per category; Donut Chart for one total.
+
 ## Import
 
 ```tsx
@@ -23,6 +29,12 @@ import '@anm/design-system/styles.css' // once, at the app root
 | `texture` | `boolean` | no | Figma's Texture = Pattern: each series also gets its texture (print, greyscale, colour-blind use). |
 
 Also accepts every attribute of `HTMLAttributes<HTMLDivElement>` (spread onto the root element).
+
+## Keyboard & accessibility
+
+No keyboard input of its own.
+
+role="img" with totals and parts in the aria-label; textures keep series apart without colour.
 
 ## Design notes (from Figma)
 

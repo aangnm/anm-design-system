@@ -2,6 +2,12 @@
 
 > One value against its range on a half-circle arc, with the value and its label in the middle and an optional target tick. For a single measure with a known ceiling — quota attainment, budget used, uptime — never to compare categories.
 
+## When to use
+
+**Use it when** one value against its range or target, such as a score or utilisation.
+
+**Try instead:** Stat for a plain number; Progress for task completion.
+
 ## Import
 
 ```tsx
@@ -23,6 +29,12 @@ import '@anm/design-system/styles.css' // once, at the app root
 | `formatValue` | `(value: number) => string` | no |  |
 
 Also accepts every attribute of `HTMLAttributes<HTMLDivElement>` (spread onto the root element).
+
+## Keyboard & accessibility
+
+No keyboard input of its own.
+
+role="img" with the value, range, target and status in words.
 
 ## Design notes (from Figma)
 

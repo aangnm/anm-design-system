@@ -2,6 +2,12 @@
 
 > Search field with a leading magnifier, for filtering lists or global search.
 
+## When to use
+
+**Use it when** people find or filter items by typing.
+
+**Try instead:** Combobox to pick one value; Command Menu for global commands and navigation.
+
 ## Import
 
 ```tsx
@@ -16,6 +22,14 @@ import '@anm/design-system/styles.css' // once, at the app root
 | `size` | `'sm' \| 'md' \| 'lg'` | no | Default 'md'. |
 
 Also accepts every attribute of `Omit<InputHTMLAttributes<HTMLInputElement>, 'type' | 'size'>` (spread onto the root element).
+
+## Keyboard & accessibility
+
+| Key | Does |
+|---|---|
+| Escape | Clears the field (native search input) |
+
+A labelled native search input.
 
 ## Design notes (from Figma)
 

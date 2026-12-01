@@ -2,6 +2,12 @@
 
 > Action trigger. Type sets emphasis (Primary > Secondary > Outline > Ghost); Size sets density; toggle Leading icon for an optional icon. Use one Primary per view. States: Default/Hover/Focus/Disabled/Loading.
 
+## When to use
+
+**Use it when** triggering an action: submit, save, open, create.
+
+**Try instead:** Link to navigate to another page; Icon Button when space allows only an icon with a clear label; Toggle Group for on/off options.
+
 ## Import
 
 ```tsx
@@ -21,6 +27,14 @@ import '@anm/design-system/styles.css' // once, at the app root
 | `trailingIcon` | `ReactNode` | no | Icon rendered after the label. Figma only models a leading slot, but a trailing affordance is required by real triggers (a dropdown chevron), so this is an additive extension rather than something the design contradicts. |
 
 Also accepts every attribute of `ButtonHTMLAttributes<HTMLButtonElement>` (spread onto the root element).
+
+## Keyboard & accessibility
+
+| Key | Does |
+|---|---|
+| Enter / Space | Runs the action |
+
+A native button (or a link when given href). Loading keeps the label for screen readers and blocks repeat clicks.
 
 ## Design notes (from Figma)
 

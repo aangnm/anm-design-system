@@ -2,6 +2,12 @@
 
 > Standard form building block: label + control + helper/error. Compose with Input, Select, etc.
 
+## When to use
+
+**Use it when** any form control needs a label, helper text or an error message.
+
+**Try instead:** Radio Group for a set of radios; a bare Input only with an accessible name from elsewhere, such as a search field.
+
 ## Import
 
 ```tsx
@@ -19,6 +25,12 @@ import '@anm/design-system/styles.css' // once, at the app root
 | `leadingIcon` | `ReactNode` | no |  |
 
 Also accepts every attribute of `Omit<InputHTMLAttributes<HTMLInputElement>, 'size'>` (spread onto the root element).
+
+## Keyboard & accessibility
+
+No keyboard input of its own.
+
+Connects the label, helper and error to its control (htmlFor, aria-describedby); errors are announced.
 
 ## Design notes (from Figma)
 

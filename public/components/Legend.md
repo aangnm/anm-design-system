@@ -2,6 +2,12 @@
 
 > Series key for any multi-series chart. One swatch (chart/series-N) + label per series, in fixed slot order. Always present for ≥2 series; labels wear text/secondary, never the series color.
 
+## When to use
+
+**Use it when** a chart has more than one series.
+
+**Try instead:** direct labels on the marks when there is room; nothing for a single-series chart.
+
 ## Import
 
 ```tsx
@@ -17,6 +23,12 @@ import '@anm/design-system/styles.css' // once, at the app root
 | `texture` | `boolean` | no | Show each series' texture in its swatch, to match a textured chart. |
 
 Also accepts every attribute of `HTMLAttributes<HTMLDivElement>` (spread onto the root element).
+
+## Keyboard & accessibility
+
+No keyboard input of its own.
+
+A list of series names; swatches are decorative and the chart's aria-label carries the data.
 
 ## Design notes (from Figma)
 

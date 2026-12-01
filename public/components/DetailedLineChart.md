@@ -2,6 +2,12 @@
 
 > Detailed line chart for analysis: several series plus the context that explains them. Target line (Target 0.80), optimal range band, forecast zone (dashed lines, open end markers, shaded and labelled Forecast), event markers (Campaign, Launch) and, in State=Hover, a crosshair that snaps to the nearest x with the series values in a Chart Tooltip. State=Default/Hover.
 
+## When to use
+
+**Use it when** analysing a trend with its context: targets, ranges, forecasts, events.
+
+**Try instead:** Line Chart for a plain trend; Sparkline for a trend inside a row.
+
 ## Import
 
 ```tsx
@@ -28,6 +34,12 @@ import '@anm/design-system/styles.css' // once, at the app root
 | `formatValue` | `(value: number) => string` | no |  |
 
 Also accepts every attribute of `HTMLAttributes<HTMLDivElement>` (spread onto the root element).
+
+## Keyboard & accessibility
+
+No keyboard input of its own.
+
+role="img" with an aria-label that includes target, range and forecast. Hover or tap shows the readout.
 
 ## Design notes (from Figma)
 

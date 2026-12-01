@@ -2,6 +2,12 @@
 
 > Crosshair/hover readout for line & area charts. Header = x value; one row per series (color dot + label + value). surface/container-high + shadow-md; values wear text/primary, tabular.
 
+## When to use
+
+**Use it when** a chart shows exact values on hover or tap.
+
+**Try instead:** Tooltip for a control's name; Legend for the series key.
+
 ## Import
 
 ```tsx
@@ -17,6 +23,12 @@ import '@anm/design-system/styles.css' // once, at the app root
 | `rows` | `ChartTooltipRow[]` | yes |  |
 
 Also accepts every attribute of `HTMLAttributes<HTMLDivElement>` (spread onto the root element).
+
+## Keyboard & accessibility
+
+No keyboard input of its own.
+
+A visual readout. Charts keep their values in the aria-label, so nothing is only in the tooltip.
 
 ## Design notes (from Figma)
 

@@ -2,6 +2,12 @@
 
 > Top application bar: brand/logo, primary nav links, and actions (search, avatar).
 
+## When to use
+
+**Use it when** the top bar of a desktop app with a few primary destinations.
+
+**Try instead:** Sidebar for many destinations; App Bar on phones.
+
 ## Import
 
 ```tsx
@@ -16,6 +22,14 @@ import '@anm/design-system/styles.css' // once, at the app root
 | `active` | `boolean` | no |  |
 
 Also accepts every attribute of `AnchorHTMLAttributes<HTMLAnchorElement>` (spread onto the root element).
+
+## Keyboard & accessibility
+
+| Key | Does |
+|---|---|
+| Enter | Follows the link |
+
+active sets aria-current="page".
 
 ## Design notes (from Figma)
 

@@ -2,6 +2,12 @@
 
 > Disclosure row for grouped content: a header (title + chevron) that reveals a body on expand. State=Collapsed/Expanded. Stack several with a shared bottom hairline for a list of sections — no separate container component, same relationship as Menu Item to Menu.
 
+## When to use
+
+**Use it when** a page has several sections that people read one or two of, such as FAQs or settings groups.
+
+**Try instead:** Tabs for peer views of equal weight; Reasoning for an agent's thinking; Drawer for a secondary flow.
+
 ## Import
 
 ```tsx
@@ -10,6 +16,15 @@ import '@anm/design-system/styles.css' // once, at the app root
 ```
 
 Also accepts every attribute of `HTMLAttributes<HTMLDivElement>` (spread onto the root element).
+
+## Keyboard & accessibility
+
+| Key | Does |
+|---|---|
+| Tab | Moves to each item's header |
+| Enter / Space | Opens or closes the focused item |
+
+Each header is a button with aria-expanded and aria-controls; the body is a labelled region.
 
 ## Design notes (from Figma)
 

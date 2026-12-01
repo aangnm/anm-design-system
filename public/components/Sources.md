@@ -2,6 +2,12 @@
 
 > Where an answer came from: a folded list under the answer ("4 sources"), with Citation as the numbered marker inside the text.
 
+## When to use
+
+**Use it when** an answer is drawn from documents, pages or records the reader may want to open.
+
+**Try instead:** Citation for a marker on one sentence; List for an ordinary set of links.
+
 ## Import
 
 ```tsx
@@ -16,6 +22,15 @@ import '@anm/design-system/styles.css' // once, at the app root
 | `sources` | `Source[]` | yes |  |
 | `defaultOpen` | `boolean` | no |  |
 | `className` | `string` | no |  |
+
+## Keyboard & accessibility
+
+| Key | Does |
+|---|---|
+| Enter / Space | Opens or folds the list |
+| Tab | Moves through the source links |
+
+A disclosure button over an ordered list of links; Citation markers link to the same entries.
 
 ## Design notes (from Figma)
 

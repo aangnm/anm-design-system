@@ -2,6 +2,12 @@
 
 > Page/section header — title + subtitle on the left, actions (Icon Button + primary Button) on the right, over a bottom hairline. Add a Breadcrumb above for nested pages. Built from Button + Icon Button.
 
+## When to use
+
+**Use it when** the top of a page or section, with its title and main actions.
+
+**Try instead:** Navbar or Topbar for app-level chrome; Card title for a section inside a card.
+
 ## Import
 
 ```tsx
@@ -18,6 +24,12 @@ import '@anm/design-system/styles.css' // once, at the app root
 | `actions` | `ReactNode` | no |  |
 
 Also accepts every attribute of `HTMLAttributes<HTMLDivElement>` (spread onto the root element).
+
+## Keyboard & accessibility
+
+No keyboard input of its own.
+
+The title is the page's heading; actions keep their own keys.
 
 ## Design notes (from Figma)
 

@@ -2,6 +2,12 @@
 
 > Mutually exclusive view/scope switch (e.g. Day/Week/Month). Active marks which segment is selected. Active segment raised on surface/page + text/primary; inactive text/secondary on a surface/container-high track. Use for 2–4 options; use Tabs for page-level navigation.
 
+## When to use
+
+**Use it when** switching between two to five views of the same content, such as Day / Week / Month.
+
+**Try instead:** Tabs for separate pages of content; Toggle Group for independent options; Radio Group inside a form.
+
 ## Import
 
 ```tsx
@@ -17,6 +23,16 @@ import '@anm/design-system/styles.css' // once, at the app root
 | `value` | `string` | yes |  |
 | `onChange` | `(value: string) => void` | yes |  |
 | `className` | `string` | no |  |
+
+## Keyboard & accessibility
+
+| Key | Does |
+|---|---|
+| Tab | Enters on the selected segment |
+| ← → / ↑ ↓ | Move and select, wrapping |
+| Home / End | First or last segment |
+
+A radio group with one Tab stop; the selection follows focus.
 
 ## Design notes (from Figma)
 

@@ -2,6 +2,12 @@
 
 > An Input with add-ons: fixed text before or after the value ("https://", "USD", "%"), an icon inside, or a small control at the end (a Kbd hint, a copy Icon Button).
 
+## When to use
+
+**Use it when** a value needs a fixed prefix, suffix, unit or an inline action: https://, USD, %.
+
+**Try instead:** Input when nothing is attached; Search for filtering.
+
 ## Import
 
 ```tsx
@@ -22,6 +28,12 @@ import '@anm/design-system/styles.css' // once, at the app root
 | `className` | `string` | no | Classes for the outer group. |
 
 Also accepts every attribute of `Omit<InputHTMLAttributes<HTMLInputElement>, 'size' | 'prefix'>` (spread onto the root element).
+
+## Keyboard & accessibility
+
+No keyboard input of its own.
+
+Prefixes and suffixes are text next to a labelled input; an inline action is its own button.
 
 ## Design notes (from Figma)
 

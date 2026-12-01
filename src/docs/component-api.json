@@ -291,6 +291,63 @@
     ]
   },
   {
+    "name": "AttachmentChip",
+    "dir": "AttachmentChip",
+    "file": "src/components/AttachmentChip/AttachmentChip.tsx",
+    "import": "import { AttachmentChip } from '@anm/design-system'",
+    "extends": [],
+    "props": [
+      {
+        "name": "name",
+        "type": "string",
+        "required": true,
+        "description": "File name: \"may-sales.xlsx\"."
+      },
+      {
+        "name": "meta",
+        "type": "string",
+        "required": false,
+        "description": "One line under the name: \"XLSX · 248 KB\". Replaced while uploading or on error."
+      },
+      {
+        "name": "kind",
+        "type": "AttachmentKind",
+        "required": false,
+        "description": "Picks the icon. Default `file`."
+      },
+      {
+        "name": "icon",
+        "type": "ReactNode",
+        "required": false,
+        "description": "Replaces the kind icon."
+      },
+      {
+        "name": "status",
+        "type": "'ready' | 'uploading' | 'error'",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "errorMessage",
+        "type": "string",
+        "required": false,
+        "description": "Plain-language reason, shown when `status=\"error\"`: \"Too large — 25 MB max\"."
+      },
+      {
+        "name": "onRemove",
+        "type": "() => void",
+        "required": false,
+        "description": "Shows Remove."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": ""
+      }
+    ]
+  },
+  {
     "name": "Avatar",
     "dir": "Avatar",
     "file": "src/components/Avatar/Avatar.tsx",
@@ -587,6 +644,45 @@
     ]
   },
   {
+    "name": "BranchSwitcher",
+    "dir": "MessageActions",
+    "file": "src/components/MessageActions/MessageActions.tsx",
+    "import": "import { BranchSwitcher } from '@anm/design-system'",
+    "extends": [],
+    "props": [
+      {
+        "name": "index",
+        "type": "number",
+        "required": true,
+        "description": "Which version is shown, from 0."
+      },
+      {
+        "name": "count",
+        "type": "number",
+        "required": true,
+        "description": "How many versions there are. Hidden below 2."
+      },
+      {
+        "name": "onChange",
+        "type": "(index: number) => void",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "noun",
+        "type": "string",
+        "required": false,
+        "description": "What the versions are, for the button names: \"answer\" → \"Previous answer\"."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": ""
+      }
+    ]
+  },
+  {
     "name": "Breadcrumb",
     "dir": "Breadcrumb",
     "file": "src/components/Breadcrumb/Breadcrumb.tsx",
@@ -825,6 +921,12 @@
         "type": "ReactNode",
         "required": false,
         "description": "Parts below the answer: Sources, Suggestions."
+      },
+      {
+        "name": "attachments",
+        "type": "ReactNode",
+        "required": false,
+        "description": "Attachment Chips sent with a user message, above the bubble (v1.11)."
       }
     ]
   },
@@ -2490,6 +2592,69 @@
     ]
   },
   {
+    "name": "MessageActions",
+    "dir": "MessageActions",
+    "file": "src/components/MessageActions/MessageActions.tsx",
+    "import": "import { MessageActions } from '@anm/design-system'",
+    "extends": [],
+    "props": [
+      {
+        "name": "copyText",
+        "type": "string",
+        "required": false,
+        "description": "Text Copy puts on the clipboard. Omit to hide Copy."
+      },
+      {
+        "name": "onCopy",
+        "type": "() => void",
+        "required": false,
+        "description": "Called after a successful copy."
+      },
+      {
+        "name": "onRegenerate",
+        "type": "() => void",
+        "required": false,
+        "description": "Shows Regenerate."
+      },
+      {
+        "name": "feedback",
+        "type": "MessageFeedback",
+        "required": false,
+        "description": "Controlled rating. Leave unset to let the row track it."
+      },
+      {
+        "name": "defaultFeedback",
+        "type": "MessageFeedback",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "onFeedback",
+        "type": "(value: MessageFeedback) => void",
+        "required": false,
+        "description": "Shows Good answer / Bad answer; called with the new value (null when cleared)."
+      },
+      {
+        "name": "branch",
+        "type": "ReactNode",
+        "required": false,
+        "description": "A Branch Switcher, shown first in the row."
+      },
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "required": false,
+        "description": "More actions after the built-in ones."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": ""
+      }
+    ]
+  },
+  {
     "name": "MetricCard",
     "dir": "MetricCard",
     "file": "src/components/MetricCard/MetricCard.tsx",
@@ -2970,6 +3135,12 @@
         "type": "ReactNode",
         "required": false,
         "description": "Controls at the bottom left: attach, Model Selector."
+      },
+      {
+        "name": "attachments",
+        "type": "ReactNode",
+        "required": false,
+        "description": "Attachment Chips above the text, before sending (v1.11)."
       },
       {
         "name": "hint",
@@ -3673,6 +3844,39 @@
         "type": "boolean",
         "required": false,
         "description": "Figma's Texture = Pattern: each series also gets its texture (print, greyscale, colour-blind use)."
+      }
+    ]
+  },
+  {
+    "name": "StarterCards",
+    "dir": "StarterCards",
+    "file": "src/components/StarterCards/StarterCards.tsx",
+    "import": "import { StarterCards } from '@anm/design-system'",
+    "extends": [],
+    "props": [
+      {
+        "name": "items",
+        "type": "StarterCard[]",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "onSelect",
+        "type": "(prompt: string) => void",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "aria-label",
+        "type": "string",
+        "required": false,
+        "description": "Names the group. Default \"Ways to start\"."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "description": ""
       }
     ]
   },

@@ -2,6 +2,12 @@
 
 > Inline contextual message tied to a region or page. Color by semantic meaning (Info/Success/Warning/Error).
 
+## When to use
+
+**Use it when** a message concerns a page or region and should stay until it is resolved.
+
+**Try instead:** Toast for a brief confirmation; Modal when people must respond before continuing.
+
 ## Import
 
 ```tsx
@@ -20,6 +26,15 @@ import '@anm/design-system/styles.css' // once, at the app root
 | `onDismiss` | `() => void` | no | Called when the close icon is clicked; omit to hide the close affordance. |
 
 Also accepts every attribute of `Omit<HTMLAttributes<HTMLDivElement>, 'title'>` (spread onto the root element).
+
+## Keyboard & accessibility
+
+| Key | Does |
+|---|---|
+| Tab | Moves to the action and the close button |
+| Enter / Space | Runs the action or closes the banner |
+
+role="status", so new banners are announced politely. The close button is named "Close".
 
 ## Design notes (from Figma)
 

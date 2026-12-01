@@ -2,6 +2,12 @@
 
 > Compact inline trend line, e.g. within a Stat or table cell.
 
+## When to use
+
+**Use it when** showing a trend inside a Stat, a table cell or a list row, without axes.
+
+**Try instead:** Line Chart when values or dates must be read.
+
 ## Import
 
 ```tsx
@@ -19,6 +25,12 @@ import '@anm/design-system/styles.css' // once, at the app root
 | `strokeWidth` | `number` | no |  |
 
 Also accepts every attribute of `Omit<SVGAttributes<SVGSVGElement>, 'children'>` (spread onto the root element).
+
+## Keyboard & accessibility
+
+No keyboard input of its own.
+
+role="img" with the values in its label ("Trend: 12, 14, 18").
 
 ## Design notes (from Figma)
 

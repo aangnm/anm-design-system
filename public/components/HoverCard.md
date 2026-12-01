@@ -2,6 +2,12 @@
 
 > A preview card that opens when a pointer rests on a trigger, or the trigger takes keyboard focus — an account, a person, a linked record, a metric's definition.
 
+## When to use
+
+**Use it when** previewing details about a linked item on hover or focus.
+
+**Try instead:** Tooltip for a short name; Popover for interactive content; a link to the full page.
+
 ## Import
 
 ```tsx
@@ -19,6 +25,15 @@ import '@anm/design-system/styles.css' // once, at the app root
 | `align` | `'start' \| 'center' \| 'end'` | no |  |
 | `defaultOpen` | `boolean` | no | Open on mount (stories and screenshots). |
 | `className` | `string` | no |  |
+
+## Keyboard & accessibility
+
+| Key | Does |
+|---|---|
+| Tab | Focusing the trigger opens the card |
+| Escape | Closes it |
+
+Opens on focus as well as hover, so keyboard users get the same preview; it holds no controls of its own.
 
 ## Design notes (from Figma)
 

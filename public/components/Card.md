@@ -2,6 +2,12 @@
 
 > Generic surface for grouping related content.
 
+## When to use
+
+**Use it when** grouping related content on one surface, such as a chart with its title.
+
+**Try instead:** Content Panel for a titled panel with controls; Metric Card for a KPI; List for rows.
+
 ## Import
 
 ```tsx
@@ -19,6 +25,12 @@ import '@anm/design-system/styles.css' // once, at the app root
 | `children` | `ReactNode` | no |  |
 
 Also accepts every attribute of `HTMLAttributes<HTMLDivElement>` (spread onto the root element).
+
+## Keyboard & accessibility
+
+No keyboard input of its own.
+
+A plain surface. Use CardTitle for its heading so the content has structure.
 
 ## Design notes (from Figma)
 

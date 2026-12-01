@@ -2,6 +2,12 @@
 
 > Tappable row for choosing or opening one item from a list: leading icon box, title, optional subtitle, trailing chevron (a check when selected). 64 high. State = Default, Hover, Focus, Disabled, Selected (2px interactive/primary edge plus a check). Properties: Title, Subtitle, Show subtitle, Show icon, Icon (swap).
 
+## When to use
+
+**Use it when** choosing or opening one item from a list on a touch screen.
+
+**Try instead:** List for read-only rows; Table for data across columns; Menu Item inside a menu.
+
 ## Import
 
 ```tsx
@@ -19,6 +25,14 @@ import '@anm/design-system/styles.css' // once, at the app root
 | `selected` | `boolean` | no |  |
 
 Also accepts every attribute of `Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'title'>` (spread onto the root element).
+
+## Keyboard & accessibility
+
+| Key | Does |
+|---|---|
+| Enter / Space | Opens or picks the row |
+
+A button; when selectable it is aria-pressed.
 
 ## Design notes (from Figma)
 

@@ -2,6 +2,12 @@
 
 > Numeric stepper for small precise values (hours, counts). − / value / + segments in a bordered field; disable − at min and + at max. For free numeric entry use Input; for a range use Slider.
 
+## When to use
+
+**Use it when** adjusting a small exact number in a form: hours, quantities.
+
+**Try instead:** Counter for a large single count on a phone; Slider for an approximate value; Input for large numbers.
+
 ## Import
 
 ```tsx
@@ -24,6 +30,15 @@ import '@anm/design-system/styles.css' // once, at the app root
 | `className` | `string` | no |  |
 
 Also accepts every attribute of `Omit<VariantProps<typeof stepperVariants>, 'disabled'>` (spread onto the root element).
+
+## Keyboard & accessibility
+
+| Key | Does |
+|---|---|
+| Tab | Moves between −, the value and + |
+| Enter / Space | Steps down or up |
+
+Buttons say what they do; at a limit the button is disabled.
 
 ## Design notes (from Figma)
 

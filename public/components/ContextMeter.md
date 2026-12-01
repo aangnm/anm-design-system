@@ -2,6 +2,12 @@
 
 > How much of the model’s context window a conversation has used: a small ring and the percentage, for the foot of Prompt Input or a chat header. The exact token counts are in its tooltip.
 
+## When to use
+
+**Use it when** a conversation can grow long enough to fill the model's context window.
+
+**Try instead:** Progress for a task's completion; Stat for a usage figure on a dashboard.
+
 ## Import
 
 ```tsx
@@ -18,6 +24,15 @@ import '@anm/design-system/styles.css' // once, at the app root
 | `showLabel` | `boolean` | no | Show "38% of context" next to the ring. Default true. |
 
 Also accepts every attribute of `Omit<HTMLAttributes<HTMLDivElement>, 'children'>` (spread onto the root element).
+
+## Keyboard & accessibility
+
+| Key | Does |
+|---|---|
+| Tab | Focuses the meter and shows the token counts |
+| Escape | Hides the counts |
+
+role="meter" with aria-valuetext in words ("38% of context used"); the level is in the words and the arc, not only the colour.
 
 ## Design notes (from Figma)
 

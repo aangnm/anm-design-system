@@ -2,6 +2,12 @@
 
 > Single KPI: label, value, and a delta/trend indicator.
 
+## When to use
+
+**Use it when** showing one key figure with its label and change.
+
+**Try instead:** Metric Card for a dashboard KPI card; Gauge Chart for a value against a target.
+
 ## Import
 
 ```tsx
@@ -23,6 +29,12 @@ import '@anm/design-system/styles.css' // once, at the app root
 | `errorMessage` | `string` | no |  |
 
 Also accepts every attribute of `HTMLAttributes<HTMLDivElement>` (spread onto the root element).
+
+## Keyboard & accessibility
+
+No keyboard input of its own.
+
+Label, value and change as text; the arrow shows direction, so keep the delta itself readable (“+12.5%”).
 
 ## Design notes (from Figma)
 

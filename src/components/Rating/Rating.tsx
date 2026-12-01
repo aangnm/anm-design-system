@@ -28,7 +28,7 @@ export function Rating({ severity, className, ...props }: RatingProps) {
   return (
     <div
       role="img"
-      aria-label={`Severidad: ${tier.label}`}
+      aria-label={`Severity: ${tier.label}`}
       className={cn('inline-flex h-20px items-center gap-8px', className)}
       {...props}
     >

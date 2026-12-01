@@ -2,6 +2,12 @@
 
 > Indeterminate loading indicator. Size: SM 16 / MD 24 / LG 32. A 270° arc bound to interactive/primary; rotate 360° continuously in code. Use for in-progress actions; use Skeleton for content placeholders.
 
+## When to use
+
+**Use it when** something is loading and its duration and layout are unknown.
+
+**Try instead:** Skeleton when the layout is known; Progress when progress can be measured; Button's Loading state for a button's own action.
+
 ## Import
 
 ```tsx
@@ -15,6 +21,12 @@ import '@anm/design-system/styles.css' // once, at the app root
 |---|---|---|---|
 | `size` | `SpinnerSize` | no |  |
 | `className` | `string` | no |  |
+
+## Keyboard & accessibility
+
+No keyboard input of its own.
+
+role="status" with a label ("Loading"). It keeps turning under reduced motion, more slowly.
 
 ## Design notes (from Figma)
 

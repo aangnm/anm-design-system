@@ -2,6 +2,12 @@
 
 > Transient, auto-dismissing notification (corner/bottom).
 
+## When to use
+
+**Use it when** briefly confirming something that happened, without interrupting.
+
+**Try instead:** Banner for a message that must stay; Modal for one that needs a decision.
+
 ## Import
 
 ```tsx
@@ -19,6 +25,14 @@ import '@anm/design-system/styles.css' // once, at the app root
 | `onDismiss` | `() => void` | no |  |
 
 Also accepts every attribute of `HTMLAttributes<HTMLDivElement>` (spread onto the root element).
+
+## Keyboard & accessibility
+
+| Key | Does |
+|---|---|
+| Tab | Moves to the action and close button |
+
+role="status", announced politely; it does not take focus. The close button is named "Close".
 
 ## Design notes (from Figma)
 

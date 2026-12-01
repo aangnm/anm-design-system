@@ -2,6 +2,12 @@
 
 > The ⌘K palette: a search field over grouped commands and destinations, run from the keyboard. With an AI handler, the first row hands the typed text to an agent ("Ask AI").
 
+## When to use
+
+**Use it when** people jump to pages or run commands from the keyboard, often with ⌘K.
+
+**Try instead:** Search to filter one list; Dropdown Menu for a few actions on one object.
+
 ## Import
 
 ```tsx
@@ -22,6 +28,18 @@ import '@anm/design-system/styles.css' // once, at the app root
 | `shortcut` | `boolean` | no | Toggle with ⌘K / Ctrl+K anywhere on the page (default on). |
 | `inline` | `boolean` | no | Render inline instead of in a portal (stories and screenshots). |
 | `defaultQuery` | `string` | no | Starting text (stories). |
+
+## Keyboard & accessibility
+
+| Key | Does |
+|---|---|
+| ⌘K / Ctrl+K | Opens and closes the menu |
+| ↓ ↑ | Move through commands |
+| Home / End | First or last command |
+| Enter | Runs the highlighted command |
+| Escape | Closes |
+
+A modal dialog holding a combobox and a grouped listbox; the result count is a status region.
 
 ## Design notes (from Figma)
 

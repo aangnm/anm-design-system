@@ -2,6 +2,12 @@
 
 > An agent run while it happens and after: the task, its status in words, each step with its own status and timing, and the one action that fits the moment (Stop while running, Retry after a failure).
 
+## When to use
+
+**Use it when** an agent runs a multi-step task that takes long enough to watch, stop or retry.
+
+**Try instead:** Tool Call for a single action inside a reply; Progress for one long operation without steps.
+
 ## Import
 
 ```tsx
@@ -23,6 +29,14 @@ import '@anm/design-system/styles.css' // once, at the app root
 | `onRetry` | `() => void` | no | Shows Retry after an error. |
 | `action` | `ReactNode` | no | Your own footer action, e.g. an Open report button when done. |
 | `className` | `string` | no |  |
+
+## Keyboard & accessibility
+
+| Key | Does |
+|---|---|
+| Tab | Moves to Stop, Retry or your action |
+
+An article named by the task, aria-busy while running; the step summary is a live region and each step's status is a hidden word.
 
 ## Design notes (from Figma)
 

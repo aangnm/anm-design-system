@@ -2,6 +2,12 @@
 
 > Dashboard KPI card — title + context, a hero value with unit, and a category tag. Product surface built on Card + Tag; use Stat for a compact label/value/delta tile instead.
 
+## When to use
+
+**Use it when** showing a dashboard KPI with context and a category.
+
+**Try instead:** Stat for a figure inside another surface; Gauge Chart for a value against a target.
+
 ## Import
 
 ```tsx
@@ -21,6 +27,12 @@ import '@anm/design-system/styles.css' // once, at the app root
 | `tagColor` | `TagProps['color']` | no |  |
 
 Also accepts every attribute of `HTMLAttributes<HTMLDivElement>` (spread onto the root element).
+
+## Keyboard & accessibility
+
+No keyboard input of its own.
+
+Title, value with its unit and the category as text.
 
 ## Design notes (from Figma)
 

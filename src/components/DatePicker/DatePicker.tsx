@@ -109,6 +109,9 @@ export function DatePicker({ value, onChange, defaultMonth, disableFuture, isDat
                   type="button"
                   disabled={disabled}
                   aria-pressed={selected}
+                  // Full date for screen readers; the grid only shows the day number.
+                  aria-label={day.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })}
+                  aria-current={isToday ? 'date' : undefined}
                   onClick={() => {
                     if (!disabled) onChange?.(day)
                   }}

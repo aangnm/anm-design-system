@@ -2,6 +2,12 @@
 
 > A region that scrolls inside a fixed height or width — a long list, a chat history, a side panel — with a thin token-coloured scrollbar and a soft edge that says there is more.
 
+## When to use
+
+**Use it when** a region scrolls inside a fixed height or width: a long list, a chat, a side panel.
+
+**Try instead:** letting the page scroll whenever possible; Pagination for long result sets.
+
 ## Import
 
 ```tsx
@@ -19,6 +25,14 @@ import '@anm/design-system/styles.css' // once, at the app root
 | `surface` | `'page' \| 'container' \| 'container-high'` | no | Colour behind the content, for the edge fades. |
 
 Also accepts every attribute of `HTMLAttributes<HTMLDivElement>` (spread onto the root element).
+
+## Keyboard & accessibility
+
+| Key | Does |
+|---|---|
+| ↑ ↓ / Page Up / Page Down | Scroll when focused |
+
+A focusable region with a name, so keyboard users can scroll it.
 
 ## Design notes (from Figma)
 

@@ -2,6 +2,12 @@
 
 > Continuous value selector. Rail = interactive/default; filled portion + thumb = interactive/primary with a 2px surface ring. Pair with a value label or Stepper for precise entry.
 
+## When to use
+
+**Use it when** choosing an approximate value in a range, where seeing the position matters.
+
+**Try instead:** Input or Stepper for an exact number; Segmented Control for a few fixed values.
+
 ## Import
 
 ```tsx
@@ -18,6 +24,15 @@ import '@anm/design-system/styles.css' // once, at the app root
 | `max` | `number` | no |  |
 
 Also accepts every attribute of `Omit<InputHTMLAttributes<HTMLInputElement>, 'size' | 'type'>` (spread onto the root element).
+
+## Keyboard & accessibility
+
+| Key | Does |
+|---|---|
+| ← → / ↑ ↓ | Change the value (native) |
+| Home / End | Minimum or maximum |
+
+A native range input with a label and the value in words.
 
 ## Design notes (from Figma)
 

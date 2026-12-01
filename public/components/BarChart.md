@@ -2,6 +2,12 @@
 
 > Data-viz primitive for comparing values across categories. Bars flex to the available width on a fixed 12px gap; a y-axis with gridlines gives the scale, and Show values prints each value above its bar.
 
+## When to use
+
+**Use it when** comparing one value across a few categories or periods.
+
+**Try instead:** Horizontal Bar Chart for many or long-named categories; Line Chart for a trend over many points; Stacked Bar Chart for parts of a total.
+
 ## Import
 
 ```tsx
@@ -24,6 +30,12 @@ import '@anm/design-system/styles.css' // once, at the app root
 | `seriesLabel` | `string` | no | Name of the measure in the tooltip row. |
 
 Also accepts every attribute of `HTMLAttributes<HTMLDivElement>` (spread onto the root element).
+
+## Keyboard & accessibility
+
+No keyboard input of its own.
+
+role="img" with an aria-label from describeChart. Values can also be printed on the bars (showValues). Hover or tap shows the Chart Tooltip.
 
 ## Design notes (from Figma)
 

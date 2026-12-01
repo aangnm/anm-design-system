@@ -12,6 +12,12 @@
 //                                props, design notes, links — served next to
 //                                Storybook so "Copy for AI" and agents can fetch it
 //   public/llms.txt              the whole system in one file, linking each .md
+//   public/llms-full.txt         the same, with every component page inlined, so
+//                                an agent can load everything in one fetch
+//
+// Each page splits the Figma description into "When to use" (its "Use it when
+// —" and "Try instead —" paragraphs) and the design notes, and adds the
+// Keyboard & accessibility table from src/docs/keyboard.json.
 //
 // The content is portable on purpose: the same Markdown can feed a future
 // Next.js / MDX docs site.
@@ -23,6 +29,17 @@ import ts from 'typescript'
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const read = (p) => readFileSync(join(root, p), 'utf-8')
 const notes = JSON.parse(read('src/docs/figma-notes.json')).notes
+const keyboard = JSON.parse(read('src/docs/keyboard.json'))
+
+// "Use it when — …" / "Try instead — …" paragraphs, and the rest of the notes.
+export function splitNote(description) {
+  const paras = description.split(/\n{2,}/)
+  const lead = paras[0]
+  const use = paras.find((p) => p.startsWith('Use it when — '))
+  const alt = paras.find((p) => p.startsWith('Try instead — '))
+  const rest = paras.slice(1).filter((p) => p !== use && p !== alt).join('\n\n').trim()
+  return { lead, use: use?.replace('Use it when — ', ''), alt: alt?.replace('Try instead — ', ''), rest }
+}
 const exportJson = JSON.parse(read('tokens/figma-export.json'))
 const PKG = '@anm/design-system'
 const SB = 'https://aangnm.github.io/anm-design-system/'
@@ -134,10 +151,17 @@ function storyPath(c) {
 const esc = (s) => s.replace(/\|/g, '\\|')
 mkdirSync(join(root, 'public/components'), { recursive: true })
 for (const f of readdirSync(join(root, 'public/components'))) rmSync(join(root, 'public/components', f))
+const pages = {}
 for (const c of api) {
   const n = notes[c.name]
+  const parts = n ? splitNote(n.description) : null
   const lines = [`# ${c.name}`, '']
-  if (n) lines.push(`> ${n.description.split('\n')[0]}`, '')
+  if (parts) lines.push(`> ${parts.lead}`, '')
+  if (parts?.use || parts?.alt) {
+    lines.push('## When to use', '')
+    if (parts.use) lines.push(`**Use it when** ${parts.use}`, '')
+    if (parts.alt) lines.push(`**Try instead:** ${parts.alt}`, '')
+  }
   lines.push('## Import', '', '```tsx', c.import, `import '${PKG}/styles.css' // once, at the app root`, '```', '')
   if (c.props.length) {
     lines.push('## Props', '', '| Prop | Type | Required | Description |', '|---|---|---|---|')
@@ -145,13 +169,24 @@ for (const c of api) {
     lines.push('')
   }
   if (c.extends.length) lines.push(`Also accepts every attribute of \`${c.extends.join('`, `')}\` (spread onto the root element).`, '')
-  if (n) lines.push('## Design notes (from Figma)', '', n.description.split('\n').slice(1).join('\n').trim(), '')
+  const kb = keyboard[c.name]
+  if (kb) {
+    lines.push('## Keyboard & accessibility', '')
+    if (kb.keys.length) {
+      lines.push('| Key | Does |', '|---|---|')
+      for (const [k, d] of kb.keys) lines.push(`| ${esc(k)} | ${esc(d)} |`)
+      lines.push('')
+    } else lines.push('No keyboard input of its own.', '')
+    lines.push(kb.a11y, '')
+  }
+  if (parts?.rest) lines.push('## Design notes (from Figma)', '', parts.rest, '')
   lines.push('## Links', '')
   const sb = storyPath(c)
   if (sb) lines.push(`- Storybook: ${sb}`)
   if (n) lines.push(`- Figma: ${FIGMA}${n.nodeId.replace(':', '-')} (${n.figma}, ${n.page} page)`)
   lines.push(`- Source: https://github.com/aangnm/anm-design-system/blob/main/${c.file}`, '')
   writeFileSync(join(root, 'public/components', `${c.name}.md`), lines.join('\n'))
+  pages[c.name] = lines.join('\n')
 }
 
 // ---------------------------------------------------------------- llms.txt
@@ -171,10 +206,23 @@ const llms = [
 for (const page of Object.keys(byPage).sort()) {
   llms.push(`### ${page}`, '')
   for (const c of byPage[page]) {
-    const lead = notes[c.name]?.description.split('\n')[0] ?? ''
+    const lead = notes[c.name] ? splitNote(notes[c.name].description).lead : ''
     llms.push(`- [${c.name}](${SB}components/${c.name}.md): ${lead}`)
   }
   llms.push('')
 }
+llms.push('## Everything in one file', '', `- [llms-full.txt](${SB}llms-full.txt): this file with every component page inlined.`, '')
 writeFileSync(join(root, 'public/llms.txt'), llms.join('\n'))
-console.log(`docs: ${api.length} components, ${Object.keys(usage).length} tokens with usage, ${api.length} Markdown pages, llms.txt`)
+
+// llms-full.txt: the same introduction, then every component page in full.
+const full = llms.slice(0, llms.indexOf('## Components'))
+full.push('## Components', '')
+for (const page of Object.keys(byPage).sort()) {
+  full.push(`# ${page}`, '')
+  for (const c of byPage[page]) full.push(pages[c.name].replace(/^# /, '## ').replace(/^## (?!#)/gm, (m, off) => (off === 0 ? m : '### ')), '')
+}
+writeFileSync(join(root, 'public/llms-full.txt'), full.join('\n'))
+
+const missingKeys = api.filter((c) => !keyboard[c.name]).map((c) => c.name)
+if (missingKeys.length) console.warn(`docs: no keyboard entry for ${missingKeys.join(', ')}`)
+console.log(`docs: ${api.length} components, ${Object.keys(usage).length} tokens with usage, ${api.length} Markdown pages, llms.txt, llms-full.txt`)

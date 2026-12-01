@@ -2,6 +2,12 @@
 
 > Inline text link. State=Default/Hover/Focus/Visited; toggle External for an inline arrow suffix on links that leave the product. Underlined by default so the affordance does not depend on color alone.
 
+## When to use
+
+**Use it when** navigating to another page or resource from text.
+
+**Try instead:** Button for an action that changes data; Breadcrumb for hierarchy.
+
 ## Import
 
 ```tsx
@@ -17,6 +23,14 @@ import '@anm/design-system/styles.css' // once, at the app root
 | `standalone` | `boolean` | no | Standalone (not inside running text): 24px min height, 48px touch target. |
 
 Also accepts every attribute of `AnchorHTMLAttributes<HTMLAnchorElement>` (spread onto the root element).
+
+## Keyboard & accessibility
+
+| Key | Does |
+|---|---|
+| Enter | Follows the link |
+
+A native link; External adds an arrow and "(opens in a new tab)" for screen readers.
 
 ## Design notes (from Figma)
 

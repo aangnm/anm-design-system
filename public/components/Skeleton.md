@@ -2,6 +2,12 @@
 
 > Loading placeholder. Shape: Line (text row), Block (card/media), Circle (avatar). Filled with border/subtle; animate opacity 0.5↔1 in code for shimmer.
 
+## When to use
+
+**Use it when** content is loading and its layout is known, so the page does not jump.
+
+**Try instead:** Spinner for a short wait with unknown layout; Progress for a measurable task.
+
 ## Import
 
 ```tsx
@@ -16,6 +22,12 @@ import '@anm/design-system/styles.css' // once, at the app root
 | `shape` | `SkeletonShape` | no |  |
 
 Also accepts every attribute of `HTMLAttributes<HTMLDivElement>` (spread onto the root element).
+
+## Keyboard & accessibility
+
+No keyboard input of its own.
+
+aria-hidden; mark the region it fills as busy (aria-busy) while loading.
 
 ## Design notes (from Figma)
 

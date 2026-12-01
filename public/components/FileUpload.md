@@ -2,6 +2,12 @@
 
 > Dropzone for file input (XLSX import, image attach). Dashed border + upload icon + prompt + accepted-formats hint. States: Default / Dragging (border→interactive/primary) / Disabled. Shows uploaded files as rows below on success.
 
+## When to use
+
+**Use it when** people upload files, by dropping them or browsing.
+
+**Try instead:** Button for a single attach action in a toolbar; Prompt Input's attach for chat.
+
 ## Import
 
 ```tsx
@@ -17,6 +23,15 @@ import '@anm/design-system/styles.css' // once, at the app root
 | `onFilesSelected` | `(files: FileList) => void` | no |  |
 
 Also accepts every attribute of `Omit<InputHTMLAttributes<HTMLInputElement>, 'type' | 'onChange'>` (spread onto the root element).
+
+## Keyboard & accessibility
+
+| Key | Does |
+|---|---|
+| Tab | Focuses the dropzone's file input |
+| Enter / Space | Opens the file browser |
+
+A real file input inside the dropzone, so dragging is never the only way.
 
 ## Design notes (from Figma)
 
