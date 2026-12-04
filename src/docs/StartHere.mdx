@@ -73,5 +73,5 @@ Every story runs as a test in CI with axe. To pass:
 
 ## Where things are decided
 
-- **Figma** ([anm Design System](https://www.figma.com/design/OSexn3GQ7oIOo7X2sGVlSb/anm-Design-System)) is the source of truth: tokens, component specs, and each page's **Code handoff** spec mapping Figma properties to React props.
-- **Repository:** `tokens/figma-export.json` is the reviewed token pull; `src/tokens/*` is generated from it and never edited by hand.
+- **Repository:** the source of truth for tokens. `tokens/` holds them as W3C DTCG JSON, changed by pull request; `src/tokens/*` is generated from it and never edited by hand, and Figma variables are pushed from it.
+- **Figma** ([anm Design System](https://www.figma.com/design/OSexn3GQ7oIOo7X2sGVlSb/anm-Design-System)): where design is explored, plus component specs and each page's **Code handoff** spec mapping Figma properties to React props.

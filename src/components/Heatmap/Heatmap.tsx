@@ -81,7 +81,7 @@ export function Heatmap({
                   >
                     {on ? (
                       <ChartTooltip
-                        className={cn('pointer-events-none absolute top-0 z-[var(--z-index-dropdown)]', ci >= columns.length / 2 ? 'right-[calc(100%+8px)]' : 'left-[calc(100%+8px)]')}
+                        className={cn('pointer-events-none absolute top-0px z-[var(--z-index-dropdown)]', ci >= columns.length / 2 ? 'right-[calc(100%+8px)]' : 'left-[calc(100%+8px)]')}
                         heading={`${r} · ${c}`}
                         rows={[{ label: valueLabel, series: 1, value: v === null ? 'No data' : formatValue(v) }]}
                       />

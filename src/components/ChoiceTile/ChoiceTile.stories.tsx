@@ -7,7 +7,7 @@ const meta: Meta<typeof ChoiceTile> = {
   title: 'Core/Choice Tile',
   component: ChoiceTile,
   tags: ['autodocs'],
-  decorators: [(Story) => <div className="bg-surface-page p-8"><Story /></div>],
+  decorators: [(Story) => <div className="bg-surface-page p-32px"><Story /></div>],
 }
 export default meta
 type Story = StoryObj<typeof ChoiceTile>

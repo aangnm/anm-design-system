@@ -24,7 +24,7 @@ export interface BreadcrumbProps {
 export function Breadcrumb({ items, className }: BreadcrumbProps) {
   return (
     <nav aria-label="Breadcrumb" className={className}>
-      <ol className="flex items-center gap-8px text-sm leading-5">
+      <ol className="flex items-center gap-8px text-body-default leading-5">
         {items.map((item, i) => {
           const isLast = i === items.length - 1
           return (
@@ -40,7 +40,7 @@ export function Breadcrumb({ items, className }: BreadcrumbProps) {
                 ) : (
                   <a
                     href={item.href}
-                    className="relative inline-flex h-24px items-center rounded-xs text-text-secondary outline-none transition-colors hover:text-text-primary focus-visible:focus-ring pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:top-1/2 pointer-coarse:after:h-48px pointer-coarse:after:-translate-y-1/2"
+                    className="relative inline-flex h-24px items-center rounded-xs text-text-secondary outline-none transition-colors hover:text-text-primary focus-visible:focus-ring pointer-coarse:after:absolute pointer-coarse:after:inset-x-0px pointer-coarse:after:top-1/2 pointer-coarse:after:h-48px pointer-coarse:after:-translate-y-1/2"
                   >
                     {item.label}
                   </a>
@@ -48,7 +48,7 @@ export function Breadcrumb({ items, className }: BreadcrumbProps) {
               </li>
               {!isLast ? (
                 <li aria-hidden className="flex items-center">
-                  <ChevronRight className="size-4 text-icon-muted" />
+                  <ChevronRight className="size-16px text-icon-muted" />
                 </li>
               ) : null}
             </Fragment>

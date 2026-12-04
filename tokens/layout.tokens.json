@@ -1,0 +1,21 @@
+{
+  "breakpoint": {
+    "sm": {"$type": "dimension", "$value": {"value": 640, "unit": "px"}, "$extensions": {"com.figma": {"scopes": ["WIDTH_HEIGHT"]}}},
+    "md": {"$type": "dimension", "$value": {"value": 768, "unit": "px"}, "$extensions": {"com.figma": {"scopes": ["WIDTH_HEIGHT"]}}},
+    "lg": {"$type": "dimension", "$value": {"value": 1024, "unit": "px"}, "$extensions": {"com.figma": {"scopes": ["WIDTH_HEIGHT"]}}},
+    "xl": {"$type": "dimension", "$value": {"value": 1280, "unit": "px"}, "$extensions": {"com.figma": {"scopes": ["WIDTH_HEIGHT"]}}},
+    "2xl": {"$type": "dimension", "$value": {"value": 1536, "unit": "px"}, "$extensions": {"com.figma": {"scopes": ["WIDTH_HEIGHT"]}}}
+  },
+  "grid": {
+    "columns": {"$type": "number", "$value": 12},
+    "gutter": {"$type": "dimension", "$value": "{spacing.24}", "$extensions": {"com.figma": {"scopes": ["GAP"]}}},
+    "margin": {
+      "mobile": {"$type": "dimension", "$value": "{spacing.16}", "$extensions": {"com.figma": {"scopes": ["WIDTH_HEIGHT", "GAP"]}}},
+      "tablet": {"$type": "dimension", "$value": "{spacing.24}", "$extensions": {"com.figma": {"scopes": ["WIDTH_HEIGHT", "GAP"]}}},
+      "desktop": {"$type": "dimension", "$value": "{spacing.64}", "$extensions": {"com.figma": {"scopes": ["WIDTH_HEIGHT", "GAP"]}}}
+    }
+  },
+  "container": {
+    "max-width": {"$type": "dimension", "$value": "{breakpoint.xl}", "$extensions": {"com.figma": {"scopes": ["WIDTH_HEIGHT"]}}}
+  }
+}

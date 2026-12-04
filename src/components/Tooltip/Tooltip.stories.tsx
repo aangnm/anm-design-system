@@ -13,7 +13,7 @@ type Story = StoryObj<typeof Tooltip>
 
 export const Playground: Story = {
   render: (args) => (
-    <div className="bg-surface-page p-8">
+    <div className="bg-surface-page p-32px">
       <Tooltip {...args} />
     </div>
   ),

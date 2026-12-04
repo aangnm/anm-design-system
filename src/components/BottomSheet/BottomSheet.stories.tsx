@@ -17,7 +17,7 @@ export const Default: Story = {
   render: () => {
     const [v, setV] = useState(12)
     return (
-      <div className="bg-surface-page p-8">
+      <div className="bg-surface-page p-32px">
         <BottomSheet overlay={false} title="Sheet title" context="Context · short detail">
           <Counter value={v} onChange={setV} />
         </BottomSheet>
@@ -33,7 +33,7 @@ export const OverScrim: Story = {
     const [open, setOpen] = useState(true)
     const [v, setV] = useState(3)
     return (
-      <div className="min-h-[600px] bg-surface-page p-8">
+      <div className="min-h-[600px] bg-surface-page p-32px">
         <Button onClick={() => setOpen(true)}>Open sheet</Button>
         {open ? (
           <BottomSheet title="Unidades" context="Account 4021 · Sales" onClose={() => setOpen(false)} onConfirm={() => setOpen(false)}>

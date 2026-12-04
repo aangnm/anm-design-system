@@ -17,8 +17,8 @@ export const Radio = forwardRef<HTMLInputElement, RadioProps>(
     <label
       htmlFor={id}
       className={cn(
-        'relative inline-flex min-h-24px items-center gap-8px text-sm text-text-primary',
-        disabled ? 'cursor-not-allowed text-text-disabled' : 'group cursor-pointer pointer-coarse:after:absolute pointer-coarse:after:left-0 pointer-coarse:after:top-1/2 pointer-coarse:after:w-full pointer-coarse:after:h-48px pointer-coarse:after:min-w-48px pointer-coarse:after:-translate-y-1/2',
+        'relative inline-flex min-h-24px items-center gap-8px text-body-default text-text-primary',
+        disabled ? 'cursor-not-allowed text-text-disabled' : 'group cursor-pointer pointer-coarse:after:absolute pointer-coarse:after:left-0px pointer-coarse:after:top-1/2 pointer-coarse:after:w-full pointer-coarse:after:h-48px pointer-coarse:after:min-w-48px pointer-coarse:after:-translate-y-1/2',
         className,
       )}
     >
@@ -26,14 +26,14 @@ export const Radio = forwardRef<HTMLInputElement, RadioProps>(
         <input ref={ref} id={id} type="radio" disabled={disabled} className="peer sr-only" {...props} />
         <span
           className={cn(
-            'absolute inset-0 rounded-full border border-border-emphasis bg-surface-container transition-colors',
+            'absolute inset-0px rounded-full border border-border-emphasis bg-surface-container transition-colors',
             'group-hover:bg-interactive-default',
             'peer-checked:border-interactive-primary',
             'peer-focus-visible:focus-ring peer-focus-visible:bg-surface-container',
             'peer-disabled:border-border-subtle peer-disabled:bg-interactive-disabled peer-checked:peer-disabled:border-border-subtle',
           )}
         />
-        <span className="pointer-events-none absolute size-2 rounded-full bg-interactive-primary opacity-0 peer-checked:opacity-100 peer-disabled:bg-text-disabled" />
+        <span className="pointer-events-none absolute size-8px rounded-full bg-interactive-primary opacity-0 peer-checked:opacity-100 peer-disabled:bg-text-disabled" />
       </span>
       {label ? <span>{label}</span> : null}
     </label>

@@ -29,13 +29,13 @@ export interface SuggestionsProps {
 
 export function Suggestions({ items, onSelect, 'aria-label': ariaLabel = 'Suggested prompts', className }: SuggestionsProps) {
   return (
-    <ul aria-label={ariaLabel} className={cn('m-0 flex list-none flex-wrap gap-8px p-0', className)}>
+    <ul aria-label={ariaLabel} className={cn('m-0px flex list-none flex-wrap gap-8px p-0px', className)}>
       {items.map((s) => (
         <li key={s.label}>
           <button
             type="button"
             onClick={() => onSelect(s.prompt ?? s.label)}
-            className="relative inline-flex min-h-control-sm items-center gap-6px rounded-full border border-border-default px-12px py-4px text-left text-text-xs leading-5 text-text-primary outline-none transition-colors state-layer hover:state-hover hover:border-border-emphasis focus-visible:focus-ring [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-icon-muted"
+            className="relative inline-flex min-h-control-sm items-center gap-6px rounded-full border border-border-default px-12px py-4px text-left text-text-xs leading-5 text-text-primary outline-none transition-colors state-layer hover:state-hover hover:border-border-emphasis focus-visible:focus-ring [&_svg]:size-16px [&_svg]:shrink-0 [&_svg]:text-icon-muted"
           >
             {s.icon}
             {s.label}

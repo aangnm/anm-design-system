@@ -61,7 +61,7 @@ export function HoverCard({ trigger, children, side = 'bottom', align = 'start',
           className={cn(
             'absolute z-[var(--z-index-popover)] w-[280px] max-w-[calc(100vw-32px)] rounded-md bg-surface-container-high p-16px text-left shadow-lg animate-pop-in',
             side === 'bottom' ? 'top-[calc(100%+8px)]' : 'bottom-[calc(100%+8px)]',
-            align === 'start' ? 'left-0' : align === 'end' ? 'right-0' : 'left-1/2 -translate-x-1/2',
+            align === 'start' ? 'left-0px' : align === 'end' ? 'right-0px' : 'left-1/2 -translate-x-1/2',
             className,
           )}
         >

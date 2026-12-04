@@ -40,8 +40,8 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
       <label
         htmlFor={id}
         className={cn(
-          'relative inline-flex min-h-24px items-center gap-8px text-sm text-text-primary',
-          disabled ? 'cursor-not-allowed text-text-disabled' : 'group cursor-pointer pointer-coarse:after:absolute pointer-coarse:after:left-0 pointer-coarse:after:top-1/2 pointer-coarse:after:w-full pointer-coarse:after:h-48px pointer-coarse:after:min-w-48px pointer-coarse:after:-translate-y-1/2',
+          'relative inline-flex min-h-24px items-center gap-8px text-body-default text-text-primary',
+          disabled ? 'cursor-not-allowed text-text-disabled' : 'group cursor-pointer pointer-coarse:after:absolute pointer-coarse:after:left-0px pointer-coarse:after:top-1/2 pointer-coarse:after:w-full pointer-coarse:after:h-48px pointer-coarse:after:min-w-48px pointer-coarse:after:-translate-y-1/2',
           className,
         )}
       >
@@ -49,7 +49,7 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
           <input ref={setRefs} id={id} type="checkbox" disabled={disabled} className="peer sr-only" {...props} />
           <span
             className={cn(
-              'absolute inset-0 rounded-sm border border-border-emphasis bg-surface-container transition-colors',
+              'absolute inset-0px rounded-sm border border-border-emphasis bg-surface-container transition-colors',
               'group-hover:bg-interactive-default',
               'state-layer [--state-on:var(--interactive-primary-foreground)]',
               'peer-checked:border-transparent peer-checked:bg-interactive-primary group-hover:peer-checked:state-hover',
@@ -58,8 +58,8 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
               'peer-disabled:border-border-subtle peer-disabled:bg-interactive-disabled peer-checked:peer-disabled:border-border-subtle peer-checked:peer-disabled:bg-interactive-disabled peer-indeterminate:peer-disabled:border-border-subtle peer-indeterminate:peer-disabled:bg-interactive-disabled',
             )}
           />
-          <Check className="pointer-events-none absolute size-3 text-interactive-primary-foreground opacity-0 peer-checked:opacity-100 peer-disabled:text-text-disabled" />
-          <Minus className="pointer-events-none absolute size-2.5 text-interactive-primary-foreground opacity-0 peer-indeterminate:opacity-100 peer-disabled:text-text-disabled" />
+          <Check className="pointer-events-none absolute size-12px text-interactive-primary-foreground opacity-0 peer-checked:opacity-100 peer-disabled:text-text-disabled" />
+          <Minus className="pointer-events-none absolute size-10px text-interactive-primary-foreground opacity-0 peer-indeterminate:opacity-100 peer-disabled:text-text-disabled" />
         </span>
         {label ? <span>{label}</span> : null}
       </label>

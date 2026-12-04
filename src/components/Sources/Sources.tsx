@@ -54,7 +54,7 @@ export function Citation({ index, source }: CitationProps) {
     >
       <span className="flex flex-col gap-4px">
         <span className="text-text-xxs leading-4 text-text-secondary">{host(source.url)}</span>
-        <span className="text-sm font-medium leading-5 text-text-primary">{source.title}</span>
+        <span className="text-title-small font-medium leading-5 text-text-primary">{source.title}</span>
         {source.snippet ? <span className="text-text-xs leading-5 text-text-secondary">{source.snippet}</span> : null}
       </span>
     </HoverCard>
@@ -80,10 +80,10 @@ export function Sources({ sources, defaultOpen = false, className }: SourcesProp
         className="-ml-4px inline-flex w-fit items-center gap-6px rounded-sm px-4px py-2px text-text-xs font-medium leading-5 text-text-secondary outline-none hover:text-text-primary focus-visible:focus-ring"
       >
         {sources.length} source{sources.length === 1 ? '' : 's'}
-        <ChevronDown className={cn('size-4 transition-transform duration-base', open && 'rotate-180')} aria-hidden />
+        <ChevronDown className={cn('size-16px transition-transform duration-base', open && 'rotate-180')} aria-hidden />
       </button>
       {open ? (
-        <ol id={id} className="m-0 grid list-none grid-cols-1 gap-6px p-0 sm:grid-cols-2">
+        <ol id={id} className="m-0px grid list-none grid-cols-1 gap-6px p-0px sm:grid-cols-2">
           {sources.map((s, i) => (
             <li key={s.url}>
               <a
@@ -91,10 +91,10 @@ export function Sources({ sources, defaultOpen = false, className }: SourcesProp
                 className="flex h-full gap-10px rounded-md border border-border-subtle bg-surface-container px-10px py-8px no-underline outline-none transition-colors state-layer hover:state-hover hover:border-border-default focus-visible:focus-ring"
               >
                 <span className="text-text-xxs font-medium leading-5 text-text-secondary">{i + 1}</span>
-                <span className="flex min-w-0 flex-col">
+                <span className="flex min-w-0px flex-col">
                   <span className="truncate text-text-xs font-medium leading-5 text-text-primary">{s.title}</span>
                   <span className="flex items-center gap-4px truncate text-text-xxs leading-4 text-text-secondary">
-                    {s.kind === 'document' ? <FileText className="size-3 shrink-0" aria-hidden /> : <Globe className="size-3 shrink-0" aria-hidden />}
+                    {s.kind === 'document' ? <FileText className="size-12px shrink-0" aria-hidden /> : <Globe className="size-12px shrink-0" aria-hidden />}
                     {s.kind === 'document' ? 'Your data' : host(s.url)}
                   </span>
                 </span>

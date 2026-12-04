@@ -59,10 +59,10 @@ const RUN = {
 } as const
 
 const STEP = {
-  done: { word: 'Done', icon: <CircleCheck className="size-4 text-text-success" aria-hidden /> },
-  running: { word: 'Running', icon: <LoaderCircle className="size-4 text-icon-muted animate-spin" aria-hidden /> },
-  pending: { word: 'Not started', icon: <CircleDashed className="size-4 text-icon-muted" aria-hidden /> },
-  error: { word: 'Failed', icon: <CircleAlert className="size-4 text-text-error" aria-hidden /> },
+  done: { word: 'Done', icon: <CircleCheck className="size-16px text-text-success" aria-hidden /> },
+  running: { word: 'Running', icon: <LoaderCircle className="size-16px text-icon-muted animate-spin" aria-hidden /> },
+  pending: { word: 'Not started', icon: <CircleDashed className="size-16px text-icon-muted" aria-hidden /> },
+  error: { word: 'Failed', icon: <CircleAlert className="size-16px text-text-error" aria-hidden /> },
 } as const
 
 function defaultSummary(status: RunStatus, steps: RunStep[]) {
@@ -93,15 +93,15 @@ export function RunCard({ title, overline, status, steps, summary, meta, onStop,
       className={cn('flex flex-col gap-16px rounded-lg border border-border-default bg-surface-container p-container-md', className)}
     >
       <div className="flex items-start gap-12px">
-        <div className="flex min-w-0 flex-1 flex-col gap-2px">
-          {overline ? <p className="m-0 text-label-default font-medium text-text-secondary">{overline}</p> : null}
-          <h3 id={titleId} className="m-0 text-title-default font-semibold text-text-primary">{title}</h3>
-          <p className="m-0 text-label-default text-text-secondary" aria-live="polite">{summary ?? defaultSummary(status, steps)}</p>
+        <div className="flex min-w-0px flex-1 flex-col gap-2px">
+          {overline ? <p className="m-0px text-label-default font-medium text-text-secondary">{overline}</p> : null}
+          <h3 id={titleId} className="m-0px text-title-default font-semibold text-text-primary">{title}</h3>
+          <p className="m-0px text-label-default text-text-secondary" aria-live="polite">{summary ?? defaultSummary(status, steps)}</p>
         </div>
         <Tag color={s.color} className="shrink-0">{s.label}</Tag>
       </div>
 
-      <ol className="m-0 flex list-none flex-col p-0">
+      <ol className="m-0px flex list-none flex-col p-0px">
         {steps.map((step, i) => {
           const last = i === steps.length - 1
           const st = STEP[step.status]
@@ -112,9 +112,9 @@ export function RunCard({ title, overline, status, steps, summary, meta, onStop,
                 {st.icon}
                 {!last ? <span className="w-[2px] flex-1 rounded-pill bg-border-emphasis" /> : null}
               </div>
-              <div className={cn('flex min-w-0 flex-1 flex-col gap-2px', !last && 'pb-16px')}>
+              <div className={cn('flex min-w-0px flex-1 flex-col gap-2px', !last && 'pb-16px')}>
                 <div className="flex items-start justify-between gap-12px">
-                  <p className={cn('m-0 text-body-small font-medium', pending ? 'text-text-secondary' : 'text-text-primary')}>
+                  <p className={cn('m-0px text-body-small font-medium', pending ? 'text-text-secondary' : 'text-text-primary')}>
                     <span className="sr-only">{st.word}: </span>
                     {step.label}
                   </p>
@@ -123,9 +123,9 @@ export function RunCard({ title, overline, status, steps, summary, meta, onStop,
                   </span>
                 </div>
                 {step.detail && !pending ? (
-                  <p className={cn('m-0 text-body-small', step.status === 'error' ? 'text-text-error' : 'text-text-secondary')}>{step.detail}</p>
+                  <p className={cn('m-0px text-body-small', step.status === 'error' ? 'text-text-error' : 'text-text-secondary')}>{step.detail}</p>
                 ) : null}
-                {step.call && !pending ? <p className="m-0 break-all font-mono text-label-default text-text-secondary">{step.call}</p> : null}
+                {step.call && !pending ? <p className="m-0px break-all font-mono text-label-default text-text-secondary">{step.call}</p> : null}
               </div>
             </li>
           )
@@ -134,7 +134,7 @@ export function RunCard({ title, overline, status, steps, summary, meta, onStop,
 
       {meta || button ? (
         <div className="flex min-h-44px flex-wrap items-center justify-between gap-8px border-t border-border-subtle pt-12px">
-          <p className="m-0 text-label-default text-text-secondary">{meta}</p>
+          <p className="m-0px text-label-default text-text-secondary">{meta}</p>
           {button}
         </div>
       ) : null}

@@ -36,7 +36,7 @@ export function CountRow({ label, value, onChange, min = 0, max, step, filled, d
         className,
       )}
     >
-      <span className={cn('min-w-0 truncate text-text-base leading-6 text-text-primary', isFilled ? 'font-semibold' : 'font-medium')}>{label}</span>
+      <span className={cn('min-w-0px truncate text-text-base leading-6 text-text-primary', isFilled ? 'font-semibold' : 'font-medium')}>{label}</span>
       <Stepper size="lg" value={value} onChange={onChange} min={min} max={max} step={step} disabled={disabled} />
     </div>
   )

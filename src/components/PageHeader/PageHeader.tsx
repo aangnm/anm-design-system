@@ -24,8 +24,8 @@ export function PageHeader({ title, subtitle, actions, className, ...props }: Pa
       {...props}
     >
       <div className="flex flex-col gap-4px">
-        <p className="text-3xl font-semibold text-text-primary">{title}</p>
-        {subtitle ? <p className="text-sm text-text-secondary">{subtitle}</p> : null}
+        <p className="text-headline-large font-semibold text-text-primary">{title}</p>
+        {subtitle ? <p className="text-body-default text-text-secondary">{subtitle}</p> : null}
       </div>
       {actions ? <div className="flex flex-wrap items-center gap-8px">{actions}</div> : null}
     </div>

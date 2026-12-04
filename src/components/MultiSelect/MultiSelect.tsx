@@ -27,8 +27,8 @@ const fieldVariants = cva(
     variants: {
       size: {
         sm: 'min-h-control-sm rounded-sm px-8px py-[3px] text-text-xs leading-5',
-        md: 'min-h-control-md rounded-md px-8px py-[5px] text-sm',
-        lg: 'min-h-control-lg rounded-md px-12px py-[11px] text-base',
+        md: 'min-h-control-md rounded-md px-8px py-[5px] text-body-default',
+        lg: 'min-h-control-lg rounded-md px-12px py-[11px] text-body-large',
       },
       error: {
         true: 'border-semantic-error focus-visible:border-semantic-error aria-expanded:border-semantic-error',
@@ -139,7 +139,7 @@ export function MultiSelect({
         )}
         <ChevronDown
           className={cn(
-            'ml-auto size-4 shrink-0 transition-transform duration-base',
+            'ml-auto size-16px shrink-0 transition-transform duration-base',
             disabled ? 'text-text-disabled' : 'text-icon-muted',
             open && 'rotate-180',
           )}
@@ -151,7 +151,7 @@ export function MultiSelect({
           id={menuId}
           role="group"
           aria-label="Options"
-          className="absolute left-0 top-[calc(100%+6px)] z-[var(--z-index-dropdown)] w-full min-w-0 animate-pop-in"
+          className="absolute left-0px top-[calc(100%+6px)] z-[var(--z-index-dropdown)] w-full min-w-0px animate-pop-in"
         >
           {options.map((option) => (
             <Checkbox
@@ -159,7 +159,7 @@ export function MultiSelect({
               label={option.label}
               checked={value.includes(option.value)}
               onChange={() => toggle(option.value)}
-              className="w-full rounded-sm px-12px py-6px text-sm hover:bg-interactive-default"
+              className="w-full rounded-sm px-12px py-6px text-body-default hover:bg-interactive-default"
             />
           ))}
         </Menu>

@@ -91,7 +91,7 @@ export function Table({
             {rows.map((row, i) => (
               <tr key={i}>
                 {columns.map((col) => (
-                  <td key={col.key} className={cn(cellPad, 'text-sm text-text-primary', alignClass[col.align ?? 'left'])}>
+                  <td key={col.key} className={cn(cellPad, 'text-body-default text-text-primary', alignClass[col.align ?? 'left'])}>
                     {row[col.key]}
                   </td>
                 ))}

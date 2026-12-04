@@ -1,0 +1,18 @@
+{
+  "control": {
+    "height": {
+      "sm": {"$type": "dimension", "$value": {"value": 28, "unit": "px"}},
+      "md": {"$type": "dimension", "$value": {"value": 32, "unit": "px"}},
+      "lg": {"$type": "dimension", "$value": {"value": 40, "unit": "px"}}
+    }
+  },
+  "table": {
+    "cell-padding-y": {"$type": "dimension", "$value": {"value": 6, "unit": "px"}}
+  },
+  "container": {
+    "padding": {
+      "sm": {"$type": "dimension", "$value": {"value": 12, "unit": "px"}},
+      "md": {"$type": "dimension", "$value": {"value": 16, "unit": "px"}}
+    }
+  }
+}

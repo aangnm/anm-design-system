@@ -27,7 +27,7 @@ export function Topbar({ breadcrumb, center, actions, className, ...props }: Top
       )}
       {...props}
     >
-      <div className="flex min-w-0 items-center gap-8px">{breadcrumb}</div>
+      <div className="flex min-w-0px items-center gap-8px">{breadcrumb}</div>
       <div className="flex items-center gap-24px">{center}</div>
       <div className="flex items-center justify-end gap-16px">{actions}</div>
     </header>
@@ -46,7 +46,7 @@ export function TopbarAction({ className, children, ...props }: TopbarActionProp
     <button
       type="button"
       className={cn(
-        'relative inline-flex size-24px items-center justify-center rounded-xs text-icon-muted outline-none transition-colors hover:text-text-primary focus-visible:focus-ring [&>svg]:size-5',
+        'relative inline-flex size-24px items-center justify-center rounded-xs text-icon-muted outline-none transition-colors hover:text-text-primary focus-visible:focus-ring [&>svg]:size-20px',
         'pointer-coarse:after:absolute pointer-coarse:after:left-1/2 pointer-coarse:after:top-1/2 pointer-coarse:after:size-48px pointer-coarse:after:-translate-x-1/2 pointer-coarse:after:-translate-y-1/2',
         className,
       )}

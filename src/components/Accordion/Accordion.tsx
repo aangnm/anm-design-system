@@ -61,7 +61,7 @@ export function AccordionItem({
 
   return (
     <div className={cn('border-b border-border-subtle', className)} {...props}>
-      <h3 className="m-0">
+      <h3 className="m-0px">
         <button
           type="button"
           id={`${id}-header`}
@@ -74,13 +74,13 @@ export function AccordionItem({
             size === 'lg' ? 'h-56px px-16px text-text-base leading-6' : 'h-48px text-text-sm leading-5',
           )}
         >
-          {icon ? <span className={cn('shrink-0 text-icon-default', size === 'lg' ? '[&>svg]:size-5' : '[&>svg]:size-4')}>{icon}</span> : null}
+          {icon ? <span className={cn('shrink-0 text-icon-default', size === 'lg' ? '[&>svg]:size-20px' : '[&>svg]:size-16px')}>{icon}</span> : null}
           <span className="flex flex-1 items-center gap-8px">
             {title}
             {count !== undefined ? <Badge color="info">{count}</Badge> : null}
           </span>
           <ChevronDown
-            className={cn('shrink-0 text-icon-muted transition-transform duration-base', size === 'lg' ? 'size-5' : 'size-4', open && 'rotate-180')}
+            className={cn('shrink-0 text-icon-muted transition-transform duration-base', size === 'lg' ? 'size-20px' : 'size-16px', open && 'rotate-180')}
             aria-hidden
           />
         </button>

@@ -1,0 +1,18 @@
+{
+  "control": {
+    "height": {
+      "sm": {"$type": "dimension", "$value": {"value": 32, "unit": "px"}, "$description": "SM control height: Button, Icon Button, Input, Select, Search, Combobox, Multi-select, Stepper.", "$extensions": {"com.figma": {"scopes": ["WIDTH_HEIGHT"]}}},
+      "md": {"$type": "dimension", "$value": {"value": 36, "unit": "px"}, "$description": "MD control height, the default size.", "$extensions": {"com.figma": {"scopes": ["WIDTH_HEIGHT"]}}},
+      "lg": {"$type": "dimension", "$value": {"value": 48, "unit": "px"}, "$description": "LG field and Icon Button height.", "$extensions": {"com.figma": {"scopes": ["WIDTH_HEIGHT"]}}}
+    }
+  },
+  "table": {
+    "cell-padding-y": {"$type": "dimension", "$value": {"value": 10, "unit": "px"}, "$description": "Vertical padding of a Table body row.", "$extensions": {"com.figma": {"scopes": ["GAP"]}}}
+  },
+  "container": {
+    "padding": {
+      "sm": {"$type": "dimension", "$value": {"value": 16, "unit": "px"}, "$description": "Padding of chart cards, Content Panel and Metric Card.", "$extensions": {"com.figma": {"scopes": ["GAP"]}}},
+      "md": {"$type": "dimension", "$value": {"value": 20, "unit": "px"}, "$description": "Padding of Card and Stat.", "$extensions": {"com.figma": {"scopes": ["GAP"]}}}
+    }
+  }
+}

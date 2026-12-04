@@ -51,7 +51,7 @@ export interface ChatMessageProps extends Omit<HTMLAttributes<HTMLDivElement>, '
 export function AssistantMark({ className }: { className?: string }) {
   return (
     <span aria-hidden className={cn('flex size-32px shrink-0 items-center justify-center rounded-full border border-border-subtle bg-surface-container-high text-icon-default', className)}>
-      <Sparkles className="size-4" />
+      <Sparkles className="size-16px" />
     </span>
   )
 }
@@ -73,7 +73,7 @@ export function ChatMessage({
   ...props
 }: ChatMessageProps) {
   const header = name || time ? (
-    <p className={cn('m-0 flex items-baseline gap-8px text-text-xs leading-5', from === 'user' && 'justify-end')}>
+    <p className={cn('m-0px flex items-baseline gap-8px text-text-xs leading-5', from === 'user' && 'justify-end')}>
       {name ? <span className="font-medium text-text-primary">{name}</span> : null}
       {time ? <span className="text-text-secondary">{time}</span> : null}
     </p>
@@ -89,7 +89,7 @@ export function ChatMessage({
               {attachments}
             </div>
           ) : null}
-          <div className="rounded-lg rounded-tr-xs bg-surface-container-high px-14px py-10px text-sm leading-6 text-text-primary [&_p]:m-0 [&_p+p]:mt-8px">{children}</div>
+          <div className="rounded-lg rounded-tr-xs bg-surface-container-high px-14px py-10px text-body-default leading-6 text-text-primary [&_p]:m-0px [&_p+p]:mt-8px">{children}</div>
         </div>
         {initials ? <Avatar initials={initials} size="md" /> : null}
       </div>
@@ -99,13 +99,13 @@ export function ChatMessage({
   return (
     <div className={cn('flex gap-12px', className)} aria-busy={status === 'streaming' || undefined} {...props}>
       <AssistantMark />
-      <div className="flex min-w-0 flex-1 flex-col gap-8px">
+      <div className="flex min-w-0px flex-1 flex-col gap-8px">
         {header}
         {before}
         {children ? (
           <div
             className={cn(
-              'min-w-0 text-sm leading-6 text-text-primary [&_code]:rounded-xs [&_code]:bg-surface-container-high [&_code]:px-4px [&_code]:font-mono [&_code]:text-text-xs [&_li]:my-2px [&_ol]:my-8px [&_ol]:pl-20px [&_p]:m-0 [&_p+p]:mt-8px [&_strong]:font-semibold [&_ul]:my-8px [&_ul]:list-disc [&_ul]:pl-20px',
+              'min-w-0px text-title-small leading-6 text-text-primary [&_code]:rounded-xs [&_code]:bg-surface-container-high [&_code]:px-4px [&_code]:font-mono [&_code]:text-text-xs [&_li]:my-2px [&_ol]:my-8px [&_ol]:pl-20px [&_p]:m-0px [&_p+p]:mt-8px [&_strong]:font-semibold [&_ul]:my-8px [&_ul]:list-disc [&_ul]:pl-20px',
               status === 'streaming' &&
                 "[&>*:last-child]:after:ml-2px [&>*:last-child]:after:inline-block [&>*:last-child]:after:h-[1em] [&>*:last-child]:after:w-2px [&>*:last-child]:after:translate-y-[2px] [&>*:last-child]:after:bg-text-primary [&>*:last-child]:after:content-[''] [&>*:last-child]:after:animate-pulse",
             )}
@@ -114,8 +114,8 @@ export function ChatMessage({
           </div>
         ) : null}
         {status === 'error' ? (
-          <div role="alert" className="flex flex-wrap items-center gap-8px text-sm leading-5 text-text-error">
-            <AlertCircle className="size-4 shrink-0" aria-hidden />
+          <div role="alert" className="flex flex-wrap items-center gap-8px text-body-default leading-5 text-text-error">
+            <AlertCircle className="size-16px shrink-0" aria-hidden />
             <span>{errorMessage}</span>
             {onRetry ? <Button variant="secondary" size="sm" onClick={onRetry}>Retry</Button> : null}
           </div>

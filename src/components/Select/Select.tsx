@@ -21,8 +21,8 @@ const selectVariants = cva(
     variants: {
       size: {
         sm: 'h-control-sm rounded-sm pl-10px pr-32px text-text-xs leading-5',
-        md: 'h-control-md rounded-md pl-12px pr-32px text-sm',
-        lg: 'h-control-lg rounded-md pl-16px pr-40px text-base',
+        md: 'h-control-md rounded-md pl-12px pr-32px text-body-default',
+        lg: 'h-control-lg rounded-md pl-16px pr-40px text-body-large',
       },
       error: {
         true: 'border-semantic-error focus-visible:focus-ring',
@@ -59,7 +59,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
       </select>
       <ChevronDown
         className={cn(
-          'pointer-events-none absolute top-1/2 size-4 -translate-y-1/2 text-icon-muted',
+          'pointer-events-none absolute top-1/2 size-16px -translate-y-1/2 text-icon-muted',
           chevronPosition[size ?? 'md'],
         )}
         aria-hidden

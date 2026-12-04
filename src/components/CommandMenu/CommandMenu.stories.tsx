@@ -41,7 +41,7 @@ function Demo() {
   return (
     <div className="flex items-center gap-12px">
       <Button variant="secondary" onClick={() => setOpen(true)}>Open command menu</Button>
-      <span className="text-sm text-text-secondary">or press <Kbd keys={['⌘', 'K']} /></span>
+      <span className="text-body-default text-text-secondary">or press <Kbd keys={['⌘', 'K']} /></span>
       <CommandMenu open={open} onOpenChange={setOpen} groups={groups} onAsk={noop} />
     </div>
   )

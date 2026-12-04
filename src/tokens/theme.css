@@ -1,7 +1,7 @@
 /**
  * GENERATED FILE — do not edit by hand.
- * Source: tokens/figma-export.json (exported 2026-11-16T22:00:00.000Z)
- * Regenerate: node scripts/transform-tokens.mjs
+ * Source: tokens/ (W3C DTCG, see tokens/manifest.json)
+ * Regenerate: npm run tokens
  */
 
 @theme {
@@ -9,6 +9,8 @@
   --color-surface-container-high: var(--surface-container-high);
   --color-surface-container: var(--surface-container);
   --color-surface-inverted: var(--surface-inverted);
+  --color-surface-scrim: var(--surface-scrim);
+  --color-surface-highlight: var(--surface-highlight);
   --color-border-default: var(--border-default);
   --color-border-subtle: var(--border-subtle);
   --color-border-emphasis: var(--border-emphasis);
@@ -23,11 +25,12 @@
   --color-text-error: var(--text-error);
   --color-interactive-default: var(--interactive-default);
   --color-interactive-disabled: var(--interactive-disabled);
+  --color-interactive-primary: var(--interactive-primary);
+  --color-interactive-primary-foreground: var(--interactive-primary-foreground);
   --color-focus-ring: var(--focus-ring);
   --color-brand-accent: var(--brand-accent);
   --color-brand-accent-foreground: var(--brand-accent-foreground);
-  --color-interactive-primary: var(--interactive-primary);
-  --color-interactive-primary-foreground: var(--interactive-primary-foreground);
+  --color-brand-logo: var(--brand-logo);
   --color-semantic-success: var(--semantic-success);
   --color-semantic-success-foreground: var(--semantic-success-foreground);
   --color-semantic-success-surface: var(--semantic-success-surface);
@@ -54,9 +57,6 @@
   --color-chart-series-6: var(--chart-series-6);
   --color-chart-series-7: var(--chart-series-7);
   --color-chart-series-8: var(--chart-series-8);
-  --color-brand-logo: var(--brand-logo);
-  --color-surface-scrim: var(--surface-scrim);
-  --color-surface-highlight: var(--surface-highlight);
   --color-shadow-key: var(--shadow-key);
   --color-shadow-ambient: var(--shadow-ambient);
 

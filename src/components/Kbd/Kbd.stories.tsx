@@ -26,7 +26,7 @@ export const Chords: Story = {
 /** Inline in running text. */
 export const InText: Story = {
   render: () => (
-    <p className="m-0 text-sm leading-5 text-text-primary">
+    <p className="m-0px text-body-default leading-5 text-text-primary">
       Press <Kbd keys={['⌘', 'K']} /> to open the command menu, or <Kbd>/</Kbd> to search.
     </p>
   ),

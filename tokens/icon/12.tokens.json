@@ -1,0 +1,5 @@
+{
+  "icon": {
+    "stroke-width": {"$type": "number", "$value": 1}
+  }
+}

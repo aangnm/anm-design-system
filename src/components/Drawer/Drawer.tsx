@@ -76,14 +76,14 @@ export function Drawer({
       {...props}
     >
       <div className="flex w-full items-center justify-between">
-        <p id={titleId} className="text-xl font-semibold leading-7 text-text-primary">{title}</p>
+        <p id={titleId} className="text-title-large font-semibold leading-7 text-text-primary">{title}</p>
         <button
           type="button"
           onClick={onClose}
           className="relative rounded-xs text-icon-muted outline-none transition-colors after:absolute after:left-1/2 after:top-1/2 after:size-24px after:-translate-x-1/2 after:-translate-y-1/2 hover:text-text-primary focus-visible:focus-ring"
           aria-label="Close"
         >
-          <X className="size-5" />
+          <X className="size-20px" />
         </button>
       </div>
       <div className="flex w-full flex-col gap-16px">
@@ -91,7 +91,7 @@ export function Drawer({
           ? items.map((item) => (
               <div key={item.label} className="flex w-full flex-col gap-4px">
                 <p className="text-text-xxs font-medium leading-4 text-text-secondary">{item.label}</p>
-                <p className="w-full text-sm text-text-primary">{item.value}</p>
+                <p className="w-full text-body-default text-text-primary">{item.value}</p>
               </div>
             ))
           : children}
@@ -114,9 +114,9 @@ export function Drawer({
       <div
         aria-hidden
         onClick={onClose}
-        className="fixed inset-0 z-[var(--z-index-scrim)] bg-surface-scrim opacity-scrim animate-fade-in"
+        className="fixed inset-0px z-[var(--z-index-scrim)] bg-surface-scrim opacity-scrim animate-fade-in"
       />
-      <div className="pointer-events-none fixed inset-y-0 right-0 z-[var(--z-index-modal)] flex">
+      <div className="pointer-events-none fixed inset-y-0px right-0px z-[var(--z-index-modal)] flex">
         <div className="pointer-events-auto flex">{panel}</div>
       </div>
     </>

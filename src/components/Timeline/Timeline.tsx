@@ -46,7 +46,7 @@ export function Timeline({ entries, className, ...props }: TimelineProps) {
               <span className={cn('size-10px shrink-0 rounded-full', toneClass[entry.tone ?? 'info'])} />
               {!isLast ? <span className="w-[2px] flex-1 bg-border-emphasis" /> : null}
             </div>
-            <div className={cn('flex min-w-0 flex-1 flex-col gap-2px', !isLast && 'pb-16px')}>
+            <div className={cn('flex min-w-0px flex-1 flex-col gap-2px', !isLast && 'pb-16px')}>
               <div className="flex items-center gap-8px">
                 <p className="text-text-xs font-medium leading-5 text-text-primary">{entry.title}</p>
                 <p className="text-text-xxs leading-4 text-text-secondary">{entry.time}</p>

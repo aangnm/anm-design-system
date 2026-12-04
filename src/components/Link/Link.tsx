@@ -27,7 +27,7 @@ export const Link = forwardRef<HTMLAnchorElement, LinkProps>(
       target={external ? (target ?? '_blank') : target}
       rel={external ? (rel ?? 'noopener noreferrer') : rel}
       className={cn(
-        'inline-flex items-center gap-2px rounded-sm text-sm text-text-primary underline underline-offset-2 outline-none transition-colors',
+        'inline-flex items-center gap-2px rounded-sm text-body-default text-text-primary underline underline-offset-2 outline-none transition-colors',
         'hover:text-text-emphasis visited:text-text-secondary visited:hover:text-text-emphasis',
         'focus-visible:focus-ring',
         standalone &&
@@ -39,7 +39,7 @@ export const Link = forwardRef<HTMLAnchorElement, LinkProps>(
       {children}
       {external ? (
         <>
-          <ArrowUpRight className="size-3 shrink-0" aria-hidden />
+          <ArrowUpRight className="size-12px shrink-0" aria-hidden />
           <span className="sr-only"> (opens in a new tab)</span>
         </>
       ) : null}

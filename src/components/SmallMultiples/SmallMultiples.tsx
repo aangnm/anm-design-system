@@ -84,7 +84,7 @@ export function SmallMultiples({
           const area = `${line} L${W},${H} L0,${H} Z`
           const muted = highlight !== undefined && highlight !== i
           return (
-            <figure key={p.label} className="m-0 flex min-w-0 flex-col gap-6px">
+            <figure key={p.label} className="m-0px flex min-w-0px flex-col gap-6px">
               <figcaption className="flex items-baseline justify-between gap-8px">
                 <span className={cn('truncate text-body-small', muted ? 'text-text-secondary' : 'font-medium text-text-primary')}>{p.label}</span>
                 {p.value && <span className="shrink-0 text-body-small font-medium text-text-primary tabular-nums">{p.value}</span>}
@@ -121,7 +121,7 @@ export function SmallMultiples({
           )
         })}
       </div>
-      <p className="m-0 border-t border-border-subtle pt-16px text-label-default text-text-secondary">
+      <p className="m-0px border-t border-border-subtle pt-16px text-label-default text-text-secondary">
         {independentScales
           ? 'Each panel uses its own scale; compare shapes, not heights.'
           : `Shared scale: ${formatValue(sharedMin)} – ${formatValue(sharedMax)}${unit ? ` ${unit}` : ''}`}

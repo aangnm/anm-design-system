@@ -5,7 +5,7 @@ const meta: Meta<typeof StackedBarChart> = {
   title: 'Data Display/Stacked Bar Chart',
   component: StackedBarChart,
   tags: ['autodocs'],
-  decorators: [(Story) => <div className="bg-surface-page p-8"><Story /></div>],
+  decorators: [(Story) => <div className="bg-surface-page p-32px"><Story /></div>],
   args: {
     categories: ['S1', 'S2', 'S3', 'S4', 'S5', 'S6'],
     series: [

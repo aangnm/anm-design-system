@@ -8,7 +8,7 @@ const meta: Meta<typeof Slider> = {
   tags: ['autodocs'],
   decorators: [
     (Story) => (
-      <div className="w-[280px] bg-surface-page p-8">
+      <div className="w-[280px] bg-surface-page p-32px">
         <Story />
       </div>
     ),

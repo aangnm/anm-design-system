@@ -16,7 +16,7 @@ type Story = StoryObj<typeof Navbar>
 export const Playground: Story = {
   render: () => (
     <Navbar
-      brand={<span className="text-sm font-semibold text-text-primary">anm</span>}
+      brand={<span className="text-title-small font-semibold text-text-primary">anm</span>}
       actions={
         <>
           <button
@@ -24,7 +24,7 @@ export const Playground: Story = {
             aria-label="Search"
             className="inline-flex size-24px items-center justify-center rounded-xs text-icon-muted outline-none transition-colors hover:text-text-primary focus-visible:focus-ring"
           >
-            <SearchIcon className="size-5" />
+            <SearchIcon className="size-20px" />
           </button>
           <Avatar initials="IK" size="md" />
         </>

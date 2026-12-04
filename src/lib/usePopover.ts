@@ -65,4 +65,4 @@ export function usePopover(defaultOpen = false) {
 }
 
 /** Surface of every floating panel: the same container-high, radius and shadow as Menu. */
-export const panelClass = 'absolute left-0 top-[calc(100%+8px)] z-[var(--z-index-dropdown)] rounded-md bg-surface-container-high p-6px shadow-lg animate-pop-in'
+export const panelClass = 'absolute left-0px top-[calc(100%+8px)] z-[var(--z-index-dropdown)] rounded-md bg-surface-container-high p-6px shadow-lg animate-pop-in'

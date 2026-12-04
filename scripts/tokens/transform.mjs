@@ -1,23 +1,18 @@
 #!/usr/bin/env node
-// Transforms tokens/figma-export.json (a raw pull from the anm Design System
-// Figma file's variable collections) into the CSS + TS the package actually ships.
+// Transforms the token source in tokens/ (W3C DTCG files, listed in
+// tokens/manifest.json) into the CSS + TS the package ships:
+//   src/tokens/tokens.css   raw custom properties, per theme and density
+//   src/tokens/theme.css    the Tailwind v4 @theme layer over them
+//   src/tokens/index.ts     typed var() references for JS
+//   src/tokens/tokens.json  every token resolved per mode (Foundations pages, docs)
 //
-// Re-run after every Figma token pull:
-//   node scripts/transform-tokens.mjs
-//
-// This script is deterministic and has no external dependencies — it only reads
-// tokens/figma-export.json and writes src/tokens/*. It never talks to Figma itself;
-// refreshing tokens/figma-export.json is a separate step (done from a Claude Code
-// session with Figma access, see README).
+// Deterministic, no dependencies, no Figma access. Run through `npm run tokens`.
 
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
-import { fileURLToPath } from 'node:url'
-import { dirname, join } from 'node:path'
+import { writeFileSync, mkdirSync } from 'node:fs'
+import { join } from 'node:path'
+import { loadResolved, root } from './lib.mjs'
 
-const __dirname = dirname(fileURLToPath(import.meta.url))
-const root = join(__dirname, '..')
-
-const raw = JSON.parse(readFileSync(join(root, 'tokens/figma-export.json'), 'utf-8'))
+const raw = loadResolved()
 const { collections, effectStyles = [], textStyles = [] } = raw
 
 /** "surface/page" -> "surface-page" (valid CSS custom property segment) */
@@ -35,31 +30,12 @@ function camelSegments(name) {
   })
 }
 
-const UNITLESS_FLOATS = new Set(['grid/columns'])
-const MS_FLOATS_PREFIX = 'duration/'
-
-const FONT_WEIGHT_NUMBERS = {
-  'Extra Light': 200,
-  Light: 300,
-  Regular: 400,
-  Medium: 500,
-  'Semi Bold': 600,
-  Bold: 700,
-  'Extra Bold': 800,
-  Black: 900,
-}
-
+// Values arrive resolved and in code units (lib.mjs → plain): dimensions and
+// durations as numbers, opacity as a 0–1 fraction, weights as numbers.
 function cssValue(name, v, type) {
-  if (type !== 'FLOAT') return String(v)
-  if (UNITLESS_FLOATS.has(name)) return `${v}`
-  if (name.startsWith(MS_FLOATS_PREFIX)) return `${v}ms`
-  // opacity/* is stored in Figma as a percent (70 = 70%, a hard-won gotcha —
-  // binding the raw 70 renders at 0.7% everywhere). z-index/* has no Figma
-  // property at all (scopes: []) — it's a code-only contract, so it stays a
-  // bare integer for arbitrary `z-[var(--z-index-modal)]` usage.
-  if (name.startsWith('opacity/')) return `${v / 100}`
-  if (name.startsWith('z-index/')) return `${v}`
-  return `${v}px`
+  if (type === 'dimension') return `${v}px`
+  if (type === 'duration') return `${v}ms`
+  return String(v)
 }
 
 // ---------------------------------------------------------------------------
@@ -139,29 +115,18 @@ if (collections.Density) {
   }
 }
 
-// Typography: one mode ("Default") since Figma v0.94 — the old Normal/Large
-// modes were never wired to anything and were removed.
-// font/weight/* values are Inter style names in Figma ("Semi Bold") — mapped
-// to numeric CSS font-weight here since the style name itself isn't valid CSS.
+// Typography: one mode ("Default"). Weights are numeric in the source; the
+// Figma push maps them to Inter style names ("Semi Bold").
 const typography = collections.Typography
 const typeLines = []
 for (const v of typography.variables) {
-  const name = `--${cssName(v.name)}`
-  let val
-  if (v.name.startsWith('font/weight/')) {
-    val = FONT_WEIGHT_NUMBERS[v.valuesByMode.Default] ?? 400
-  } else if (v.type === 'FLOAT') {
-    val = `${v.valuesByMode.Default}px`
-  } else {
-    val = v.valuesByMode.Default
-  }
-  typeLines.push(`  ${name}: ${val};`)
+  typeLines.push(`  --${cssName(v.name)}: ${cssValue(v.name, v.valuesByMode.Default, v.type)};`)
 }
 
 const tokensCss = `/**
  * GENERATED FILE — do not edit by hand.
- * Source: tokens/figma-export.json (exported ${raw.exportedAt})
- * Regenerate: node scripts/transform-tokens.mjs
+ * Source: tokens/ (W3C DTCG, see tokens/manifest.json)
+ * Regenerate: npm run tokens
  */
 
 :root {
@@ -294,8 +259,8 @@ const motionTheme = collections.Motion.variables.map((v) =>
 
 const themeCss = `/**
  * GENERATED FILE — do not edit by hand.
- * Source: tokens/figma-export.json (exported ${raw.exportedAt})
- * Regenerate: node scripts/transform-tokens.mjs
+ * Source: tokens/ (W3C DTCG, see tokens/manifest.json)
+ * Regenerate: npm run tokens
  */
 
 @theme {
@@ -358,8 +323,8 @@ const breakpointNames = collections.Layout.variables.filter((v) => v.name.starts
 
 const indexTs = `/**
  * GENERATED FILE — do not edit by hand.
- * Source: tokens/figma-export.json (exported ${raw.exportedAt})
- * Regenerate: node scripts/transform-tokens.mjs
+ * Source: tokens/ (W3C DTCG, see tokens/manifest.json)
+ * Regenerate: npm run tokens
  *
  * Every value is a CSS var() reference, not a raw value — these read the
  * current theme at runtime (dark by default, [data-theme="light"] override),
@@ -396,4 +361,6 @@ writeFileSync(join(root, 'src/tokens/tokens.css'), tokensCss)
 writeFileSync(join(root, 'src/tokens/theme.css'), themeCss)
 writeFileSync(join(root, 'src/tokens/index.ts'), indexTs)
 
-console.log('Wrote src/tokens/tokens.css, src/tokens/theme.css, src/tokens/index.ts')
+writeFileSync(join(root, 'src/tokens/tokens.json'), JSON.stringify(raw, null, 2) + '\n')
+
+console.log('Wrote src/tokens/tokens.css, theme.css, index.ts, tokens.json')

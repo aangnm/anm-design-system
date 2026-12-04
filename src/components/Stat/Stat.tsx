@@ -61,7 +61,7 @@ export function Stat({
     const Icon = isError ? CircleAlert : Inbox
     return (
       <div className={cn(surface, 'flex flex-col items-center justify-center gap-8px', className)} {...props}>
-        <Icon className={cn('size-5', isError ? 'text-semantic-error' : 'text-icon-muted')} aria-hidden />
+        <Icon className={cn('size-20px', isError ? 'text-semantic-error' : 'text-icon-muted')} aria-hidden />
         <p className="text-text-xs leading-5 text-text-secondary">{isError ? errorMessage : emptyMessage}</p>
       </div>
     )
@@ -71,7 +71,7 @@ export function Stat({
   return (
     <div className={cn(surface, 'flex flex-col items-start gap-6px', className)} {...props}>
       <p className="text-text-xxs font-medium leading-4 text-text-secondary">{label}</p>
-      <p className="text-2xl font-semibold leading-8 text-text-primary">{value}</p>
+      <p className="text-headline-medium font-semibold leading-8 text-text-primary">{value}</p>
       {delta != null && (
         <div className="flex items-center gap-6px text-text-xs font-medium leading-5">
           <span className={t.className}>

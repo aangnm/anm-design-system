@@ -7,7 +7,7 @@ const meta: Meta<typeof DetailedLineChart> = {
   title: 'Data Display/Detailed Line Chart',
   component: DetailedLineChart,
   tags: ['autodocs'],
-  decorators: [(Story) => <div className="bg-surface-page p-8"><Story /></div>],
+  decorators: [(Story) => <div className="bg-surface-page p-32px"><Story /></div>],
   args: {
     categories: weeks,
     axisLabels: ['Mar 1', 'Mar 29', 'Apr 26', 'May 24'],

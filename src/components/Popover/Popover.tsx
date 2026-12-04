@@ -18,7 +18,7 @@ export function Popover({ title, children, className, ...props }: PopoverProps) 
       className={cn('flex w-[260px] max-w-full flex-col items-start gap-8px rounded-md bg-surface-container-high p-16px shadow-lg animate-pop-in', className)}
       {...props}
     >
-      <p className="w-full text-sm font-semibold leading-5 text-text-primary">{title}</p>
+      <p className="w-full text-title-small font-semibold leading-5 text-text-primary">{title}</p>
       <p className="w-full text-text-xs leading-5 text-text-secondary">{children}</p>
     </div>
   )

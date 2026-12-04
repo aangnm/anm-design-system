@@ -575,3 +575,10 @@ Phase 4 of the plan from the 2026-12 UI Stacks comparison. Four component sets o
 - **Lint**: State gains First / Middle / Last / Ready / Uploading, and a Feedback axis (None / Good / Bad). 1,629 components, no findings.
 - **AI page tidy-up**: twelve label layers were all named "Model Selector" (copied labels); each is now named after its text.
 - **Roadmap**: the UI Stacks plan is done. The docs site stays in Now as a decision; a shadcn registry or MCP server waits on distribution, like npm.
+
+## v1.12 — Tokens move into the repo
+The repository is now the source of truth for tokens, and the Figma variables and styles are pushed from it rather than pulled into it. A token change is a pull request, reviewed and versioned like code.
+- **Source**: `tokens/` holds all 260 tokens in 9 collections as W3C DTCG JSON, one file per collection per mode, with descriptions and Figma scopes, plus the 31 text styles and 5 shadows. `tokens/figma-export.json` and the pull script are retired.
+- **Push**: `npm run tokens:figma` writes three `use_figma` scripts (primitives, variables, styles) that dry-run by default, apply, then re-verify. The first push replaced shadcn-style code syntax (`var(--background)`) with the real CSS variables, removed 72 stale code-syntax entries from the hidden primitives, made the shadow alphas exact (key 0.6 / 0.1, ambient 0.4 / 0.06) and tidied descriptions (opacity/scrim names its consumers; surfaces state the page → container → container-high order). File and repo now match with no differences.
+- **Gotcha**: Figma returns variable descriptions HTML-escaped (`&lt;`, `&#39;`), so the push compares them unescaped; two descriptions were reworded without `<`.
+- **Code**: a token lint in CI rejects raw Tailwind type sizes, bare spacing, palette and arbitrary colours, and `ring-*`. Every component moved to token classes (354 spacing and 91 type replacements), pixel-identical. Badge, the destructive Modal confirm and Switch's disabled knob keep their deliberate literal colours, each with a stated reason.

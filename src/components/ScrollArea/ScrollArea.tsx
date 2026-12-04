@@ -51,7 +51,7 @@ export function ScrollArea({ orientation = 'vertical', maxSize, surface = 'conta
   const fade = (side: 'start' | 'end') =>
     cn(
       'pointer-events-none absolute transition-opacity',
-      vertical ? cn('inset-x-0 h-16px', side === 'start' ? 'top-0' : 'bottom-0') : cn('inset-y-0 w-16px', side === 'start' ? 'left-0' : 'right-0'),
+      vertical ? cn('inset-x-0px h-16px', side === 'start' ? 'top-0px' : 'bottom-0px') : cn('inset-y-0px w-16px', side === 'start' ? 'left-0px' : 'right-0px'),
       edges[side] ? 'opacity-100' : 'opacity-0',
     )
   const bg = SURFACE[surface]

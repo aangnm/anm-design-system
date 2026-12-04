@@ -54,7 +54,7 @@ export const MenuItem = forwardRef<HTMLButtonElement, MenuItemProps>(
       type="button"
       disabled={disabled}
       className={cn(
-        'flex w-full items-center gap-10px rounded-sm px-12px py-6px text-left text-sm leading-5 outline-none transition-colors',
+        'flex w-full items-center gap-10px rounded-sm px-12px py-6px text-left text-body-default leading-5 outline-none transition-colors',
         'text-text-primary hover:bg-interactive-default',
         'focus-visible:bg-interactive-default focus-visible:focus-ring',
         'disabled:pointer-events-none disabled:text-text-disabled',
@@ -63,7 +63,7 @@ export const MenuItem = forwardRef<HTMLButtonElement, MenuItemProps>(
       {...props}
     >
       {leadingIcon ? (
-        <span className={cn('shrink-0 [&>svg]:size-4', disabled ? 'text-text-disabled' : 'text-icon-muted')}>
+        <span className={cn('shrink-0 [&>svg]:size-16px', disabled ? 'text-text-disabled' : 'text-icon-muted')}>
           {icon ?? <Circle />}
         </span>
       ) : null}

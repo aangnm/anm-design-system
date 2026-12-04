@@ -52,7 +52,7 @@ export function FileUpload({
       }}
     >
       <Upload className="size-24px text-icon-muted" aria-hidden />
-      <p className="text-sm font-medium leading-5 text-text-secondary">Arrastra archivos o haz clic</p>
+      <p className="text-title-small font-medium leading-5 text-text-secondary">Arrastra archivos o haz clic</p>
       <p className="text-text-xs leading-5 text-text-secondary">{hint}</p>
       <input
         ref={inputRef}

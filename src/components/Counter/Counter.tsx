@@ -41,7 +41,7 @@ export function Counter({ value, onChange, min = 0, max = Infinity, step = 1, di
   return (
     <div className={cn('flex w-full items-center gap-12px', className)}>
       <button type="button" className={stepButton} aria-label="Decrease" disabled={disabled || value <= min} onClick={() => onChange(clamp(value - step))}>
-        <Minus className="size-6" aria-hidden />
+        <Minus className="size-24px" aria-hidden />
       </button>
       <input
         id={id}
@@ -55,14 +55,14 @@ export function Counter({ value, onChange, min = 0, max = Infinity, step = 1, di
           if (!Number.isNaN(n)) onChange(clamp(n))
         }}
         className={cn(
-          'h-64px min-w-0 flex-1 rounded-md border bg-surface-container text-center text-display-xl font-semibold text-text-primary outline-none transition-colors',
+          'h-64px min-w-0px flex-1 rounded-md border bg-surface-container text-center text-display-xl font-semibold text-text-primary outline-none transition-colors',
           'focus-visible:focus-ring disabled:bg-interactive-disabled disabled:text-text-disabled',
           error ? 'border-semantic-error' : 'border-border-default',
           disabled && 'border-border-subtle',
         )}
       />
       <button type="button" className={stepButton} aria-label="Increase" disabled={disabled || value >= max} onClick={() => onChange(clamp(value + step))}>
-        <Plus className="size-6" aria-hidden />
+        <Plus className="size-24px" aria-hidden />
       </button>
     </div>
   )

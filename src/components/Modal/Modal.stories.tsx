@@ -14,7 +14,7 @@ const meta: Meta<typeof Modal> = {
   },
   decorators: [
     (Story) => (
-      <div className="bg-surface-page p-8">
+      <div className="bg-surface-page p-32px">
         <Story />
       </div>
     ),
@@ -42,7 +42,7 @@ export const OverScrim: Story = {
     return (
       <div className="relative h-[420px] overflow-hidden bg-surface-page [transform:translateZ(0)]">
         <div className="p-24px">
-          <button type="button" className="text-sm text-text-primary underline" onClick={() => setOpen(true)}>
+          <button type="button" className="text-body-default text-text-primary underline" onClick={() => setOpen(true)}>
             Open modal
           </button>
         </div>
@@ -71,10 +71,10 @@ export const FocusManagement: Story = {
     return (
       <div className="relative h-[420px] overflow-hidden bg-surface-page [transform:translateZ(0)]">
         <div className="flex gap-8px p-24px">
-          <button type="button" className="text-sm text-text-primary underline" onClick={() => setOpen(true)}>
+          <button type="button" className="text-body-default text-text-primary underline" onClick={() => setOpen(true)}>
             Open modal
           </button>
-          <button type="button" className="text-sm text-text-primary underline">
+          <button type="button" className="text-body-default text-text-primary underline">
             Behind the modal
           </button>
         </div>

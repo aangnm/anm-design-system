@@ -44,7 +44,7 @@ const states = [
 /** Mirrors the Figma grid: Size rows x State columns (Hover/Focus forced with the same tokens). */
 export const SizeByState: Story = {
   render: () => (
-    <div className="flex flex-col gap-24px bg-surface-page p-8">
+    <div className="flex flex-col gap-24px bg-surface-page p-32px">
       {sizes.map((size) => (
         <div key={size} className="flex flex-col gap-8px">
           <span className="text-text-caption leading-4 text-text-secondary">Size {size.toUpperCase()}</span>

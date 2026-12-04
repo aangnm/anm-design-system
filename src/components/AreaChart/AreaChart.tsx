@@ -75,7 +75,7 @@ export function AreaChart({ series, categories, width: fixedWidth, height = 160,
           <p>{formatValue(mid)}</p>
           <p>{formatValue(min)}</p>
         </div>
-        <div ref={plotRef} className={cn('flex flex-col items-start gap-6px', !fixedWidth && 'min-w-0 flex-1')}>
+        <div ref={plotRef} className={cn('flex flex-col items-start gap-6px', !fixedWidth && 'min-w-0px flex-1')}>
           <div data-chart-plot className="relative" style={{ width, height }} {...(tooltip ? handlers : {})}>
             <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} fill="none" role="img" aria-label={ariaLabel ?? describeChart('Area chart', series, categories)}>
               <line x1={0} y1={pad + 0.5} x2={width} y2={pad + 0.5} stroke="var(--border-subtle)" strokeWidth={1} />

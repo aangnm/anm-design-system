@@ -56,7 +56,7 @@ export function ModelSelector({ models, value, onChange, defaultOpen, className 
         className="relative inline-flex h-control-sm items-center gap-4px rounded-sm px-8px text-text-xs font-medium leading-5 text-text-secondary outline-none transition-colors state-layer hover:state-hover hover:text-text-primary focus-visible:focus-ring"
       >
         {current.label}
-        <ChevronDown className="size-4" aria-hidden />
+        <ChevronDown className="size-16px" aria-hidden />
       </button>
       {open ? (
         <div id={panelId} role="dialog" aria-label="Choose a model" className={cn(panelClass, 'bottom-[calc(100%+8px)] top-auto w-[280px] max-w-[calc(100vw-32px)]')}>
@@ -80,16 +80,16 @@ export function ModelSelector({ models, value, onChange, defaultOpen, className 
                     on && 'bg-interactive-default',
                   )}
                 >
-                  <span className="flex min-w-0 flex-1 flex-col gap-2px">
+                  <span className="flex min-w-0px flex-1 flex-col gap-2px">
                     <span className="flex flex-wrap items-center gap-6px">
-                      <span className="text-sm font-medium leading-5 text-text-primary">{m.label}</span>
+                      <span className="text-title-small font-medium leading-5 text-text-primary">{m.label}</span>
                       {m.tags?.map((t) => (
                         <span key={t} className="rounded-xs border border-border-subtle px-4px text-text-xxs leading-4 text-text-secondary">{t}</span>
                       ))}
                     </span>
                     {m.description ? <span className="text-text-xs leading-5 text-text-secondary">{m.description}</span> : null}
                   </span>
-                  {on ? <Check className="mt-2px size-4 shrink-0 text-icon-default" aria-hidden /> : <span className="size-4 shrink-0" />}
+                  {on ? <Check className="mt-2px size-16px shrink-0 text-icon-default" aria-hidden /> : <span className="size-16px shrink-0" />}
                 </button>
               )
             })}

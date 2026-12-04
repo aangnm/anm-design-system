@@ -5,7 +5,7 @@ const meta: Meta<typeof DonutChart> = {
   title: 'Data Display/Donut Chart',
   component: DonutChart,
   tags: ['autodocs'],
-  decorators: [(Story) => <div className="bg-surface-page p-8"><Story /></div>],
+  decorators: [(Story) => <div className="bg-surface-page p-32px"><Story /></div>],
   args: {
     unit: 'USD',
     parts: [

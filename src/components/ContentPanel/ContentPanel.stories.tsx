@@ -33,7 +33,7 @@ export const Playground: Story = {
     return (
       <ContentPanel title="Client rates — history" controls={<SegmentedControl options={options} value={value} onChange={setValue} />}>
         <LineChart
-          className="border-0 bg-transparent px-0"
+          className="border-0 bg-transparent px-0px"
           categories={['Mar', 'Apr', 'May', 'Jun', 'Jul']}
           series={[
             { label: 'Conversion', series: 1, data: [0.8, 0.82, 0.88, 0.84, 0.86] },

@@ -38,10 +38,10 @@ export interface ToolCallProps {
 const fmt = (v: unknown) => (typeof v === 'string' ? v : JSON.stringify(v, null, 2))
 
 const STATUS = {
-  running: { label: 'Running', icon: <LoaderCircle className="size-4 animate-spin" aria-hidden />, tone: 'text-text-secondary' },
-  done: { label: 'Done', icon: <Check className="size-4" aria-hidden />, tone: 'text-text-success' },
-  error: { label: 'Failed', icon: <CircleAlert className="size-4" aria-hidden />, tone: 'text-text-error' },
-  approval: { label: 'Needs approval', icon: <Hand className="size-4" aria-hidden />, tone: 'text-text-warning' },
+  running: { label: 'Running', icon: <LoaderCircle className="size-16px animate-spin" aria-hidden />, tone: 'text-text-secondary' },
+  done: { label: 'Done', icon: <Check className="size-16px" aria-hidden />, tone: 'text-text-success' },
+  error: { label: 'Failed', icon: <CircleAlert className="size-16px" aria-hidden />, tone: 'text-text-error' },
+  approval: { label: 'Needs approval', icon: <Hand className="size-16px" aria-hidden />, tone: 'text-text-warning' },
 } as const
 
 export function ToolCall({ title, tool, status, input, output, approvalMessage, onApprove, onDeny, defaultOpen = false, className }: ToolCallProps) {
@@ -53,8 +53,8 @@ export function ToolCall({ title, tool, status, input, output, approvalMessage, 
   return (
     <div className={cn('flex flex-col rounded-md border border-border-subtle bg-surface-container', status === 'approval' && 'border-border-default', className)}>
       <div className="flex items-center gap-10px px-12px py-8px">
-        <Wrench className="size-4 shrink-0 text-icon-muted" aria-hidden />
-        <div className="flex min-w-0 flex-1 flex-col">
+        <Wrench className="size-16px shrink-0 text-icon-muted" aria-hidden />
+        <div className="flex min-w-0px flex-1 flex-col">
           <span className="truncate text-text-xs font-medium leading-5 text-text-primary">{title}</span>
           {tool ? <span className="truncate font-mono text-text-xxs leading-4 text-text-secondary">{tool}</span> : null}
         </div>
@@ -71,13 +71,13 @@ export function ToolCall({ title, tool, status, input, output, approvalMessage, 
             onClick={() => setOpen((o) => !o)}
             className="relative -mr-4px rounded-xs p-4px text-icon-muted outline-none hover:text-text-primary focus-visible:focus-ring"
           >
-            <ChevronDown className={cn('size-4 transition-transform duration-base', open && 'rotate-180')} />
+            <ChevronDown className={cn('size-16px transition-transform duration-base', open && 'rotate-180')} />
           </button>
         ) : null}
       </div>
       {status === 'approval' ? (
         <div className="flex flex-col gap-10px border-t border-border-subtle px-12px py-10px">
-          {approvalMessage ? <p className="m-0 text-text-xs leading-5 text-text-primary">{approvalMessage}</p> : null}
+          {approvalMessage ? <p className="m-0px text-text-xs leading-5 text-text-primary">{approvalMessage}</p> : null}
           <div className="flex gap-8px">
             <Button size="sm" onClick={onApprove}>Approve</Button>
             <Button size="sm" variant="secondary" onClick={onDeny}>Deny</Button>
@@ -89,13 +89,13 @@ export function ToolCall({ title, tool, status, input, output, approvalMessage, 
           {input !== undefined ? (
             <div className="flex flex-col gap-4px">
               <span className="text-text-xxs font-medium uppercase leading-4 tracking-wide text-text-secondary">Input</span>
-              <pre className="m-0 overflow-x-auto rounded-sm bg-surface-container-high p-8px font-mono text-text-xxs leading-4 text-text-primary">{fmt(input)}</pre>
+              <pre className="m-0px overflow-x-auto rounded-sm bg-surface-container-high p-8px font-mono text-text-xxs leading-4 text-text-primary">{fmt(input)}</pre>
             </div>
           ) : null}
           {output !== undefined ? (
             <div className="flex flex-col gap-4px">
               <span className="text-text-xxs font-medium uppercase leading-4 tracking-wide text-text-secondary">{status === 'error' ? 'Error' : 'Output'}</span>
-              <pre className="m-0 overflow-x-auto rounded-sm bg-surface-container-high p-8px font-mono text-text-xxs leading-4 text-text-primary">{fmt(output)}</pre>
+              <pre className="m-0px overflow-x-auto rounded-sm bg-surface-container-high p-8px font-mono text-text-xxs leading-4 text-text-primary">{fmt(output)}</pre>
             </div>
           ) : null}
         </div>

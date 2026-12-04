@@ -1,0 +1,61 @@
+{
+  "typography": {
+    "display-2xl": {
+      "normal": {"$type": "typography", "$value": {"fontFamily": "{font.family.base}", "fontSize": "{font.size.text-5xl}", "fontWeight": "{font.weight.normal}", "lineHeight": "{font.line-height.5xl}", "letterSpacing": {"value": 0, "unit": "px"}}, "$extensions": {"com.figma": {"styleName": "Display 2XL/Regular"}}},
+      "semibold": {"$type": "typography", "$value": {"fontFamily": "{font.family.base}", "fontSize": "{font.size.text-5xl}", "fontWeight": "{font.weight.semibold}", "lineHeight": "{font.line-height.5xl}", "letterSpacing": {"value": 0, "unit": "px"}}, "$extensions": {"com.figma": {"styleName": "Display 2XL/Semibold"}}}
+    },
+    "display-xl": {
+      "normal": {"$type": "typography", "$value": {"fontFamily": "{font.family.base}", "fontSize": "{font.size.text-4xl}", "fontWeight": "{font.weight.normal}", "lineHeight": "{font.line-height.4xl}", "letterSpacing": {"value": 0, "unit": "px"}}, "$extensions": {"com.figma": {"styleName": "Display XL/Regular"}}},
+      "semibold": {"$type": "typography", "$value": {"fontFamily": "{font.family.base}", "fontSize": "{font.size.text-4xl}", "fontWeight": "{font.weight.semibold}", "lineHeight": "{font.line-height.4xl}", "letterSpacing": {"value": 0, "unit": "px"}}, "$extensions": {"com.figma": {"styleName": "Display XL/Semibold"}}}
+    },
+    "headline-large": {
+      "normal": {"$type": "typography", "$value": {"fontFamily": "{font.family.base}", "fontSize": "{font.size.text-3xl}", "fontWeight": "{font.weight.normal}", "lineHeight": "{font.line-height.3xl}", "letterSpacing": {"value": 0, "unit": "px"}}, "$extensions": {"com.figma": {"styleName": "Headline Large/Regular"}}},
+      "semibold": {"$type": "typography", "$value": {"fontFamily": "{font.family.base}", "fontSize": "{font.size.text-3xl}", "fontWeight": "{font.weight.semibold}", "lineHeight": "{font.line-height.3xl}", "letterSpacing": {"value": 0, "unit": "px"}}, "$extensions": {"com.figma": {"styleName": "Headline Large/Semibold"}}}
+    },
+    "headline-medium": {
+      "normal": {"$type": "typography", "$value": {"fontFamily": "{font.family.base}", "fontSize": "{font.size.text-2xl}", "fontWeight": "{font.weight.normal}", "lineHeight": "{font.line-height.2xl}", "letterSpacing": {"value": 0, "unit": "px"}}, "$extensions": {"com.figma": {"styleName": "Headline Medium/Regular"}}},
+      "semibold": {"$type": "typography", "$value": {"fontFamily": "{font.family.base}", "fontSize": "{font.size.text-2xl}", "fontWeight": "{font.weight.semibold}", "lineHeight": "{font.line-height.2xl}", "letterSpacing": {"value": 0, "unit": "px"}}, "$extensions": {"com.figma": {"styleName": "Headline Medium/Semibold"}}}
+    },
+    "headline-small": {
+      "normal": {"$type": "typography", "$value": {"fontFamily": "{font.family.base}", "fontSize": "{font.size.text-lg}", "fontWeight": "{font.weight.normal}", "lineHeight": "{font.line-height.lg}", "letterSpacing": {"value": 0, "unit": "px"}}, "$extensions": {"com.figma": {"styleName": "Headline Small/Regular"}}},
+      "semibold": {"$type": "typography", "$value": {"fontFamily": "{font.family.base}", "fontSize": "{font.size.text-lg}", "fontWeight": "{font.weight.semibold}", "lineHeight": "{font.line-height.lg}", "letterSpacing": {"value": 0, "unit": "px"}}, "$extensions": {"com.figma": {"styleName": "Headline Small/Semibold"}}},
+      "medium": {"$type": "typography", "$value": {"fontFamily": "{font.family.base}", "fontSize": "{font.size.text-lg}", "fontWeight": "{font.weight.medium}", "lineHeight": "{font.line-height.lg}", "letterSpacing": {"value": 0, "unit": "px"}}, "$description": "18/28 Medium. The label of Button LG: larger and easier to read at arm's length on a phone than Body Large (16).", "$extensions": {"com.figma": {"styleName": "Headline Small/Medium"}}}
+    },
+    "title-large": {
+      "normal": {"$type": "typography", "$value": {"fontFamily": "{font.family.base}", "fontSize": "{font.size.text-xl}", "fontWeight": "{font.weight.normal}", "lineHeight": "{font.line-height.lg}", "letterSpacing": {"value": 0, "unit": "px"}}, "$extensions": {"com.figma": {"styleName": "Title Large/Regular"}}},
+      "medium": {"$type": "typography", "$value": {"fontFamily": "{font.family.base}", "fontSize": "{font.size.text-xl}", "fontWeight": "{font.weight.medium}", "lineHeight": "{font.line-height.lg}", "letterSpacing": {"value": 0, "unit": "px"}}, "$extensions": {"com.figma": {"styleName": "Title Large/Medium"}}},
+      "semibold": {"$type": "typography", "$value": {"fontFamily": "{font.family.base}", "fontSize": "{font.size.text-xl}", "fontWeight": "{font.weight.semibold}", "lineHeight": "{font.line-height.lg}", "letterSpacing": {"value": 0, "unit": "px"}}, "$extensions": {"com.figma": {"styleName": "Title Large/Semibold"}}}
+    },
+    "title-default": {
+      "normal": {"$type": "typography", "$value": {"fontFamily": "{font.family.base}", "fontSize": "{font.size.text-base}", "fontWeight": "{font.weight.normal}", "lineHeight": "{font.line-height.base}", "letterSpacing": {"value": 0, "unit": "px"}}, "$extensions": {"com.figma": {"styleName": "Title Default/Regular"}}},
+      "medium": {"$type": "typography", "$value": {"fontFamily": "{font.family.base}", "fontSize": "{font.size.text-base}", "fontWeight": "{font.weight.medium}", "lineHeight": "{font.line-height.base}", "letterSpacing": {"value": 0, "unit": "px"}}, "$extensions": {"com.figma": {"styleName": "Title Default/Medium"}}},
+      "semibold": {"$type": "typography", "$value": {"fontFamily": "{font.family.base}", "fontSize": "{font.size.text-base}", "fontWeight": "{font.weight.semibold}", "lineHeight": "{font.line-height.base}", "letterSpacing": {"value": 0, "unit": "px"}}, "$extensions": {"com.figma": {"styleName": "Title Default/Semibold"}}}
+    },
+    "title-small": {
+      "medium": {"$type": "typography", "$value": {"fontFamily": "{font.family.base}", "fontSize": "{font.size.text-sm}", "fontWeight": "{font.weight.medium}", "lineHeight": "{font.line-height.sm}", "letterSpacing": {"value": 0, "unit": "px"}}, "$extensions": {"com.figma": {"styleName": "Title Small/Medium"}}},
+      "semibold": {"$type": "typography", "$value": {"fontFamily": "{font.family.base}", "fontSize": "{font.size.text-sm}", "fontWeight": "{font.weight.semibold}", "lineHeight": "{font.line-height.sm}", "letterSpacing": {"value": 0, "unit": "px"}}, "$extensions": {"com.figma": {"styleName": "Title Small/Semibold"}}}
+    },
+    "body-large": {
+      "normal": {"$type": "typography", "$value": {"fontFamily": "{font.family.base}", "fontSize": "{font.size.text-base}", "fontWeight": "{font.weight.normal}", "lineHeight": "{font.line-height.base}", "letterSpacing": {"value": 0, "unit": "px"}}, "$extensions": {"com.figma": {"styleName": "Body Large/Regular"}}},
+      "medium": {"$type": "typography", "$value": {"fontFamily": "{font.family.base}", "fontSize": "{font.size.text-base}", "fontWeight": "{font.weight.medium}", "lineHeight": "{font.line-height.base}", "letterSpacing": {"value": 0, "unit": "px"}}, "$extensions": {"com.figma": {"styleName": "Body Large/Medium"}}}
+    },
+    "body-default": {
+      "normal": {"$type": "typography", "$value": {"fontFamily": "{font.family.base}", "fontSize": "{font.size.text-sm}", "fontWeight": "{font.weight.normal}", "lineHeight": "{font.line-height.sm}", "letterSpacing": {"value": 0, "unit": "px"}}, "$extensions": {"com.figma": {"styleName": "Body Default/Regular"}}},
+      "medium": {"$type": "typography", "$value": {"fontFamily": "{font.family.base}", "fontSize": "{font.size.text-sm}", "fontWeight": "{font.weight.medium}", "lineHeight": "{font.line-height.sm}", "letterSpacing": {"value": 0, "unit": "px"}}, "$extensions": {"com.figma": {"styleName": "Body Default/Medium"}}},
+      "semibold": {"$type": "typography", "$value": {"fontFamily": "{font.family.base}", "fontSize": "{font.size.text-sm}", "fontWeight": "{font.weight.semibold}", "lineHeight": "{font.line-height.sm}", "letterSpacing": {"value": 0, "unit": "px"}}, "$extensions": {"com.figma": {"styleName": "Body Default/Semibold"}}}
+    },
+    "body-small": {
+      "normal": {"$type": "typography", "$value": {"fontFamily": "{font.family.base}", "fontSize": "{font.size.text-xs}", "fontWeight": "{font.weight.normal}", "lineHeight": "{font.line-height.sm}", "letterSpacing": {"value": 0, "unit": "px"}}, "$extensions": {"com.figma": {"styleName": "Body Small/Regular"}}},
+      "medium": {"$type": "typography", "$value": {"fontFamily": "{font.family.base}", "fontSize": "{font.size.text-xs}", "fontWeight": "{font.weight.medium}", "lineHeight": "{font.line-height.sm}", "letterSpacing": {"value": 0, "unit": "px"}}, "$extensions": {"com.figma": {"styleName": "Body Small/Medium"}}}
+    },
+    "label-large": {
+      "normal": {"$type": "typography", "$value": {"fontFamily": "{font.family.base}", "fontSize": "{font.size.caption}", "fontWeight": "{font.weight.normal}", "lineHeight": "{font.line-height.xs}", "letterSpacing": {"value": 0, "unit": "px"}}, "$extensions": {"com.figma": {"styleName": "Label Large/Regular"}}},
+      "medium": {"$type": "typography", "$value": {"fontFamily": "{font.family.base}", "fontSize": "{font.size.caption}", "fontWeight": "{font.weight.medium}", "lineHeight": "{font.line-height.xs}", "letterSpacing": {"value": 0, "unit": "px"}}, "$extensions": {"com.figma": {"styleName": "Label Large/Medium"}}}
+    },
+    "label-default": {
+      "normal": {"$type": "typography", "$value": {"fontFamily": "{font.family.base}", "fontSize": "{font.size.text-xxs}", "fontWeight": "{font.weight.normal}", "lineHeight": "{font.line-height.xs}", "letterSpacing": {"value": 0, "unit": "px"}}, "$extensions": {"com.figma": {"styleName": "Label Default/Regular"}}},
+      "medium": {"$type": "typography", "$value": {"fontFamily": "{font.family.base}", "fontSize": "{font.size.text-xxs}", "fontWeight": "{font.weight.medium}", "lineHeight": "{font.line-height.xs}", "letterSpacing": {"value": 0, "unit": "px"}}, "$extensions": {"com.figma": {"styleName": "Label Default/Medium"}}},
+      "semibold": {"$type": "typography", "$value": {"fontFamily": "{font.family.base}", "fontSize": "{font.size.text-xxs}", "fontWeight": "{font.weight.semibold}", "lineHeight": "{font.line-height.xs}", "letterSpacing": {"value": 0, "unit": "px"}}, "$extensions": {"com.figma": {"styleName": "Label Default/Semibold"}}}
+    }
+  }
+}

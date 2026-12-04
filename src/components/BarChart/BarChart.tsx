@@ -90,7 +90,7 @@ export function BarChart({
           ))}
         </div>
 
-        <div data-chart-plot className="relative min-w-0 flex-1" {...(tooltip ? handlers : {})}>
+        <div data-chart-plot className="relative min-w-0px flex-1" {...(tooltip ? handlers : {})}>
           {tooltip && hover !== null ? (
             <div
               className="absolute rounded-sm bg-surface-container-high"
@@ -99,18 +99,18 @@ export function BarChart({
             />
           ) : null}
           {/* gridlines */}
-          <div className="absolute inset-x-0 flex flex-col justify-between" style={{ top: EDGE, height }} aria-hidden>
+          <div className="absolute inset-x-0px flex flex-col justify-between" style={{ top: EDGE, height }} aria-hidden>
             {tickValues.map((t, i) => (
               <div key={t} className={cn('h-px w-full', i === tickValues.length - 1 ? 'bg-border-subtle' : 'bg-border-subtle')} />
             ))}
           </div>
           {/* bars */}
-          <div className="absolute inset-x-0 flex items-end gap-8px" style={{ bottom: EDGE }}>
+          <div className="absolute inset-x-0px flex items-end gap-8px" style={{ bottom: EDGE }}>
             {data.map((d, i) => {
               const isLatest = i === data.length - 1
               const barHeight = top > 0 ? (d.value / top) * height : 0
               return (
-                <div key={i} className="flex min-w-0 flex-1 flex-col items-center justify-end gap-4px">
+                <div key={i} className="flex min-w-0px flex-1 flex-col items-center justify-end gap-4px">
                   {showValues ? (
                     <span className="text-text-xxs font-medium leading-4 text-text-primary">{formatValue(d.value)}</span>
                   ) : null}
@@ -124,7 +124,7 @@ export function BarChart({
           </div>
           {tooltip && hover !== null ? (
             <ChartTooltip
-              className="pointer-events-none absolute top-0 z-[var(--z-index-dropdown)]"
+              className="pointer-events-none absolute top-0px z-[var(--z-index-dropdown)]"
               style={hover >= n / 2 ? { right: `calc(100% - ${centre(hover)} + 12px)` } : { left: `calc(${centre(hover)} + 12px)` }}
               heading={data[hover].label}
               rows={[{ label: seriesLabel, series: 1, value: formatValue(data[hover].value) }]}
@@ -136,7 +136,7 @@ export function BarChart({
       {/* x axis — same 8px gap and 40px (axis column + gap) inset as the plot */}
       <div className="flex gap-8px pl-40px" aria-hidden>
         {data.map((d, i) => (
-          <span key={i} className="min-w-0 flex-1 text-center text-text-xxs leading-4 text-text-secondary">
+          <span key={i} className="min-w-0px flex-1 text-center text-text-xxs leading-4 text-text-secondary">
             {d.label}
           </span>
         ))}

@@ -14,11 +14,11 @@ const accounts = Array.from({ length: 24 }, (_, i) => ({ id: 4021 + i * 7, amoun
 export const Playground: Story = {
   render: () => (
     <div className="w-full max-w-[280px] rounded-lg border border-border-subtle bg-surface-container">
-      <p className="m-0 border-b border-border-subtle px-16px py-10px text-sm font-medium leading-5 text-text-primary">Accounts</p>
+      <p className="m-0px border-b border-border-subtle px-16px py-10px text-title-small font-medium leading-5 text-text-primary">Accounts</p>
       <ScrollArea aria-label="Accounts" maxSize={240}>
-        <ul className="m-0 list-none p-0">
+        <ul className="m-0px list-none p-0px">
           {accounts.map((a) => (
-            <li key={a.id} className="flex justify-between border-b border-border-subtle px-16px py-8px text-sm leading-5 text-text-primary last:border-0">
+            <li key={a.id} className="flex justify-between border-b border-border-subtle px-16px py-8px text-body-default leading-5 text-text-primary last:border-0">
               <span>Account {a.id}</span>
               <span className="tabular-nums text-text-secondary">${a.amount.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
             </li>

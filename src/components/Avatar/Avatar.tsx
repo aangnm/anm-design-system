@@ -11,7 +11,7 @@ const avatarVariants = cva('relative inline-flex shrink-0 items-center justify-c
     size: {
       sm: 'size-24px text-text-xxs leading-4',
       md: 'size-32px text-text-xxs leading-4',
-      lg: 'size-40px text-sm',
+      lg: 'size-40px text-body-default',
     },
   },
   defaultVariants: {
@@ -52,7 +52,7 @@ export function Avatar({ initials, src, alt, size = 'sm', status = 'none', class
       {status !== 'none' ? (
         <span
           className={cn(
-            'absolute right-0 bottom-0 rounded-full border-2 border-surface-page',
+            'absolute right-0px bottom-0px rounded-full border-2 border-surface-page',
             dotSize[size ?? 'sm'],
             dotColor[status],
           )}

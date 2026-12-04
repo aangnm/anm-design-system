@@ -12,11 +12,11 @@ Token pipeline is live (color, spacing, radius, type, motion, breakpoints, eleva
 
 ## Quality checks
 
-Every pull request runs `.github/workflows/ci.yml`: typecheck, a check that `src/tokens/*` matches what the transform makes from `tokens/figma-export.json`, the library build, **every Storybook story as a test with an axe accessibility check, in each of the three themes** (`npm test`: dark, light and high contrast, so colour contrast is checked in all of them), and the Storybook build. Visual regression runs through Chromatic once `CHROMATIC_PROJECT_TOKEN` is set as a repository secret.
+Every pull request runs `.github/workflows/ci.yml`: typecheck, token validation plus a check that `src/tokens/*` matches what the transform makes from `tokens/`, the token lint (no raw Tailwind classes that bypass tokens), the library build, **every Storybook story as a test with an axe accessibility check, in each of the three themes** (`npm test`: dark, light and high contrast, so colour contrast is checked in all of them), and the Storybook build. Visual regression runs through Chromatic once `CHROMATIC_PROJECT_TOKEN` is set as a repository secret.
 
 ## Docs for people and agents
 
-Storybook opens on **Start here** (the short rules) and **Foundations** (color, type, spacing and density, radius and elevation, motion — generated from the token export, each colour token with the components that use it). Every component's docs page starts with its import line, says **when to use it** and what to try instead, offers **Copy page**, **Copy prompt** and **View as Markdown**, has a **Keyboard & accessibility** table, and carries its Figma design notes.
+Storybook opens on **Start here** (the short rules) and **Foundations** (color, type, spacing and density, radius and elevation, motion — generated from the tokens, each colour token with the components that use it). Every component's docs page starts with its import line, says **when to use it** and what to try instead, offers **Copy page**, **Copy prompt** and **View as Markdown**, has a **Keyboard & accessibility** table, and carries its Figma design notes.
 
 `npm run docs:build` (`scripts/build-docs.mjs`, also run before every Storybook build) generates the data behind this: `src/docs/component-api.json` (props read from each component's TypeScript), `src/docs/token-usage.json`, one Markdown page per component in `public/components/`, `public/llms.txt`, which links them, and `public/llms-full.txt`, which inlines them all. Keyboard tables come from `src/docs/keyboard.json` (hand-kept: change an entry when a component's keys change). The hosted Storybook serves them at `/components/<Name>.md`, `/llms.txt` and `/llms-full.txt`. The content is plain Markdown and JSON, so it moves unchanged to a future docs site.
 
@@ -24,7 +24,7 @@ Storybook opens on **Start here** (the short rules) and **Foundations** (color, 
 
 `scripts/figma/` holds `use_figma` scripts, each run by pasting its contents into one call from a Claude Code session with Figma access:
 
-- `pull-tokens.js` (read-only) → then `node scripts/format-export.mjs pulled.json` writes `tokens/figma-export.json`.
+- Token push: `npm run tokens:figma` writes `build/figma/1-primitives.js`, `2-variables-1.js` and `3-styles.js` (write; dry run by default). See below.
 - `pull-notes.js` (read-only) → `src/docs/figma-notes.json`, the design notes shown in Storybook and `llms.txt`.
 - `lint-variants.js` (read-only): component property names and values against the agreed vocabulary.
 - `refresh-color-labels.js` and `refresh-contrast.js` (write): regenerate the Color page labels and the Accessibility page ratios from live variables.
@@ -46,35 +46,44 @@ npm run build       # library build -> dist/
 npm run typecheck
 ```
 
-## How this repo stays in sync with Figma
+## How tokens flow: repo → code and Figma
 
-Figma's Variables REST API is Enterprise-only, and this team is on Pro — so there's no headless webhook pulling changes automatically. Instead, sync is a two-step, human-in-the-loop process:
+The repo is the source of truth for tokens, the way a design system team works: a token change is a pull request, reviewed and versioned like code. Figma is where design is explored; its variables and styles are pushed from the repo, so the library always matches what shipped.
 
-### 1. Pull tokens from Figma (`tokens/figma-export.json`)
+### 1. Edit `tokens/` (W3C DTCG)
 
-This step needs live Figma access (the Figma MCP plugin connection, from a Claude Code session with the anm Design System file open). Ask Claude to re-export the file's variable collections — it resolves every variable (including cross-collection aliases) to its final value per mode and writes the result to `tokens/figma-export.json`. This file is checked into git specifically so every token change shows up as a reviewable diff.
+Every token is W3C Design Tokens (DTCG 2025.10) JSON: one file per Figma collection per mode, listed in [`tokens/manifest.json`](tokens/manifest.json), plus text styles and shadows under `tokens/styles/`. Semantic tokens alias primitives (`"{color.charcoal.900}"`), the same structure the Figma variables have.
 
-### 2. Transform into code (`scripts/transform-tokens.mjs`)
+### 2. Validate and generate
 
 ```bash
-npm run tokens:transform
+npm run tokens
 ```
 
-Pure Node, no Figma access needed — reads `tokens/figma-export.json`, writes:
+Pure Node, deterministic. `scripts/tokens/format.mjs` validates every file (types, values, aliases, loops, Figma scopes) and rewrites them in canonical one-token-per-line layout so diffs stay readable. `scripts/tokens/transform.mjs` then writes:
 
 - `src/tokens/tokens.css` — raw CSS custom properties. Colors are theme-aware (`:root` = dark, `[data-theme="light"]` and `[data-theme="high-contrast"]` override; high contrast also widens borders and the focus ring). Density is too, on its own axis (`:root` = comfortable, `[data-density="compact"]` overrides control heights, table padding and container padding). Everything else (radius, spacing, motion, breakpoints) is a single constant.
-- `src/tokens/theme.css` — the Tailwind v4 `@theme` block that turns those tokens into real utility classes (`bg-surface-page`, `rounded-md`, `p-16`, `text-sm`, …).
+- `src/tokens/theme.css` — the Tailwind v4 `@theme` block that turns those tokens into real utility classes (`bg-surface-page`, `rounded-md`, `p-16px`, `text-body-default`, …).
 - `src/tokens/index.ts` — the same tokens as typed TS constants (`color.text.primary`, `radius.md`, …), for the cases a Tailwind class isn't the right tool (canvas/chart colors, inline styles).
+- `src/tokens/tokens.json` — every token resolved per mode, which the Foundations pages and the docs build read.
 
-**Elevation is exported separately.** Figma variables cannot hold effects, so the shadow scale lives in Figma as *effect styles* and comes through as a top-level `effectStyles` array in `figma-export.json` rather than inside `collections`. The transform turns it into Tailwind's `--shadow-*` namespace, which deliberately overrides Tailwind's default shadows — `shadow-lg` means the same concept in both systems, so replacing the values is the intended outcome (unlike the spacing case below, where the two scales meant different things).
+**Shadows override Tailwind's.** The elevation styles become Tailwind's `--shadow-*` namespace on purpose — `shadow-lg` means the same concept in both systems (unlike spacing, where the two scales mean different things).
 
-**Both files are generated — never hand-edit `src/tokens/*`.** If a value looks wrong, fix it at the source (Figma) and re-run the pipeline, or fix the transform script if it's a mapping bug.
+**`src/tokens/*` is generated — never hand-edit it.** Fix the value in `tokens/`, or fix the transform if it is a mapping bug.
 
-A gotcha the transform script works around: Figma's `radius/*`, `spacing/*`, and `breakpoint/*` token names collide exactly with Tailwind v4's own theme namespaces. They're intentionally defined **once**, directly in `theme.css`, rather than once in `tokens.css` and re-exported — doing both creates a self-referencing CSS variable that silently resolves to nothing.
+A gotcha the transform works around: `radius/*`, `spacing/*` and `breakpoint/*` collide with Tailwind v4's own theme namespaces, so they are defined **once**, directly in `theme.css`. Defining them in both files creates a self-referencing CSS variable that silently resolves to nothing.
 
-### 3. Review, then commit
+### 3. Review
 
-Since this is a manual pull, treat it like any other change: read the diff in `tokens/figma-export.json` and the regenerated `src/tokens/*`, confirm nothing unexpected moved, commit both together.
+Open a pull request. CI runs `npm run tokens:check` (fails on an invalid token, a file out of layout, or `src/tokens/*` that does not match) and the token lint. Review the token diff and the visual diff.
+
+### 4. Push to Figma
+
+```bash
+npm run tokens:figma
+```
+
+Writes three `use_figma` scripts to `build/figma/` (primitives, variables, styles). Paste each, in order, into one call from a Claude Code session with Figma access. Each runs as a **dry run** first and returns the changes it would make; set `DRY_RUN = false` to apply. It creates or updates collections, modes, variables, aliases, descriptions, scopes, code syntax, text styles and effect styles, then re-checks itself. Variables that exist only in Figma are reported, never deleted. Figma's Variables REST API is Enterprise-only and this team is on Pro, which is why this goes through the plugin rather than a webhook.
 
 ### Components don't auto-sync — that's intentional
 
@@ -90,8 +99,9 @@ The history of the Figma file itself is in [`docs/figma-changelog.md`](docs/figm
 
 ```
 docs/figma-changelog.md      history of the Figma file
-tokens/figma-export.json     raw pull from Figma (source of truth for token values)
-scripts/transform-tokens.mjs deterministic JSON -> CSS/TS transform
+tokens/                      W3C DTCG token source (manifest.json lists the files)
+scripts/tokens/              validate + format, transform, Figma push
+scripts/lint-tokens.mjs      fails on raw Tailwind classes that bypass tokens
 src/tokens/                  generated — do not hand-edit
 src/components/<Name>/
   <Name>.tsx                 the component

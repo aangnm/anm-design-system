@@ -1,0 +1,78 @@
+{
+  "surface": {
+    "page": {"$type": "color", "$value": "{color.charcoal.0}"},
+    "container-high": {"$type": "color", "$value": "{color.charcoal.150}"},
+    "container": {"$type": "color", "$value": "{color.charcoal.0}"},
+    "inverted": {"$type": "color", "$value": "{color.charcoal.1000}"},
+    "scrim": {"$type": "color", "$value": "{color.charcoal.1000}"},
+    "highlight": {"$type": "color", "$value": "{color.blue.50}"}
+  },
+  "border": {
+    "default": {"$type": "color", "$value": "{color.charcoal.550}"},
+    "subtle": {"$type": "color", "$value": "{color.charcoal.500}"},
+    "emphasis": {"$type": "color", "$value": "{color.charcoal.1000}"}
+  },
+  "text": {
+    "primary": {"$type": "color", "$value": "{color.charcoal.1000}"},
+    "emphasis": {"$type": "color", "$value": "{color.charcoal.1000}"},
+    "secondary": {"$type": "color", "$value": "{color.charcoal.650}"},
+    "disabled": {"$type": "color", "$value": "{color.charcoal.500}"},
+    "inverse": {"$type": "color", "$value": "{color.charcoal.0}"},
+    "info": {"$type": "color", "$value": "{color.blue.900}"},
+    "success": {"$type": "color", "$value": "{color.green.900}"},
+    "warning": {"$type": "color", "$value": "{color.orange.900}"},
+    "error": {"$type": "color", "$value": "{color.red.900}"}
+  },
+  "interactive": {
+    "default": {"$type": "color", "$value": "{color.charcoal.125}"},
+    "disabled": {"$type": "color", "$value": "{color.charcoal.150}"},
+    "primary": {"$type": "color", "$value": "{color.charcoal.1000}"},
+    "primary-foreground": {"$type": "color", "$value": "{color.charcoal.0}"}
+  },
+  "focus": {
+    "ring": {"$type": "color", "$value": "{color.focus.ring-hc}"}
+  },
+  "brand": {
+    "accent": {"$type": "color", "$value": "{color.brand.amber}"},
+    "accent-foreground": {"$type": "color", "$value": "{color.charcoal.1000}"},
+    "logo": {"$type": "color", "$value": "{color.charcoal.1000}"}
+  },
+  "semantic": {
+    "success": {"$type": "color", "$value": "{color.green.800}"},
+    "success-foreground": {"$type": "color", "$value": "{color.green.950}"},
+    "success-surface": {"$type": "color", "$value": "{color.green.50}"},
+    "warning": {"$type": "color", "$value": "{color.orange.600}"},
+    "warning-foreground": {"$type": "color", "$value": "{color.orange.950}"},
+    "warning-surface": {"$type": "color", "$value": "{color.orange.50}"},
+    "error": {"$type": "color", "$value": "{color.red.700}"},
+    "error-foreground": {"$type": "color", "$value": "{color.red.950}"},
+    "error-surface": {"$type": "color", "$value": "{color.red.50}"},
+    "info": {"$type": "color", "$value": "{color.blue.700}"},
+    "info-foreground": {"$type": "color", "$value": "{color.blue.950}"},
+    "info-surface": {"$type": "color", "$value": "{color.blue.50}"}
+  },
+  "data": {
+    "low": {"$type": "color", "$value": "{color.data.low-light}"},
+    "mid": {"$type": "color", "$value": "{color.data.mid-light}"},
+    "high": {"$type": "color", "$value": "{color.data.high-light}"}
+  },
+  "icon": {
+    "default": {"$type": "color", "$value": "{color.charcoal.1000}"},
+    "muted": {"$type": "color", "$value": "{color.charcoal.550}"},
+    "inverse": {"$type": "color", "$value": "{color.charcoal.0}"}
+  },
+  "chart": {
+    "series-1": {"$type": "color", "$value": "{color.chart.1-light}"},
+    "series-2": {"$type": "color", "$value": "{color.chart.2-light}"},
+    "series-3": {"$type": "color", "$value": "{color.chart.3-light}"},
+    "series-4": {"$type": "color", "$value": "{color.chart.4-light}"},
+    "series-5": {"$type": "color", "$value": "{color.chart.5-light}"},
+    "series-6": {"$type": "color", "$value": "{color.chart.6-light}"},
+    "series-7": {"$type": "color", "$value": "{color.chart.7-light}"},
+    "series-8": {"$type": "color", "$value": "{color.chart.8-light}"}
+  },
+  "shadow": {
+    "key": {"$type": "color", "$value": {"colorSpace": "srgb", "components": [0, 0, 0], "alpha": 0.1, "hex": "#000000"}},
+    "ambient": {"$type": "color", "$value": {"colorSpace": "srgb", "components": [0, 0, 0], "alpha": 0.06, "hex": "#000000"}}
+  }
+}

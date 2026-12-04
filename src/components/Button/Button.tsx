@@ -14,7 +14,7 @@ import { cn } from '@/lib/utils'
 // the same for every Type — there are no hover colour tokens.
 
 // Sizes use the Figma spacing tokens directly (px-16px, not px-4 — see the
-// note in scripts/transform-tokens.mjs on why our numbered spacing scale
+// note in scripts/tokens/transform.mjs on why our numbered spacing scale
 // can’t share Tailwind's bare h-*/p-*/gap-* namespace). Height is
 // fixed per size (border-box) so the 1px border on Secondary/Outline sits
 // inside the height, as the Figma stroke does — SM/MD/LG are 32/36/48px for
@@ -37,9 +37,9 @@ const buttonVariants = cva(
         ghost: 'bg-transparent text-text-primary',
       },
       size: {
-        sm: 'gap-6px h-control-sm rounded-sm px-12px text-text-xs leading-5 [&_svg]:size-4',
-        md: 'gap-8px h-control-md rounded-md px-16px text-text-sm leading-5 [&_svg]:size-4',
-        lg: 'gap-8px h-control-lg rounded-md px-24px text-text-lg leading-7 [&_svg]:size-5',
+        sm: 'gap-6px h-control-sm rounded-sm px-12px text-text-xs leading-5 [&_svg]:size-16px',
+        md: 'gap-8px h-control-md rounded-md px-16px text-text-sm leading-5 [&_svg]:size-16px',
+        lg: 'gap-8px h-control-lg rounded-md px-24px text-text-lg leading-7 [&_svg]:size-20px',
       },
     },
     defaultVariants: {

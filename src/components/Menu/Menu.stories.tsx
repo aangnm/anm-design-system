@@ -13,7 +13,7 @@ type Story = StoryObj<typeof Menu>
 
 export const Playground: Story = {
   render: () => (
-    <div className="bg-surface-page p-8">
+    <div className="bg-surface-page p-32px">
       <Menu>
         <MenuItem icon={<Circle />}>Menu item</MenuItem>
         <MenuItem icon={<Circle />}>Menu item</MenuItem>
@@ -28,7 +28,7 @@ export const Playground: Story = {
 
 export const ItemStates: Story = {
   render: () => (
-    <div role="menu" aria-label="Menu item states" className="flex flex-col gap-8px bg-surface-page p-8">
+    <div role="menu" aria-label="Menu item states" className="flex flex-col gap-8px bg-surface-page p-32px">
       <MenuItem icon={<Circle />}>Menu item</MenuItem>
       <MenuItem icon={<Circle />} disabled>
         Menu item
@@ -40,7 +40,7 @@ export const ItemStates: Story = {
 // Leading icon boolean: on by default, off for text-only lists.
 export const LeadingIcon: Story = {
   render: () => (
-    <div className="flex gap-24px bg-surface-page p-8">
+    <div className="flex gap-24px bg-surface-page p-32px">
       <Menu>
         <MenuItem>With icon</MenuItem>
         <MenuItem>With icon</MenuItem>

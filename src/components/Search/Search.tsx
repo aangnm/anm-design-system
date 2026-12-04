@@ -19,8 +19,8 @@ const searchVariants = cva(
     variants: {
       size: {
         sm: 'h-control-sm rounded-sm px-10px text-text-xs leading-5',
-        md: 'h-control-md rounded-md px-12px text-sm',
-        lg: 'h-control-lg rounded-md px-16px text-base',
+        md: 'h-control-md rounded-md px-12px text-body-default',
+        lg: 'h-control-lg rounded-md px-16px text-body-large',
       },
     },
     defaultVariants: { size: 'md' },
@@ -33,7 +33,7 @@ export interface SearchProps
 
 export const Search = forwardRef<HTMLInputElement, SearchProps>(({ className, size, ...props }, ref) => (
   <div className={cn(searchVariants({ size }), className)}>
-    <SearchIcon className="size-4 shrink-0 text-icon-muted" aria-hidden />
+    <SearchIcon className="size-16px shrink-0 text-icon-muted" aria-hidden />
     <input
       ref={ref}
       type="search"

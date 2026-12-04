@@ -93,11 +93,11 @@ export function PromptInput({
               send()
             }
           }}
-          className="w-full resize-none bg-transparent px-4px text-sm leading-6 text-text-primary outline-none placeholder:text-text-secondary disabled:cursor-not-allowed"
+          className="w-full resize-none bg-transparent px-4px text-body-default leading-6 text-text-primary outline-none placeholder:text-text-secondary disabled:cursor-not-allowed"
           {...props}
         />
         <div className="flex items-center gap-8px">
-          <div className="flex min-w-0 flex-1 items-center gap-4px">{toolbar}</div>
+          <div className="flex min-w-0px flex-1 items-center gap-4px">{toolbar}</div>
           {streaming ? (
             <button
               type="button"
@@ -105,7 +105,7 @@ export function PromptInput({
               onClick={onStop}
               className="relative inline-flex size-32px shrink-0 items-center justify-center rounded-full bg-interactive-primary text-interactive-primary-foreground outline-none state-layer hover:state-hover focus-visible:focus-ring"
             >
-              <Square className="size-3 fill-current" />
+              <Square className="size-12px fill-current" />
             </button>
           ) : (
             <button
@@ -115,12 +115,12 @@ export function PromptInput({
               onClick={send}
               className="relative inline-flex size-32px shrink-0 items-center justify-center rounded-full bg-interactive-primary text-interactive-primary-foreground outline-none state-layer hover:state-hover focus-visible:focus-ring disabled:pointer-events-none disabled:bg-interactive-disabled disabled:text-text-disabled"
             >
-              <ArrowUp className="size-4" />
+              <ArrowUp className="size-16px" />
             </button>
           )}
         </div>
       </div>
-      {hint ? <p className="m-0 px-4px text-text-xxs leading-4 text-text-secondary">{hint}</p> : null}
+      {hint ? <p className="m-0px px-4px text-text-xxs leading-4 text-text-secondary">{hint}</p> : null}
     </div>
   )
 }

@@ -58,9 +58,9 @@ export function ToggleGroup(props: ToggleGroupProps) {
             disabled={disabled}
             onClick={() => toggle(item.value)}
             className={cn(
-              'relative inline-flex items-center justify-center gap-6px rounded-sm font-medium outline-none transition-colors focus-visible:focus-ring [&_svg]:size-4',
-              size === 'sm' ? 'px-8px text-text-xs leading-5' : 'px-10px text-sm leading-5',
-              iconOnly && 'aspect-square px-0',
+              'relative inline-flex items-center justify-center gap-6px rounded-sm font-medium outline-none transition-colors focus-visible:focus-ring [&_svg]:size-16px',
+              size === 'sm' ? 'px-8px text-text-xs leading-5' : 'px-10px text-body-default leading-5',
+              iconOnly && 'aspect-square px-0px',
               on ? 'bg-surface-highlight text-text-primary' : 'text-text-secondary state-layer hover:state-hover hover:text-text-primary',
               'disabled:pointer-events-none disabled:text-text-disabled',
             )}

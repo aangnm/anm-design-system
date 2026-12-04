@@ -8,7 +8,7 @@ const meta: Meta<typeof Progress> = {
   args: { value: 65 },
   decorators: [
     (Story) => (
-      <div className="w-[300px] bg-surface-page p-8">
+      <div className="w-[300px] bg-surface-page p-32px">
         <Story />
       </div>
     ),

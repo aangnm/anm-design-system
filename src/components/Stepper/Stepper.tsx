@@ -21,8 +21,8 @@ const stepperVariants = cva(
     variants: {
       size: {
         sm: 'h-control-sm w-[120px] rounded-sm text-text-xs leading-5',
-        md: 'h-control-md w-[140px] rounded-md text-sm',
-        lg: 'h-control-lg w-[160px] rounded-md text-base',
+        md: 'h-control-md w-[140px] rounded-md text-body-default',
+        lg: 'h-control-lg w-[160px] rounded-md text-body-large',
       },
       error: {
         // Error border wins over hover/focus borders; Focus + Error adds the ring.
@@ -68,7 +68,7 @@ export function Stepper({
 }: StepperProps) {
   const canDecrement = !disabled && value - step >= min
   const canIncrement = !disabled && value + step <= max
-  const iconSize = size === 'lg' ? 'size-4' : 'size-3.5'
+  const iconSize = size === 'lg' ? 'size-16px' : 'size-14px'
 
   return (
     // Joined without cn(): tailwind-merge reads text-text-xs as a colour and would

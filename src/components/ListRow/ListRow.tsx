@@ -42,18 +42,18 @@ export const ListRow = forwardRef<HTMLButtonElement, ListRowProps>(
       {...props}
     >
       {icon ? (
-        <span className="flex size-40px shrink-0 items-center justify-center rounded-md bg-surface-container-high text-icon-default [&>svg]:size-6">
+        <span className="flex size-40px shrink-0 items-center justify-center rounded-md bg-surface-container-high text-icon-default [&>svg]:size-24px">
           {icon}
         </span>
       ) : null}
-      <span className="flex min-w-0 flex-1 flex-col">
+      <span className="flex min-w-0px flex-1 flex-col">
         <span className={cn('truncate text-text-base font-medium leading-6', props.disabled ? 'text-text-disabled' : 'text-text-primary')}>{title}</span>
         {subtitle ? <span className="truncate text-text-sm leading-5 text-text-secondary">{subtitle}</span> : null}
       </span>
       {selected ? (
-        <Check className="size-6 shrink-0 text-interactive-primary" aria-hidden />
+        <Check className="size-24px shrink-0 text-interactive-primary" aria-hidden />
       ) : (
-        <ChevronRight className="size-6 shrink-0 text-icon-muted" aria-hidden />
+        <ChevronRight className="size-24px shrink-0 text-icon-muted" aria-hidden />
       )}
     </button>
   ),

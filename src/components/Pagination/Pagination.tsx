@@ -13,7 +13,7 @@ import { cn } from '@/lib/utils'
 // extends to 48 x 48 without changing the visual.
 
 const itemClass =
-  'relative inline-flex size-32px items-center pointer-coarse:after:absolute pointer-coarse:after:left-1/2 pointer-coarse:after:top-1/2 pointer-coarse:after:size-48px pointer-coarse:after:-translate-x-1/2 pointer-coarse:after:-translate-y-1/2  justify-center rounded-sm text-sm font-medium outline-none transition-colors ' +
+  'relative inline-flex size-32px items-center pointer-coarse:after:absolute pointer-coarse:after:left-1/2 pointer-coarse:after:top-1/2 pointer-coarse:after:size-48px pointer-coarse:after:-translate-x-1/2 pointer-coarse:after:-translate-y-1/2  justify-center rounded-sm text-title-small font-medium outline-none transition-colors ' +
   'focus-visible:focus-ring ' +
   'disabled:pointer-events-none disabled:text-text-disabled'
 
@@ -37,7 +37,7 @@ export function Pagination({ page, pageCount, onPageChange, className }: Paginat
         onClick={() => onPageChange?.(page - 1)}
         aria-label="Previous page"
       >
-        <ChevronLeft className="size-4" />
+        <ChevronLeft className="size-16px" />
       </button>
 
       {pages.map((p) => {
@@ -67,7 +67,7 @@ export function Pagination({ page, pageCount, onPageChange, className }: Paginat
         onClick={() => onPageChange?.(page + 1)}
         aria-label="Next page"
       >
-        <ChevronRight className="size-4" />
+        <ChevronRight className="size-16px" />
       </button>
     </nav>
   )

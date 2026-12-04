@@ -1,0 +1,78 @@
+{
+  "surface": {
+    "page": {"$type": "color", "$value": "{color.charcoal.900}", "$description": "The page background. Level 0 of the surface order: page, then container, then container-high.", "$extensions": {"com.figma": {"scopes": ["FRAME_FILL", "SHAPE_FILL"]}}},
+    "container-high": {"$type": "color", "$value": "{color.charcoal.750}", "$description": "One step above container: menus, popovers, tooltips, toast, selected or nested regions. Level 2 of the surface order.", "$extensions": {"com.figma": {"scopes": ["FRAME_FILL", "SHAPE_FILL"]}}},
+    "container": {"$type": "color", "$value": "{color.charcoal.800}", "$description": "The surface for anything that sits on the page: cards, panels, bars, inputs, sheets. Level 1 of the surface order: page, then container, then container-high.", "$extensions": {"com.figma": {"scopes": ["FRAME_FILL", "SHAPE_FILL"]}}},
+    "inverted": {"$type": "color", "$value": "{color.charcoal.0}", "$extensions": {"com.figma": {"scopes": ["FRAME_FILL", "SHAPE_FILL"]}}},
+    "scrim": {"$type": "color", "$value": "{color.charcoal.1000}", "$description": "Backdrop behind Modal and Drawer. Pure black in both themes; its strength comes from opacity/scrim, not from the colour.", "$extensions": {"com.figma": {"scopes": ["FRAME_FILL", "SHAPE_FILL"]}}},
+    "highlight": {"$type": "color", "$value": "{color.blue.950}", "$description": "Highlighted information: a row or tile that already holds a value. Aliases semantic/info-surface today; re-point it to re-theme every highlight at once.", "$extensions": {"com.figma": {"scopes": ["FRAME_FILL", "SHAPE_FILL"]}}}
+  },
+  "border": {
+    "default": {"$type": "color", "$value": "{color.charcoal.450}", "$extensions": {"com.figma": {"scopes": ["STROKE_COLOR"]}}},
+    "subtle": {"$type": "color", "$value": "{color.charcoal.750}", "$extensions": {"com.figma": {"scopes": ["STROKE_COLOR"]}}},
+    "emphasis": {"$type": "color", "$value": "{color.charcoal.400}", "$extensions": {"com.figma": {"scopes": ["STROKE_COLOR"]}}}
+  },
+  "text": {
+    "primary": {"$type": "color", "$value": "{color.primary.dark}", "$extensions": {"com.figma": {"scopes": ["TEXT_FILL"]}}},
+    "emphasis": {"$type": "color", "$value": "{color.charcoal.0}", "$extensions": {"com.figma": {"scopes": ["TEXT_FILL"]}}},
+    "secondary": {"$type": "color", "$value": "{color.charcoal.350}", "$extensions": {"com.figma": {"scopes": ["TEXT_FILL"]}}},
+    "disabled": {"$type": "color", "$value": "{color.charcoal.600}", "$extensions": {"com.figma": {"scopes": ["TEXT_FILL"]}}},
+    "inverse": {"$type": "color", "$value": "{color.charcoal.1000}", "$extensions": {"com.figma": {"scopes": ["TEXT_FILL"]}}},
+    "info": {"$type": "color", "$value": "{color.blue.400}", "$extensions": {"com.figma": {"scopes": ["TEXT_FILL"]}}},
+    "success": {"$type": "color", "$value": "{color.green.400}", "$extensions": {"com.figma": {"scopes": ["TEXT_FILL"]}}},
+    "warning": {"$type": "color", "$value": "{color.orange.400}", "$extensions": {"com.figma": {"scopes": ["TEXT_FILL"]}}},
+    "error": {"$type": "color", "$value": "{color.red.400}", "$extensions": {"com.figma": {"scopes": ["TEXT_FILL"]}}}
+  },
+  "interactive": {
+    "default": {"$type": "color", "$value": "{color.charcoal.750}", "$extensions": {"com.figma": {"scopes": ["FRAME_FILL", "SHAPE_FILL"]}}},
+    "disabled": {"$type": "color", "$value": "{color.charcoal.800}", "$extensions": {"com.figma": {"scopes": ["FRAME_FILL", "SHAPE_FILL"]}}},
+    "primary": {"$type": "color", "$value": "{color.primary.dark}", "$extensions": {"com.figma": {"scopes": ["FRAME_FILL", "SHAPE_FILL"]}}},
+    "primary-foreground": {"$type": "color", "$value": "{color.charcoal.900}", "$extensions": {"com.figma": {"scopes": ["TEXT_FILL"]}}}
+  },
+  "focus": {
+    "ring": {"$type": "color", "$value": "{color.blue.400}", "$extensions": {"com.figma": {"scopes": ["STROKE_COLOR"]}}}
+  },
+  "brand": {
+    "accent": {"$type": "color", "$value": "{color.brand.amber}", "$extensions": {"com.figma": {"scopes": ["FRAME_FILL", "SHAPE_FILL"]}}},
+    "accent-foreground": {"$type": "color", "$value": "{color.brand.ink}", "$extensions": {"com.figma": {"scopes": ["TEXT_FILL"]}}},
+    "logo": {"$type": "color", "$value": "{color.brand.bone}", "$description": "The anm mark and wordmark on the current surface: white on dark, Deep Space on light. Use it for logos placed in product UI.", "$extensions": {"com.figma": {"scopes": ["FRAME_FILL", "SHAPE_FILL"]}}}
+  },
+  "semantic": {
+    "success": {"$type": "color", "$value": "{color.green.700}", "$extensions": {"com.figma": {"scopes": ["FRAME_FILL", "SHAPE_FILL", "STROKE_COLOR"]}}},
+    "success-foreground": {"$type": "color", "$value": "{color.green.100}", "$extensions": {"com.figma": {"scopes": ["TEXT_FILL"]}}},
+    "success-surface": {"$type": "color", "$value": "{color.green.900}", "$extensions": {"com.figma": {"scopes": ["FRAME_FILL", "SHAPE_FILL"]}}},
+    "warning": {"$type": "color", "$value": "{color.orange.600}", "$extensions": {"com.figma": {"scopes": ["FRAME_FILL", "SHAPE_FILL", "STROKE_COLOR"]}}},
+    "warning-foreground": {"$type": "color", "$value": "{color.orange.100}", "$extensions": {"com.figma": {"scopes": ["TEXT_FILL"]}}},
+    "warning-surface": {"$type": "color", "$value": "{color.orange.900}", "$extensions": {"com.figma": {"scopes": ["FRAME_FILL", "SHAPE_FILL"]}}},
+    "error": {"$type": "color", "$value": "{color.red.600}", "$extensions": {"com.figma": {"scopes": ["FRAME_FILL", "SHAPE_FILL", "STROKE_COLOR"]}}},
+    "error-foreground": {"$type": "color", "$value": "{color.red.100}", "$extensions": {"com.figma": {"scopes": ["TEXT_FILL"]}}},
+    "error-surface": {"$type": "color", "$value": "{color.red.900}", "$extensions": {"com.figma": {"scopes": ["FRAME_FILL", "SHAPE_FILL"]}}},
+    "info": {"$type": "color", "$value": "{color.blue.600}", "$extensions": {"com.figma": {"scopes": ["FRAME_FILL", "SHAPE_FILL", "STROKE_COLOR"]}}},
+    "info-foreground": {"$type": "color", "$value": "{color.blue.100}", "$extensions": {"com.figma": {"scopes": ["TEXT_FILL"]}}},
+    "info-surface": {"$type": "color", "$value": "{color.blue.900}", "$extensions": {"com.figma": {"scopes": ["FRAME_FILL", "SHAPE_FILL"]}}}
+  },
+  "data": {
+    "low": {"$type": "color", "$value": "{color.data.low-dark}", "$extensions": {"com.figma": {"scopes": ["SHAPE_FILL", "TEXT_FILL"]}}},
+    "mid": {"$type": "color", "$value": "{color.data.mid-dark}", "$extensions": {"com.figma": {"scopes": ["SHAPE_FILL", "TEXT_FILL"]}}},
+    "high": {"$type": "color", "$value": "{color.data.high-dark}", "$extensions": {"com.figma": {"scopes": ["SHAPE_FILL", "TEXT_FILL"]}}}
+  },
+  "icon": {
+    "default": {"$type": "color", "$value": "{color.primary.dark}", "$extensions": {"com.figma": {"scopes": ["FRAME_FILL", "SHAPE_FILL", "STROKE_COLOR"]}}},
+    "muted": {"$type": "color", "$value": "{color.charcoal.400}", "$extensions": {"com.figma": {"scopes": ["FRAME_FILL", "SHAPE_FILL", "STROKE_COLOR"]}}},
+    "inverse": {"$type": "color", "$value": "{color.charcoal.900}", "$extensions": {"com.figma": {"scopes": ["FRAME_FILL", "SHAPE_FILL", "STROKE_COLOR"]}}}
+  },
+  "chart": {
+    "series-1": {"$type": "color", "$value": "{color.chart.1-dark}", "$extensions": {"com.figma": {"scopes": ["FRAME_FILL", "SHAPE_FILL", "STROKE_COLOR"]}}},
+    "series-2": {"$type": "color", "$value": "{color.chart.2-dark}", "$extensions": {"com.figma": {"scopes": ["FRAME_FILL", "SHAPE_FILL", "STROKE_COLOR"]}}},
+    "series-3": {"$type": "color", "$value": "{color.chart.3-dark}", "$extensions": {"com.figma": {"scopes": ["FRAME_FILL", "SHAPE_FILL", "STROKE_COLOR"]}}},
+    "series-4": {"$type": "color", "$value": "{color.chart.4-dark}", "$extensions": {"com.figma": {"scopes": ["FRAME_FILL", "SHAPE_FILL", "STROKE_COLOR"]}}},
+    "series-5": {"$type": "color", "$value": "{color.chart.5-dark}", "$extensions": {"com.figma": {"scopes": ["FRAME_FILL", "SHAPE_FILL", "STROKE_COLOR"]}}},
+    "series-6": {"$type": "color", "$value": "{color.chart.6-dark}", "$extensions": {"com.figma": {"scopes": ["FRAME_FILL", "SHAPE_FILL", "STROKE_COLOR"]}}},
+    "series-7": {"$type": "color", "$value": "{color.chart.7-dark}", "$extensions": {"com.figma": {"scopes": ["FRAME_FILL", "SHAPE_FILL", "STROKE_COLOR"]}}},
+    "series-8": {"$type": "color", "$value": "{color.chart.8-dark}", "$extensions": {"com.figma": {"scopes": ["FRAME_FILL", "SHAPE_FILL", "STROKE_COLOR"]}}}
+  },
+  "shadow": {
+    "key": {"$type": "color", "$value": {"colorSpace": "srgb", "components": [0, 0, 0], "alpha": 0.6, "hex": "#000000"}, "$description": "The main, directional shadow layer of every elevation style. 60% black in dark (a 10% shadow is invisible on #131313), 10% in light and high contrast.", "$extensions": {"com.figma": {"scopes": ["EFFECT_COLOR"]}}},
+    "ambient": {"$type": "color", "$value": {"colorSpace": "srgb", "components": [0, 0, 0], "alpha": 0.4, "hex": "#000000"}, "$description": "The soft second shadow layer of every elevation style. 40% black in dark, 6% in light and high contrast.", "$extensions": {"com.figma": {"scopes": ["EFFECT_COLOR"]}}}
+  }
+}

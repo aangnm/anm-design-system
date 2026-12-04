@@ -17,7 +17,7 @@ export const Playground: Story = {
 
 export const Grid: Story = {
   render: () => (
-    <div className="grid grid-cols-3 gap-24px bg-surface-page p-8">
+    <div className="grid grid-cols-3 gap-24px bg-surface-page p-32px">
       {(['sm', 'md', 'lg'] as const).map((size) =>
         (['none', 'online', 'offline'] as const).map((status) => (
           <Avatar key={`${size}-${status}`} initials="IK" size={size} status={status} />

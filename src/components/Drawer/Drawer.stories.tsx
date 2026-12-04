@@ -18,7 +18,7 @@ const meta: Meta<typeof Drawer> = {
   },
   decorators: [
     (Story) => (
-      <div className="bg-surface-page p-8">
+      <div className="bg-surface-page p-32px">
         <Story />
       </div>
     ),
@@ -37,7 +37,7 @@ export const OverScrim: Story = {
     return (
       <div className="relative h-[640px] overflow-hidden bg-surface-page [transform:translateZ(0)]">
         <div className="p-24px">
-          <button type="button" className="text-sm text-text-primary underline" onClick={() => setOpen(true)}>
+          <button type="button" className="text-body-default text-text-primary underline" onClick={() => setOpen(true)}>
             Open drawer
           </button>
         </div>

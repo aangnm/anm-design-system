@@ -1,0 +1,5 @@
+{
+  "icon": {
+    "stroke-width": {"$type": "number", "$value": 2, "$description": "Icon stroke width. Set the Icon collection mode on an icon instance to its size (24, 20, 16, 12) and the stroke scales the way lucide-react does: 2px x size / 24.", "$extensions": {"com.figma": {"scopes": ["STROKE_FLOAT"]}}}
+  }
+}

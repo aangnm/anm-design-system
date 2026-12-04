@@ -1,0 +1,19 @@
+{
+  "opacity": {
+    "loading": {"$type": "number", "$value": 0.7, "$description": "Label opacity while a control is in its Loading state. Used by Button (State=Loading).", "$extensions": {"com.figma": {"scopes": ["OPACITY"]}}},
+    "chart-fill": {"$type": "number", "$value": 0.18, "$description": "Area fill under a chart line, so the series colour stays readable behind it. Used by Area Chart.", "$extensions": {"com.figma": {"scopes": ["OPACITY"]}}},
+    "scrim": {"$type": "number", "$value": 0.6, "$description": "Backdrop behind Modal, Drawer, Bottom Sheet and Command Menu.", "$extensions": {"com.figma": {"scopes": ["OPACITY"]}}},
+    "state-hover": {"$type": "number", "$value": 0.08, "$description": "Hover state layer: the label colour at 8% over the fill.", "$extensions": {"com.figma": {"scopes": ["OPACITY"]}}},
+    "state-pressed": {"$type": "number", "$value": 0.12, "$description": "Pressed state layer: the label colour at 12% over the fill. Code only — there is no Pressed variant.", "$extensions": {"com.figma": {"scopes": ["OPACITY"]}}}
+  },
+  "z-index": {
+    "base": {"$type": "number", "$value": 0, "$description": "Default in-flow content."},
+    "sticky": {"$type": "number", "$value": 100, "$description": "Pinned chrome: Navbar, Topbar, Sidebar."},
+    "dropdown": {"$type": "number", "$value": 200, "$description": "Menu, Dropdown Menu, Select list."},
+    "scrim": {"$type": "number", "$value": 300, "$description": "The backdrop itself — above the page, below the surface it dims."},
+    "modal": {"$type": "number", "$value": 400, "$description": "Modal and Drawer surfaces."},
+    "popover": {"$type": "number", "$value": 500, "$description": "Popover — may open from inside a modal."},
+    "toast": {"$type": "number", "$value": 600, "$description": "Toast — must clear modals."},
+    "tooltip": {"$type": "number", "$value": 700, "$description": "Tooltip — always the topmost layer."}
+  }
+}

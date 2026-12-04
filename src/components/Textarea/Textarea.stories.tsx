@@ -8,7 +8,7 @@ const meta: Meta<typeof Textarea> = {
   args: { placeholder: 'Write a note…' },
   decorators: [
     (Story) => (
-      <div className="w-[280px] bg-surface-page p-8">
+      <div className="w-[280px] bg-surface-page p-32px">
         <Story />
       </div>
     ),
@@ -33,7 +33,7 @@ const states = [
 export const States: Story = {
   decorators: [],
   render: () => (
-    <div className="flex flex-wrap gap-16px bg-surface-page p-8">
+    <div className="flex flex-wrap gap-16px bg-surface-page p-32px">
       {states.map((s) => (
         <div key={s.label} className="flex w-[280px] flex-col gap-4px">
           <span className="text-text-caption leading-4 text-text-secondary">{s.label}</span>

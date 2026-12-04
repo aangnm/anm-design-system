@@ -29,7 +29,7 @@ export interface InputGroupProps extends Omit<InputHTMLAttributes<HTMLInputEleme
   className?: string
 }
 
-const heights = { sm: 'h-control-sm rounded-sm text-text-xs', md: 'h-control-md rounded-md text-sm', lg: 'h-control-lg rounded-md text-base' }
+const heights = { sm: 'h-control-sm rounded-sm text-text-xs', md: 'h-control-md rounded-md text-body-default', lg: 'h-control-lg rounded-md text-body-large' }
 const pad = { sm: 'px-10px', md: 'px-12px', lg: 'px-16px' }
 
 export const InputGroup = forwardRef<HTMLInputElement, InputGroupProps>(
@@ -44,13 +44,13 @@ export const InputGroup = forwardRef<HTMLInputElement, InputGroupProps>(
       )}
     >
       {prefix ? <span className={cn('flex shrink-0 items-center border-r border-border-subtle bg-surface-container-high text-text-secondary', pad[size])}>{prefix}</span> : null}
-      <span className={cn('flex min-w-0 flex-1 items-center gap-8px', pad[size], trailing && 'pr-6px')}>
-        {leadingIcon ? <span className="shrink-0 text-icon-muted [&>svg]:size-4" aria-hidden>{leadingIcon}</span> : null}
+      <span className={cn('flex min-w-0px flex-1 items-center gap-8px', pad[size], trailing && 'pr-6px')}>
+        {leadingIcon ? <span className="shrink-0 text-icon-muted [&>svg]:size-16px" aria-hidden>{leadingIcon}</span> : null}
         <input
           ref={ref}
           disabled={disabled}
           aria-invalid={error || undefined}
-          className="h-full min-w-0 flex-1 bg-transparent outline-none placeholder:text-text-secondary disabled:cursor-not-allowed"
+          className="h-full min-w-0px flex-1 bg-transparent outline-none placeholder:text-text-secondary disabled:cursor-not-allowed"
           {...props}
         />
         {trailing ? <span className="flex shrink-0 items-center gap-4px">{trailing}</span> : null}

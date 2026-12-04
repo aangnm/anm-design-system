@@ -41,7 +41,7 @@ import { WithSidebar } from './shell'
 // the v1.0–v1.2 analytics set, and an AI workspace that pairs a conversation
 // with the report the agent is drafting. They are the reference for "how the
 // pieces fit", for people and for agents: copy a block, then change the data.
-// Story-only; not exported from the package. `-m-8` cancels the global story
+// Story-only; not exported from the package. `-m-32px` cancels the global story
 // padding so each block renders full-bleed like its Figma frame.
 
 const meta: Meta = {
@@ -58,12 +58,12 @@ const mobile = { globals: { viewport: { value: 'mobile2', isRotated: false } } }
 
 function LoginBlock() {
   return (
-    <div className="-m-8 flex min-h-[760px] items-center justify-center bg-surface-page p-16px">
+    <div className="-m-32px flex min-h-[760px] items-center justify-center bg-surface-page p-16px">
       <div className="flex w-full max-w-[400px] flex-col gap-24px rounded-lg border border-border-subtle bg-surface-container p-container-md">
         <div className="flex flex-col gap-8px">
-          <span aria-hidden className="flex size-32px items-center justify-center rounded-md bg-interactive-primary text-sm font-semibold text-interactive-primary-foreground">W</span>
-          <h1 className="m-0 text-title-large text-text-primary">Sign in to Workspace</h1>
-          <p className="m-0 text-sm leading-5 text-text-secondary">Use your work email. New here? Ask your administrator for an invite.</p>
+          <span aria-hidden className="flex size-32px items-center justify-center rounded-md bg-interactive-primary text-title-small font-semibold text-interactive-primary-foreground">W</span>
+          <h1 className="m-0px text-title-large text-text-primary">Sign in to Workspace</h1>
+          <p className="m-0px text-body-default leading-5 text-text-secondary">Use your work email. New here? Ask your administrator for an invite.</p>
         </div>
         <form className="flex flex-col gap-16px" onSubmit={(e) => e.preventDefault()}>
           <FormField label="Work email" type="email" autoComplete="email" placeholder="laura.romero@example.com" required />
@@ -80,7 +80,7 @@ function LoginBlock() {
           <Divider className="flex-1" />
         </div>
         <Button variant="secondary" size="lg" className="w-full" leadingIcon={<KeyRound />}>Continue with SSO</Button>
-        <p className="m-0 text-center text-text-xs leading-5 text-text-secondary">
+        <p className="m-0px text-center text-text-xs leading-5 text-text-secondary">
           By signing in you agree to the <Link href="#terms">Terms</Link> and <Link href="#privacy">Privacy Policy</Link>.
         </p>
       </div>
@@ -224,7 +224,7 @@ function WorkspaceBlock() {
         panelLabels={['Conversation', 'Report draft']}
       >
         <div className="flex h-full flex-col">
-          <ScrollArea aria-label="Conversation" className="min-h-0 flex-1" style={{ height: '100%' }}>
+          <ScrollArea aria-label="Conversation" className="min-h-0px flex-1" style={{ height: '100%' }}>
             <div className="p-container-sm">
               <ChatThread aria-label="Conversation with the assistant">
                 <ChatMessage
@@ -349,7 +349,7 @@ function WorkspaceBlock() {
           <article className="flex flex-col gap-16px p-container-sm">
             <div className="flex items-center justify-between gap-12px">
               <div className="flex flex-col">
-                <h2 className="m-0 text-title-default text-text-primary">May review</h2>
+                <h2 className="m-0px text-title-default text-text-primary">May review</h2>
                 <span className="text-text-xs text-text-secondary">Draft · updated 2:16 PM</span>
               </div>
               <Tag color="warning">Draft</Tag>
@@ -366,7 +366,7 @@ function WorkspaceBlock() {
                 { label: 'Subscriptions', series: 2, data: [41, 44, 46, 49, 53, 64] },
               ]}
             />
-            <p className="m-0 text-sm leading-6 text-text-primary">
+            <p className="m-0px text-body-default leading-6 text-text-primary">
               Revenue reached $128,450, up 12.5%. The jump in Subscriptions came from three accounts moving to annual plans; treat it as a one-off when planning June.
             </p>
             <Button variant="secondary" className="w-fit">Open in Reports</Button>

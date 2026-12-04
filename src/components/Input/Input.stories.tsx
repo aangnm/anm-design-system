@@ -37,7 +37,7 @@ const states = [
 /** Mirrors the Figma grid: Size rows x State columns. */
 export const SizeByState: Story = {
   render: () => (
-    <div className="flex flex-col gap-24px bg-surface-page p-8">
+    <div className="flex flex-col gap-24px bg-surface-page p-32px">
       {sizes.map((size) => (
         <div key={size} className="flex flex-col gap-8px">
           <span className="text-text-caption leading-4 text-text-secondary">Size {size.toUpperCase()}</span>
@@ -57,7 +57,7 @@ export const SizeByState: Story = {
 
 export const WithLeadingIcon: Story = {
   render: () => (
-    <div className="flex w-[300px] flex-col gap-16px bg-surface-page p-8">
+    <div className="flex w-[300px] flex-col gap-16px bg-surface-page p-32px">
       {sizes.map((size) => (
         <Input key={size} size={size} placeholder="Placeholder" leadingIcon={<Search />} />
       ))}

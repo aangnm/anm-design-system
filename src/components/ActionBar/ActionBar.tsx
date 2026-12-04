@@ -10,7 +10,7 @@ import { cn } from '@/lib/utils'
 // action in the thumb zone while the content scrolls; one Primary per view
 // still holds, so the second action is a Secondary, never a second Primary.
 // The summary carries the running tally so the user knows what they confirm.
-// Position it yourself (e.g. `sticky bottom-0`).
+// Position it yourself (e.g. `sticky bottom-0px`).
 
 export interface ActionBarProps extends HTMLAttributes<HTMLDivElement> {
   /** Figma's "Summary" + "Show summary". */

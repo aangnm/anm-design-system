@@ -6,7 +6,7 @@ const meta: Meta<typeof Counter> = {
   title: 'Core/Counter',
   component: Counter,
   tags: ['autodocs'],
-  decorators: [(Story) => <div className="w-[358px] bg-surface-page p-8"><Story /></div>],
+  decorators: [(Story) => <div className="w-[358px] bg-surface-page p-32px"><Story /></div>],
 }
 export default meta
 type Story = StoryObj<typeof Counter>

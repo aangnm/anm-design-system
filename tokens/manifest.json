@@ -1,0 +1,119 @@
+{
+  "$description": "The token source of truth. Each collection is a Figma variable collection; each mode maps to the file holding its values. Edit the files, then run npm run tokens (format, validate, transform). Push to Figma with npm run tokens:figma.",
+  "collections": [
+    {
+      "name": "Primitives",
+      "hidden": true,
+      "modes": [
+        {
+          "name": "Mode 1",
+          "file": "primitives/color.tokens.json"
+        }
+      ]
+    },
+    {
+      "name": "Themes",
+      "modes": [
+        {
+          "name": "Dark Mode",
+          "file": "themes/dark.tokens.json"
+        },
+        {
+          "name": "Light Mode",
+          "file": "themes/light.tokens.json"
+        },
+        {
+          "name": "Light · High contrast",
+          "file": "themes/high-contrast.tokens.json"
+        }
+      ]
+    },
+    {
+      "name": "Dimension",
+      "modes": [
+        {
+          "name": "Value",
+          "file": "dimension/default.tokens.json"
+        },
+        {
+          "name": "High contrast",
+          "file": "dimension/high-contrast.tokens.json"
+        }
+      ]
+    },
+    {
+      "name": "Typography",
+      "modes": [
+        {
+          "name": "Default",
+          "file": "typography.tokens.json"
+        }
+      ]
+    },
+    {
+      "name": "Layout",
+      "modes": [
+        {
+          "name": "Value",
+          "file": "layout.tokens.json"
+        }
+      ]
+    },
+    {
+      "name": "Motion",
+      "modes": [
+        {
+          "name": "Value",
+          "file": "motion.tokens.json"
+        }
+      ]
+    },
+    {
+      "name": "Effects",
+      "modes": [
+        {
+          "name": "Value",
+          "file": "effects.tokens.json"
+        }
+      ]
+    },
+    {
+      "name": "Icon",
+      "modes": [
+        {
+          "name": "24",
+          "file": "icon/24.tokens.json"
+        },
+        {
+          "name": "20",
+          "file": "icon/20.tokens.json"
+        },
+        {
+          "name": "16",
+          "file": "icon/16.tokens.json"
+        },
+        {
+          "name": "12",
+          "file": "icon/12.tokens.json"
+        }
+      ]
+    },
+    {
+      "name": "Density",
+      "modes": [
+        {
+          "name": "Comfortable",
+          "file": "density/comfortable.tokens.json"
+        },
+        {
+          "name": "Compact",
+          "file": "density/compact.tokens.json"
+        }
+      ]
+    }
+  ],
+  "styles": {
+    "typography": "styles/typography.tokens.json",
+    "elevation": "styles/elevation.tokens.json"
+  }
+}

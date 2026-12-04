@@ -1,7 +1,7 @@
 /**
  * GENERATED FILE — do not edit by hand.
- * Source: tokens/figma-export.json (exported 2026-11-16T22:00:00.000Z)
- * Regenerate: node scripts/transform-tokens.mjs
+ * Source: tokens/ (W3C DTCG, see tokens/manifest.json)
+ * Regenerate: npm run tokens
  */
 
 :root {
@@ -9,6 +9,8 @@
   --surface-container-high: #262626;
   --surface-container: #1c1c1c;
   --surface-inverted: #ffffff;
+  --surface-scrim: #000000;
+  --surface-highlight: #0a2557;
   --border-default: #737373;
   --border-subtle: #262626;
   --border-emphasis: #8c8c8c;
@@ -23,11 +25,12 @@
   --text-error: #e77975;
   --interactive-default: #262626;
   --interactive-disabled: #1c1c1c;
+  --interactive-primary: #e4e0da;
+  --interactive-primary-foreground: #131313;
   --focus-ring: #70a3f3;
   --brand-accent: #f5b935;
   --brand-accent-foreground: #0e0f11;
-  --interactive-primary: #e4e0da;
-  --interactive-primary-foreground: #131313;
+  --brand-logo: #f1ece3;
   --semantic-success: #3c7e44;
   --semantic-success-foreground: #e2fbe8;
   --semantic-success-surface: #285231;
@@ -54,19 +57,16 @@
   --chart-series-6: #008300;
   --chart-series-7: #9085e9;
   --chart-series-8: #e66767;
-  --brand-logo: #f1ece3;
-  --surface-scrim: #000000;
-  --surface-highlight: #0a2557;
   --shadow-key: #00000099;
   --shadow-ambient: #00000066;
 
   --border-width-sm: 1px;
   --border-width-md: 2px;
   --border-width-lg: 4px;
-  --hit-floor: 24px;
-  --hit-touch: 48px;
   --border-width-focus: 2px;
   --border-width-status: 0px;
+  --hit-floor: 24px;
+  --hit-touch: 48px;
   --focus-offset: 2px;
   --duration-fast: 120ms;
   --duration-base: 200ms;
@@ -82,6 +82,8 @@
   --opacity-loading: 0.7;
   --opacity-chart-fill: 0.18;
   --opacity-scrim: 0.6;
+  --opacity-state-hover: 0.08;
+  --opacity-state-pressed: 0.12;
   --z-index-base: 0;
   --z-index-sticky: 100;
   --z-index-dropdown: 200;
@@ -90,8 +92,6 @@
   --z-index-popover: 500;
   --z-index-toast: 600;
   --z-index-tooltip: 700;
-  --opacity-state-hover: 0.08;
-  --opacity-state-pressed: 0.12;
   --icon-stroke-width-24: 2;
   --icon-stroke-width-20: 1.67;
   --icon-stroke-width-16: 1.33;
@@ -113,6 +113,10 @@
   --font-size-text-lg: 18px;
   --font-size-text-xl: 20px;
   --font-size-text-2xl: 24px;
+  --font-size-caption: 12px;
+  --font-size-text-3xl: 30px;
+  --font-size-text-4xl: 36px;
+  --font-size-text-5xl: 48px;
   --font-weight-extralight: 200;
   --font-weight-light: 300;
   --font-weight-normal: 400;
@@ -128,10 +132,6 @@
   --font-line-height-lg: 28px;
   --font-line-height-xl: 28px;
   --font-line-height-2xl: 32px;
-  --font-size-caption: 12px;
-  --font-size-text-3xl: 30px;
-  --font-size-text-4xl: 36px;
-  --font-size-text-5xl: 48px;
   --font-line-height-3xl: 36px;
   --font-line-height-4xl: 40px;
   --font-line-height-5xl: 52px;
@@ -151,6 +151,8 @@
   --surface-container-high: #f5f5f5;
   --surface-container: #ffffff;
   --surface-inverted: #131313;
+  --surface-scrim: #000000;
+  --surface-highlight: #dee9fc;
   --border-default: #8c8c8c;
   --border-subtle: #e0e0e0;
   --border-emphasis: #737373;
@@ -165,11 +167,12 @@
   --text-error: #8c2822;
   --interactive-default: #e0e0e0;
   --interactive-disabled: #f5f5f5;
+  --interactive-primary: #31302d;
+  --interactive-primary-foreground: #ffffff;
   --focus-ring: #3662e3;
   --brand-accent: #f5b935;
   --brand-accent-foreground: #0e0f11;
-  --interactive-primary: #31302d;
-  --interactive-primary-foreground: #ffffff;
+  --brand-logo: #0e0f11;
   --semantic-success: #3c7e44;
   --semantic-success-foreground: #285231;
   --semantic-success-surface: #e2fbe8;
@@ -196,9 +199,6 @@
   --chart-series-6: #008300;
   --chart-series-7: #4a3aa7;
   --chart-series-8: #e34948;
-  --brand-logo: #0e0f11;
-  --surface-scrim: #000000;
-  --surface-highlight: #dee9fc;
   --shadow-key: #0000001a;
   --shadow-ambient: #0000000f;
 }
@@ -208,6 +208,8 @@
   --surface-container-high: #ededed;
   --surface-container: #ffffff;
   --surface-inverted: #000000;
+  --surface-scrim: #000000;
+  --surface-highlight: #f0f6fe;
   --border-default: #4d4d4d;
   --border-subtle: #575757;
   --border-emphasis: #000000;
@@ -222,11 +224,12 @@
   --text-error: #752522;
   --interactive-default: #f0f0f0;
   --interactive-disabled: #ededed;
+  --interactive-primary: #000000;
+  --interactive-primary-foreground: #ffffff;
   --focus-ring: #0033cc;
   --brand-accent: #f5b935;
   --brand-accent-foreground: #000000;
-  --interactive-primary: #000000;
-  --interactive-primary-foreground: #ffffff;
+  --brand-logo: #000000;
   --semantic-success: #306339;
   --semantic-success-foreground: #052a12;
   --semantic-success-surface: #ebfcee;
@@ -253,9 +256,6 @@
   --chart-series-6: #008300;
   --chart-series-7: #4a3aa7;
   --chart-series-8: #e34948;
-  --brand-logo: #000000;
-  --surface-scrim: #000000;
-  --surface-highlight: #f0f6fe;
   --shadow-key: #0000001a;
   --shadow-ambient: #0000000f;
   --border-width-sm: 2px;

@@ -66,10 +66,10 @@ export function Card({
 
 /** Title Small/Semibold — the card's heading. */
 export function CardTitle({ className, ...props }: HTMLAttributes<HTMLParagraphElement>) {
-  return <p className={cn('w-full text-sm font-semibold text-text-primary', className)} {...props} />
+  return <p className={cn('w-full text-title-small font-semibold text-text-primary', className)} {...props} />
 }
 
 /** Body Default/Regular — supporting copy under the title. */
 export function CardDescription({ className, ...props }: HTMLAttributes<HTMLParagraphElement>) {
-  return <p className={cn('w-full text-sm text-text-secondary', className)} {...props} />
+  return <p className={cn('w-full text-body-default text-text-secondary', className)} {...props} />
 }

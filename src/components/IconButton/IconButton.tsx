@@ -27,9 +27,9 @@ const iconButtonVariants = cva(
         ghost: 'bg-transparent text-text-primary',
       },
       size: {
-        sm: 'size-control-sm [&>svg]:size-4',
-        md: 'size-control-md [&>svg]:size-4',
-        lg: 'size-control-lg [&>svg]:size-5',
+        sm: 'size-control-sm [&>svg]:size-16px',
+        md: 'size-control-md [&>svg]:size-16px',
+        lg: 'size-control-lg [&>svg]:size-20px',
       },
     },
     defaultVariants: {

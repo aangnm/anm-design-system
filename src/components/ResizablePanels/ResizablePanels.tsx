@@ -134,7 +134,7 @@ export function ResizablePanels({
     return (
       <div ref={groupRef} className={cn('flex w-full flex-col overflow-hidden', className, 'h-auto!')} {...props}>
         {panels.map((panel, i) => (
-          <div key={i} className={cn('relative min-w-0', i > 0 && 'border-t border-border-subtle')}>
+          <div key={i} className={cn('relative min-w-0px', i > 0 && 'border-t border-border-subtle')}>
             {panel}
           </div>
         ))}
@@ -150,7 +150,7 @@ export function ResizablePanels({
     >
       {panels.map((panel, i) => (
         <Fragment key={i}>
-          <div id={`${id}-${i}`} className="relative min-h-0 min-w-0 overflow-auto" style={{ flexBasis: 0, flexGrow: sizes[i] }}>
+          <div id={`${id}-${i}`} className="relative min-h-0px min-w-0px overflow-auto" style={{ flexBasis: 0, flexGrow: sizes[i] }}>
             {panel}
           </div>
           {i < n - 1 ? (
@@ -171,8 +171,8 @@ export function ResizablePanels({
                 'group relative z-[1] flex shrink-0 touch-none items-center justify-center bg-border-subtle outline-none transition-colors hover:bg-border-emphasis focus-visible:focus-ring data-[dragging]:bg-border-emphasis',
                 'after:absolute after:content-[""]',
                 horizontal
-                  ? 'w-px cursor-col-resize after:inset-y-0 after:-inset-x-[8px] pointer-coarse:after:-inset-x-[12px]'
-                  : 'h-px cursor-row-resize after:inset-x-0 after:-inset-y-[8px] pointer-coarse:after:-inset-y-[12px]',
+                  ? 'w-px cursor-col-resize after:inset-y-0px after:-inset-x-[8px] pointer-coarse:after:-inset-x-[12px]'
+                  : 'h-px cursor-row-resize after:inset-x-0px after:-inset-y-[8px] pointer-coarse:after:-inset-y-[12px]',
               )}
             >
               {withHandle ? (
@@ -183,7 +183,7 @@ export function ResizablePanels({
                     horizontal ? 'h-24px w-12px' : 'h-12px w-24px',
                   )}
                 >
-                  <GripVertical className={cn('size-3', !horizontal && 'rotate-90')} />
+                  <GripVertical className={cn('size-12px', !horizontal && 'rotate-90')} />
                 </span>
               ) : null}
             </div>

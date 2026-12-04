@@ -44,9 +44,9 @@ export function Toast({ color = 'success', title, description, onDismiss, classN
       )}
       {...props}
     >
-      <Icon className={cn('size-5 shrink-0', iconColors[color])} aria-hidden />
+      <Icon className={cn('size-20px shrink-0', iconColors[color])} aria-hidden />
       <div className="flex min-w-px flex-1 flex-col gap-2px">
-        <p className="text-sm font-medium leading-5 text-text-primary">{title}</p>
+        <p className="text-title-small font-medium leading-5 text-text-primary">{title}</p>
         <p className="text-text-xs leading-5 text-text-secondary">{description}</p>
       </div>
       {onDismiss ? (
@@ -56,7 +56,7 @@ export function Toast({ color = 'success', title, description, onDismiss, classN
           className="relative shrink-0 rounded-xs text-icon-muted outline-none transition-colors after:absolute after:left-1/2 after:top-1/2 after:size-24px after:-translate-x-1/2 after:-translate-y-1/2 hover:text-text-primary focus-visible:focus-ring"
           aria-label="Close"
         >
-          <X className="size-4" />
+          <X className="size-16px" />
         </button>
       ) : null}
     </div>

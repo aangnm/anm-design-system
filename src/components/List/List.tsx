@@ -49,8 +49,8 @@ export function List({
       <div className={cn(container, statePad, className)} aria-busy="true" {...props}>
         {Array.from({ length: loadingRows }).map((_, i) => (
           <div key={i} className="flex w-full items-center gap-12px p-16px">
-            <div className="size-5 shrink-0 rounded-full bg-border-subtle" />
-            <div className="flex min-w-0 flex-1 flex-col gap-6px">
+            <div className="size-20px shrink-0 rounded-full bg-border-subtle" />
+            <div className="flex min-w-0px flex-1 flex-col gap-6px">
               <div className="h-12px w-[70px] rounded-sm bg-border-subtle" />
               <div className="h-[10px] w-[110px] rounded-sm bg-border-subtle" />
             </div>
@@ -85,10 +85,10 @@ export function List({
             className={cn(rowLayout, 'text-left', interactive && 'state-layer hover:state-hover active:state-pressed')}
           >
             <span className="shrink-0 text-icon-muted" aria-hidden>
-              {item.icon ?? <Circle className="size-5" />}
+              {item.icon ?? <Circle className="size-20px" />}
             </span>
-            <span className="flex min-w-0 flex-1 flex-col gap-2px">
-              <span className="truncate text-sm font-medium text-text-primary">{item.title}</span>
+            <span className="flex min-w-0px flex-1 flex-col gap-2px">
+              <span className="truncate text-title-small font-medium text-text-primary">{item.title}</span>
               {item.subtitle != null && (
                 <span className="truncate text-text-xs leading-5 text-text-secondary">{item.subtitle}</span>
               )}
@@ -96,7 +96,7 @@ export function List({
             {item.value != null && (
               <span className="shrink-0 text-text-xs font-medium leading-5 text-text-secondary">{item.value}</span>
             )}
-            <ChevronRight className="size-4 shrink-0 text-icon-muted" aria-hidden />
+            <ChevronRight className="size-16px shrink-0 text-icon-muted" aria-hidden />
           </Row>
         )
       })}

@@ -26,11 +26,11 @@ export interface EmptyStateProps extends Omit<HTMLAttributes<HTMLDivElement>, 't
 export function EmptyState({ icon, title, description, action, className, ...props }: EmptyStateProps) {
   return (
     <div className={cn('flex w-full flex-col items-center justify-center gap-20px px-40px py-64px text-center', className)} {...props}>
-      <div className="flex size-56px items-center justify-center rounded-full bg-surface-container-high text-icon-muted [&>svg]:size-6" aria-hidden>
+      <div className="flex size-56px items-center justify-center rounded-full bg-surface-container-high text-icon-muted [&>svg]:size-24px" aria-hidden>
         {icon ?? <Inbox />}
       </div>
       <div className="flex max-w-[320px] flex-col items-center gap-6px">
-        <p className="text-base font-semibold leading-6 text-text-primary">{title}</p>
+        <p className="text-title-default font-semibold leading-6 text-text-primary">{title}</p>
         {description ? <p className="text-text-xs leading-5 text-text-secondary">{description}</p> : null}
       </div>
       {action}

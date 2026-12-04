@@ -17,7 +17,7 @@ export const Playground: Story = {
 
 export const AllColors: Story = {
   render: () => (
-    <div className="flex items-center gap-8px bg-surface-page p-8">
+    <div className="flex items-center gap-8px bg-surface-page p-32px">
       {(['neutral', 'success', 'warning', 'error', 'info'] as const).map((color) => (
         <Badge key={color} color={color}>
           3

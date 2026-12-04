@@ -128,16 +128,16 @@ export function DateRangePicker({
         type="button"
         aria-haspopup="dialog"
         {...triggerProps}
-        className="inline-flex h-control-md items-center gap-8px rounded-md border border-border-default bg-surface-container px-12px text-sm text-text-primary outline-none transition-colors hover:border-border-emphasis focus-visible:focus-ring"
+        className="inline-flex h-control-md items-center gap-8px rounded-md border border-border-default bg-surface-container px-12px text-body-default text-text-primary outline-none transition-colors hover:border-border-emphasis focus-visible:focus-ring"
       >
-        <CalendarDays className="size-4 text-icon-muted" aria-hidden />
+        <CalendarDays className="size-16px text-icon-muted" aria-hidden />
         <span className={cn(!value && 'text-text-secondary')}>{label}</span>
         {activePreset && value ? <span className="text-text-xs text-text-secondary">· {formatDateRange(value)}</span> : null}
       </button>
 
       {open ? (
         <div id={panelId} role="dialog" aria-label="Choose a date range" className={cn(panelClass, 'flex w-max max-w-[calc(100vw-32px)] flex-col gap-12px p-12px sm:flex-row')}>
-          <ul className="m-0 flex list-none flex-row flex-wrap gap-2px p-0 sm:w-[140px] sm:flex-col sm:border-r sm:border-border-subtle sm:pr-12px">
+          <ul className="m-0px flex list-none flex-row flex-wrap gap-2px p-0px sm:w-[140px] sm:flex-col sm:border-r sm:border-border-subtle sm:pr-12px">
             {presets.map((p) => (
               <li key={p.label}>
                 <button
@@ -186,13 +186,13 @@ export function DateRangePicker({
                     <div className="flex h-24px items-center">
                       {m === 0 ? (
                         <button type="button" aria-label="Previous month" onClick={() => setView(new Date(view.getFullYear(), view.getMonth() - 1, 1))} className="relative rounded-xs text-icon-muted outline-none after:absolute after:left-1/2 after:top-1/2 after:size-24px after:-translate-x-1/2 after:-translate-y-1/2 focus-visible:focus-ring">
-                          <ChevronLeft className="size-4" />
+                          <ChevronLeft className="size-16px" />
                         </button>
                       ) : <span className="size-16px" />}
-                      <p className="m-0 flex-1 text-center text-sm font-medium leading-5 text-text-primary">{monthTitle.format(month)}</p>
+                      <p className="m-0px flex-1 text-center text-title-small font-medium leading-5 text-text-primary">{monthTitle.format(month)}</p>
                       {m === months - 1 ? (
                         <button type="button" aria-label="Next month" onClick={() => setView(new Date(view.getFullYear(), view.getMonth() + 1, 1))} className="relative rounded-xs text-icon-muted outline-none after:absolute after:left-1/2 after:top-1/2 after:size-24px after:-translate-x-1/2 after:-translate-y-1/2 focus-visible:focus-ring">
-                          <ChevronRight className="size-4" />
+                          <ChevronRight className="size-16px" />
                         </button>
                       ) : <span className="size-16px" />}
                     </div>
@@ -233,7 +233,7 @@ export function DateRangePicker({
                 )
               })}
             </div>
-            <p className="m-0 text-text-xs leading-5 text-text-secondary" aria-live="polite">
+            <p className="m-0px text-text-xs leading-5 text-text-secondary" aria-live="polite">
               {pendingFrom ? `From ${fmt.format(pendingFrom)} — pick the end date` : value ? formatDateRange(value) : 'Pick a start date'}
             </p>
           </div>

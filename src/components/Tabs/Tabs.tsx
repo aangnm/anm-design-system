@@ -61,7 +61,7 @@ export const Tab = forwardRef<HTMLButtonElement, TabProps>(
     >
       <span
         className={cn(
-          'px-12px pt-8px pb-10px text-sm font-medium transition-colors',
+          'px-12px pt-8px pb-10px text-title-small font-medium transition-colors',
           active ? 'text-text-primary' : 'text-text-secondary',
           disabled && 'text-text-disabled',
           !disabled && !active && 'group-hover:text-text-primary',

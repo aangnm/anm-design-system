@@ -74,7 +74,7 @@ export function DatePicker({ value, onChange, defaultMonth, disableFuture, isDat
         >
           <ChevronLeft className="size-full" />
         </button>
-        <p className="flex-1 text-center text-sm font-medium leading-5 text-text-primary">
+        <p className="flex-1 text-center text-title-small font-medium leading-5 text-text-primary">
           {MONTH_NAMES[month.getMonth()]} {month.getFullYear()}
         </p>
         <button

@@ -17,7 +17,7 @@ export const Playground: Story = {
 
 export const AllColors: Story = {
   render: () => (
-    <div className="flex w-[440px] flex-col gap-8px bg-surface-page p-8">
+    <div className="flex w-[440px] flex-col gap-8px bg-surface-page p-32px">
       {(
         [
           ['info', 'Info message for the user.'],
@@ -35,7 +35,7 @@ export const AllColors: Story = {
 // Optional Title and Action (both off by default in Figma).
 export const TitleAndAction: Story = {
   render: () => (
-    <div className="flex w-[440px] flex-col gap-8px bg-surface-page p-8">
+    <div className="flex w-[440px] flex-col gap-8px bg-surface-page p-32px">
       {(['info', 'success', 'warning', 'error'] as const).map((color) => (
         <Banner
           key={color}

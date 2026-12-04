@@ -5,7 +5,7 @@ const meta: Meta<typeof DateIndicator> = {
   title: 'Navigation/Date Indicator',
   component: DateIndicator,
   tags: ['autodocs'],
-  decorators: [(Story) => <div className="bg-surface-page p-8"><Story /></div>],
+  decorators: [(Story) => <div className="bg-surface-page p-32px"><Story /></div>],
   args: { date: 'Wednesday, May 27, 2026', tag: 'WK 22' },
 }
 export default meta

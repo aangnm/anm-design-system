@@ -107,47 +107,47 @@ export function ApprovalRequest({
       className={cn('flex flex-col gap-12px rounded-lg border border-border-default bg-surface-container p-container-md', className)}
     >
       <div className="flex items-start gap-12px">
-        <span className="flex size-32px shrink-0 items-center justify-center rounded-md bg-surface-container-high text-icon-muted [&>svg]:size-4" aria-hidden>
+        <span className="flex size-32px shrink-0 items-center justify-center rounded-md bg-surface-container-high text-icon-muted [&>svg]:size-16px" aria-hidden>
           {icon ?? <Shield />}
         </span>
-        <div className="flex min-w-0 flex-1 flex-col gap-2px">
-          {overline ? <p className="m-0 text-label-default font-medium text-text-secondary">{overline}</p> : null}
-          <h3 id={titleId} className="m-0 text-title-default font-semibold text-text-primary">{title}</h3>
+        <div className="flex min-w-0px flex-1 flex-col gap-2px">
+          {overline ? <p className="m-0px text-label-default font-medium text-text-secondary">{overline}</p> : null}
+          <h3 id={titleId} className="m-0px text-title-default font-semibold text-text-primary">{title}</h3>
         </div>
         <Tag color={high ? 'error' : 'neutral'} className="shrink-0">{high ? 'High risk' : 'Low risk'}</Tag>
       </div>
 
-      {description ? <p className="m-0 text-body-small text-text-secondary">{description}</p> : null}
+      {description ? <p className="m-0px text-body-small text-text-secondary">{description}</p> : null}
 
       {high && warning ? (
-        <p className="m-0 flex items-start gap-6px text-body-small font-medium text-text-error">
-          <TriangleAlert className="mt-2px size-4 shrink-0" aria-hidden />
+        <p className="m-0px flex items-start gap-6px text-body-small font-medium text-text-error">
+          <TriangleAlert className="mt-2px size-16px shrink-0" aria-hidden />
           {warning}
         </p>
       ) : null}
 
       {details?.length ? (
-        <dl className="m-0 flex flex-col rounded-md bg-surface-container-high px-12px py-4px">
+        <dl className="m-0px flex flex-col rounded-md bg-surface-container-high px-12px py-4px">
           {details.map((d) => (
             <div key={d.label} className="flex items-center justify-between gap-12px py-6px">
               <dt className="text-body-small text-text-secondary">{d.label}</dt>
-              <dd className={cn('m-0 text-right text-text-primary', d.mono ? 'font-mono text-label-default' : 'text-body-small font-medium')}>{d.value}</dd>
+              <dd className={cn('m-0px text-right text-text-primary', d.mono ? 'font-mono text-label-default' : 'text-body-small font-medium')}>{d.value}</dd>
             </div>
           ))}
         </dl>
       ) : null}
 
       {outcome ? (
-        <p ref={outcomeRef} tabIndex={-1} role="status" className={cn('m-0 flex items-center gap-6px rounded-xs text-body-small font-medium outline-none focus-visible:focus-ring', outcome.tone)}>
-          <outcome.icon className="size-4 shrink-0" aria-hidden />
+        <p ref={outcomeRef} tabIndex={-1} role="status" className={cn('m-0px flex items-center gap-6px rounded-xs text-body-small font-medium outline-none focus-visible:focus-ring', outcome.tone)}>
+          <outcome.icon className="size-16px shrink-0" aria-hidden />
           {outcome.label}
           {decidedAt ? ` · ${decidedAt}` : null}
         </p>
       ) : (
         <div className="flex flex-wrap items-center justify-between gap-8px">
           {expiry ? (
-            <p className="m-0 flex items-center gap-4px text-label-default text-text-secondary">
-              <Timer className="size-4 text-icon-muted" aria-hidden />
+            <p className="m-0px flex items-center gap-4px text-label-default text-text-secondary">
+              <Timer className="size-16px text-icon-muted" aria-hidden />
               {expiry}
             </p>
           ) : <span />}

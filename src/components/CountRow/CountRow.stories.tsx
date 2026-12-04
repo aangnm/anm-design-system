@@ -6,7 +6,7 @@ const meta: Meta<typeof CountRow> = {
   title: 'Core/Count Row',
   component: CountRow,
   tags: ['autodocs'],
-  decorators: [(Story) => <div className="w-[358px] bg-surface-page p-8"><Story /></div>],
+  decorators: [(Story) => <div className="w-[358px] bg-surface-page p-32px"><Story /></div>],
 }
 export default meta
 type Story = StoryObj<typeof CountRow>

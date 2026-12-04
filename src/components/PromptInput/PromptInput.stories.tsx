@@ -32,7 +32,7 @@ function Demo({ initial = '', status }: { initial?: string; status?: 'idle' | 's
         toolbar={<IconButton variant="ghost" size="sm" icon={<Paperclip />} aria-label="Attach a file" />}
         hint="Enter to send, Shift+Enter for a new line."
       />
-      {sent ? <p className="m-0 text-text-xs text-text-secondary">Sent: {sent}</p> : null}
+      {sent ? <p className="m-0px text-text-xs text-text-secondary">Sent: {sent}</p> : null}
     </div>
   )
 }

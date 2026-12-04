@@ -37,7 +37,7 @@ export const States: Story = {
 
 export const InRunningText: Story = {
   render: () => (
-    <p className="max-w-[420px] bg-surface-page p-24px text-sm text-text-primary">
+    <p className="max-w-[420px] bg-surface-page p-24px text-body-default text-text-primary">
       Read the <Link href="#">reconciliation guide</Link> before applying the plan, or check the{' '}
       <Link href="#" external>
         external standard

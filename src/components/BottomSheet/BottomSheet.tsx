@@ -89,7 +89,7 @@ export function BottomSheet({
           aria-label="Close"
           className="-mr-12px inline-flex size-48px items-center justify-center rounded-md text-icon-muted outline-none transition-colors hover:text-text-primary focus-visible:focus-ring"
         >
-          <X className="size-5" aria-hidden />
+          <X className="size-20px" aria-hidden />
         </button>
       </div>
       {children}
@@ -107,8 +107,8 @@ export function BottomSheet({
   if (!overlay) return sheet
   return (
     <>
-      <div aria-hidden onClick={onClose} className="fixed inset-0 z-[var(--z-index-scrim)] bg-surface-scrim opacity-scrim animate-fade-in" />
-      <div className="pointer-events-none fixed inset-x-0 bottom-0 z-[var(--z-index-modal)] flex justify-center">
+      <div aria-hidden onClick={onClose} className="fixed inset-0px z-[var(--z-index-scrim)] bg-surface-scrim opacity-scrim animate-fade-in" />
+      <div className="pointer-events-none fixed inset-x-0px bottom-0px z-[var(--z-index-modal)] flex justify-center">
         <div className="pointer-events-auto flex w-full justify-center">{sheet}</div>
       </div>
     </>

@@ -12,7 +12,7 @@ type Story = StoryObj<typeof Divider>
 
 export const Horizontal: Story = {
   render: () => (
-    <div className="w-[240px] bg-surface-page p-8">
+    <div className="w-[240px] bg-surface-page p-32px">
       <Divider />
     </div>
   ),
@@ -20,7 +20,7 @@ export const Horizontal: Story = {
 
 export const Vertical: Story = {
   render: () => (
-    <div className="flex h-[120px] bg-surface-page p-8">
+    <div className="flex h-[120px] bg-surface-page p-32px">
       <Divider orientation="vertical" />
     </div>
   ),

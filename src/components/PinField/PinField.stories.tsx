@@ -6,7 +6,7 @@ const meta: Meta<typeof PinField> = {
   title: 'Core/PIN Field',
   component: PinField,
   tags: ['autodocs'],
-  decorators: [(Story) => <div className="bg-surface-page p-8"><Story /></div>],
+  decorators: [(Story) => <div className="bg-surface-page p-32px"><Story /></div>],
 }
 export default meta
 type Story = StoryObj<typeof PinField>

@@ -24,7 +24,7 @@ export function ContentPanel({ title, controls, children, className, ...props }:
       {...props}
     >
       <div className="flex min-h-36px w-full items-center">
-        <p className="flex-1 text-base font-semibold leading-6 text-text-primary">{title}</p>
+        <p className="flex-1 text-title-default font-semibold leading-6 text-text-primary">{title}</p>
         {controls}
       </div>
       {children}

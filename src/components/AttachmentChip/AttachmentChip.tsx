@@ -52,13 +52,13 @@ export function AttachmentChip({ name, meta, kind = 'file', icon, status = 'read
       <span
         aria-hidden
         className={cn(
-          'flex size-32px shrink-0 items-center justify-center rounded-sm [&>svg]:size-4',
+          'flex size-32px shrink-0 items-center justify-center rounded-sm [&>svg]:size-16px',
           error ? 'bg-semantic-error-surface text-semantic-error-foreground' : 'bg-surface-container-high text-icon-muted',
         )}
       >
         {error ? <CircleAlert /> : status === 'uploading' ? <LoaderCircle className="animate-spin" /> : (icon ?? <Icon />)}
       </span>
-      <span className="flex min-w-0 flex-1 flex-col">
+      <span className="flex min-w-0px flex-1 flex-col">
         <span className="truncate text-body-small font-medium text-text-primary" title={name}>{name}</span>
         <span className={cn('truncate text-label-default', error ? 'text-text-error' : 'text-text-secondary')} role={error ? 'alert' : undefined}>
           {error ? errorMessage : status === 'uploading' ? 'Uploading…' : meta}
@@ -71,7 +71,7 @@ export function AttachmentChip({ name, meta, kind = 'file', icon, status = 'read
           aria-label={`Remove ${name}`}
           className="relative flex size-20px shrink-0 items-center justify-center rounded-xs text-icon-muted outline-none transition-colors after:absolute after:left-1/2 after:top-1/2 after:size-24px after:-translate-x-1/2 after:-translate-y-1/2 hover:text-text-primary focus-visible:focus-ring"
         >
-          <X className="size-4" />
+          <X className="size-16px" />
         </button>
       ) : null}
     </div>

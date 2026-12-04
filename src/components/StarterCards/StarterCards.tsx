@@ -32,7 +32,7 @@ export interface StarterCardsProps {
 
 export function StarterCards({ items, onSelect, 'aria-label': ariaLabel = 'Ways to start', className }: StarterCardsProps) {
   return (
-    <ul aria-label={ariaLabel} className={cn('m-0 grid list-none grid-cols-1 items-stretch gap-12px p-0 sm:grid-cols-2', className)}>
+    <ul aria-label={ariaLabel} className={cn('m-0px grid list-none grid-cols-1 items-stretch gap-12px p-0px sm:grid-cols-2', className)}>
       {items.slice(0, 4).map((c) => (
         <li key={c.title} className="flex">
           <button
@@ -41,7 +41,7 @@ export function StarterCards({ items, onSelect, 'aria-label': ariaLabel = 'Ways 
             className="relative flex w-full flex-col items-start gap-8px rounded-lg border border-border-default bg-surface-container p-container-sm text-left outline-none transition-colors state-layer hover:state-hover hover:border-border-emphasis focus-visible:focus-ring"
           >
             {c.icon ? (
-              <span aria-hidden className="flex size-32px items-center justify-center rounded-md bg-surface-container-high text-icon-muted [&>svg]:size-4">
+              <span aria-hidden className="flex size-32px items-center justify-center rounded-md bg-surface-container-high text-icon-muted [&>svg]:size-16px">
                 {c.icon}
               </span>
             ) : null}

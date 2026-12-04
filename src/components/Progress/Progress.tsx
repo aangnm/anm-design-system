@@ -37,7 +37,7 @@ export function Progress({ value, label = 'Progress', showLabel = true, classNam
       ) : null}
       <div className="relative h-8px w-full shrink-0 overflow-clip rounded-pill bg-interactive-default">
         <div className="h-full rounded-pill bg-interactive-primary" style={{ width: `${clamped}%` }} />
-        <div className="pointer-events-none absolute inset-0 rounded-pill border border-border-default" aria-hidden />
+        <div className="pointer-events-none absolute inset-0px rounded-pill border border-border-default" aria-hidden />
       </div>
     </div>
   )

@@ -23,7 +23,7 @@ import { WithSidebar } from './shell'
 // from library components, with the same English sample copy and the
 // business-analytics data story (accounts, revenue categories, USD). This is a story file only — it is not exported from the
 // package; it exists so a page-level composition is checked in both themes.
-// The `-m-8` on each root cancels the global story decorator's `p-8`, so the
+// The `-m-32px` on each root cancels the global story decorator's `p-32px`, so the
 // layouts render full-bleed like the Figma frames.
 
 const meta: Meta = {
@@ -111,7 +111,7 @@ function SettingsSection({ title, children }: { title: string; children: ReactNo
 function PreferenceRow({ label, defaultChecked }: { label: string; defaultChecked?: boolean }) {
   return (
     <div className="flex w-full items-center justify-between border-b border-border-subtle py-12px last:border-b-0">
-      <span className="text-sm text-text-primary">{label}</span>
+      <span className="text-body-default text-text-primary">{label}</span>
       <Switch aria-label={label} defaultChecked={defaultChecked} />
     </div>
   )
@@ -163,7 +163,7 @@ function DetailRow({ label, value }: { label: string; value: string }) {
   return (
     <div className="grid grid-cols-[120px_1fr] items-center border-b sm:grid-cols-[180px_1fr] border-border-subtle py-10px last:border-b-0">
       <dt className="text-text-xxs leading-4 text-text-secondary">{label}</dt>
-      <dd className="text-sm font-medium text-text-primary">{value}</dd>
+      <dd className="text-title-small font-medium text-text-primary">{value}</dd>
     </div>
   )
 }
@@ -191,7 +191,7 @@ export const Records: Story = {
         </ContentPanel>
         <div className="flex w-full flex-col gap-16px rounded-lg border border-border-subtle bg-surface-container p-16px">
           <div className="flex items-center gap-12px">
-            <p className="text-base font-semibold leading-6 text-text-primary">Account 4021 · Sales</p>
+            <p className="text-title-default font-semibold leading-6 text-text-primary">Account 4021 · Sales</p>
             <Tag color="success">Active</Tag>
             <Button variant="secondary" className="ml-auto">
               Edit
@@ -214,12 +214,12 @@ export const Records: Story = {
   ),
 }
 
-const iconAction = 'inline-flex size-24px items-center justify-center rounded-xs text-icon-muted outline-none transition-colors hover:text-text-primary focus-visible:focus-ring [&>svg]:size-5'
+const iconAction = 'inline-flex size-24px items-center justify-center rounded-xs text-icon-muted outline-none transition-colors hover:text-text-primary focus-visible:focus-ring [&>svg]:size-20px'
 
 export const DashboardTopNavbar: Story = {
   name: 'Dashboard · Top navbar',
   render: () => (
-    <div className="-m-8 flex min-h-[900px] flex-col bg-surface-page">
+    <div className="-m-32px flex min-h-[900px] flex-col bg-surface-page">
       <Navbar
         className="px-16px md:px-32px"
         brand={<Breadcrumb items={[{ label: 'Home', href: '#' }, { label: 'Main portfolio', href: '#' }, { label: 'Overview' }]} />}
@@ -234,7 +234,7 @@ export const DashboardTopNavbar: Story = {
           </>
         }
       >
-        <span className="hidden text-sm font-medium text-text-primary md:inline">Wednesday, May 27, 2026</span>
+        <span className="hidden text-title-small font-medium text-text-primary md:inline">Wednesday, May 27, 2026</span>
         <Tag className="hidden md:inline-flex">WK 22</Tag>
       </Navbar>
       <main className="flex flex-col gap-16px p-16px md:p-24px lg:p-32px">

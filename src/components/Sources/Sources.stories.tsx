@@ -25,7 +25,7 @@ export const Open: Story = { args: { sources, defaultOpen: true } }
 /** Citations sit inside the sentence as numbers and preview their source on hover or focus. */
 export const Citations: Story = {
   render: () => (
-    <p className="m-0 text-sm leading-6 text-text-primary">
+    <p className="m-0px text-body-default leading-6 text-text-primary">
       Subscriptions grew 21.4% in May <Citation index={1} source={sources[0]} />, far above the 2.1% median for B2B subscriptions{' '}
       <Citation index={3} source={sources[2]} />.
     </p>

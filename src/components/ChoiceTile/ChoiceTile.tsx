@@ -23,7 +23,7 @@ import { cn } from '@/lib/utils'
 // are the `state` prop. `aria-pressed` reflects Selected.
 
 const tileVariants = cva(
-  'relative inline-flex min-w-0 items-center gap-8px rounded-lg border px-16px text-text-base font-medium leading-6 outline-none transition-colors ' +
+  'relative inline-flex min-w-0px items-center gap-8px rounded-lg border px-16px text-text-base font-medium leading-6 outline-none transition-colors ' +
     'focus-visible:focus-ring disabled:pointer-events-none disabled:border-transparent disabled:bg-interactive-disabled disabled:text-text-disabled',
   {
     variants: {
@@ -59,7 +59,7 @@ export const ChoiceTile = forwardRef<HTMLButtonElement, ChoiceTileProps>(
         ref={ref}
         type="button"
         aria-pressed={state === 'selected'}
-        className={cn(tileVariants({ size, align, state }), '[&>svg]:size-5 [&>svg]:shrink-0', className)}
+        className={cn(tileVariants({ size, align, state }), '[&>svg]:size-20px [&>svg]:shrink-0', className)}
         {...props}
       >
         {state === 'done' ? <Check className="text-icon-default" aria-hidden /> : null}

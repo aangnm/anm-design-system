@@ -15,8 +15,8 @@ type Story = StoryObj<typeof ResizablePanels>
 function Pane({ title, children }: { title: string; children?: React.ReactNode }) {
   return (
     <div className="flex h-full flex-col gap-12px p-container-sm">
-      <p className="m-0 text-text-sm font-medium leading-5 text-text-primary">{title}</p>
-      {children ?? <p className="m-0 text-text-xs leading-5 text-text-secondary">Drag the line, or focus it and use the arrow keys.</p>}
+      <p className="m-0px text-text-sm font-medium leading-5 text-text-primary">{title}</p>
+      {children ?? <p className="m-0px text-text-xs leading-5 text-text-secondary">Drag the line, or focus it and use the arrow keys.</p>}
     </div>
   )
 }

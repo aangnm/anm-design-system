@@ -64,7 +64,7 @@ export function ContextMeter({ used, limit, showLabel = true, className, onMouse
       className={cn('relative inline-flex items-center gap-6px rounded-pill px-8px py-4px outline-none focus-visible:focus-ring', className)}
       {...props}
     >
-      <svg viewBox="0 0 16 16" className="size-4 shrink-0 -rotate-90" aria-hidden>
+      <svg viewBox="0 0 16 16" className="size-16px shrink-0 -rotate-90" aria-hidden>
         <circle cx="8" cy="8" r={R} fill="none" strokeWidth="2.5" className="stroke-border-default" />
         <circle cx="8" cy="8" r={R} fill="none" strokeWidth="2.5" strokeDasharray={`${(CIRC * pct) / 100} ${CIRC}`} className={l.arc} />
       </svg>

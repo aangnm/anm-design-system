@@ -52,7 +52,7 @@ export function FacetedFilter({ title, options, selected, onChange, searchable, 
         {...triggerProps}
         className="inline-flex h-control-sm items-center gap-6px rounded-sm border border-dashed border-border-default px-10px text-text-xs font-medium leading-5 text-text-primary outline-none transition-colors state-layer hover:state-hover focus-visible:focus-ring"
       >
-        <CirclePlus className="size-4 text-icon-muted" aria-hidden />
+        <CirclePlus className="size-16px text-icon-muted" aria-hidden />
         {title}
         {chosen.length ? (
           <>
@@ -77,7 +77,7 @@ export function FacetedFilter({ title, options, selected, onChange, searchable, 
               className="mb-4px h-control-sm rounded-sm border border-border-default bg-surface-container px-10px text-text-xs leading-5 text-text-primary outline-none placeholder:text-text-secondary focus-visible:focus-ring"
             />
           ) : null}
-          <ul aria-label={title} className="m-0 flex max-h-[280px] list-none flex-col gap-2px overflow-y-auto p-0">
+          <ul aria-label={title} className="m-0px flex max-h-[280px] list-none flex-col gap-2px overflow-y-auto p-0px">
             {visible.map((o) => {
               const on = selected.includes(o.value)
               return (
@@ -96,7 +96,7 @@ export function FacetedFilter({ title, options, selected, onChange, searchable, 
                         on ? 'border-interactive-primary bg-interactive-primary text-interactive-primary-foreground' : 'border-border-default',
                       )}
                     >
-                      {on ? <Check className="size-3" strokeWidth={3} /> : null}
+                      {on ? <Check className="size-12px" strokeWidth={3} /> : null}
                     </span>
                     <span className="flex-1 truncate">{o.label}</span>
                     {o.count !== undefined ? <span className="tabular-nums text-text-secondary">{o.count}</span> : null}

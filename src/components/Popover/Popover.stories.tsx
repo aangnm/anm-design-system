@@ -11,7 +11,7 @@ const meta: Meta<typeof Popover> = {
   },
   decorators: [
     (Story) => (
-      <div className="bg-surface-page p-8">
+      <div className="bg-surface-page p-32px">
         <Story />
       </div>
     ),

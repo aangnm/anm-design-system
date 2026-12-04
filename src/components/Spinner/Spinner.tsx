@@ -10,9 +10,9 @@ import { cn } from '@/lib/utils'
 export type SpinnerSize = 'sm' | 'md' | 'lg'
 
 const sizes: Record<SpinnerSize, string> = {
-  sm: 'size-4',
-  md: 'size-6',
-  lg: 'size-8',
+  sm: 'size-16px',
+  md: 'size-24px',
+  lg: 'size-32px',
 }
 
 export interface SpinnerProps {

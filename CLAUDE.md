@@ -1,10 +1,10 @@
 # Working in this repo
 
-`@anm/design-system` (the **anm design system**) — React 19 + TypeScript component library and design-token pipeline, generated from a Figma file.
+`@anm/design-system` (the **anm design system**) — React 19 + TypeScript component library and design-token pipeline, with a Figma library kept in step with it.
 
 ## Start here
 
-**The Figma file is the source of truth, not this repo.** Tokens and component specs are decided in Figma and flow outward into code. Never "fix" a token value here to match a design; fix it in Figma and re-run the pipeline.
+**This repo is the source of truth for tokens; Figma is where design is explored.** Token values live in `tokens/` (W3C DTCG) and are changed by pull request, like code. Figma variables and styles are *pushed* from here, so the library always matches what shipped. Exploring a change in Figma is fine and expected, but it becomes real only when it lands in `tokens/` through review. Component specs and design rationale still live in Figma (see below).
 
 **File:** anm Design System — [open](https://www.figma.com/design/OSexn3GQ7oIOo7X2sGVlSb/anm-Design-System) — fileKey `OSexn3GQ7oIOo7X2sGVlSb`
 
@@ -18,12 +18,20 @@ Two other Figma pages orient you fast:
 
 ## The token pipeline
 
-Two steps, deliberately manual. Figma's Variables REST API is Enterprise-only and this team is on Pro, so there is no webhook.
+`tokens/` holds every token as W3C DTCG JSON (2025.10): one file per Figma collection per mode, listed in `tokens/manifest.json`, plus text and effect styles under `tokens/styles/`. Values are aliases (`"{color.charcoal.900}"`) wherever the Figma variable is an alias. Descriptions and Figma scopes live in a collection's first mode file only.
 
-1. **Pull** — needs a live Figma MCP connection. Walk `figma.variables.getLocalVariableCollectionsAsync()` + `getLocalVariablesAsync()`, resolve `VARIABLE_ALIAS` chains recursively, and write the result to `tokens/figma-export.json`. Effect styles come through `figma.getLocalEffectStylesAsync()` as a top-level `effectStyles` array — **variables cannot hold effects**, so shadows are easy to miss on a re-export. Each shadow carries `colorVar` (shadow/key or shadow/ambient) because the colours are bound Themes variables. Text styles go in a top-level `textStyles` array (role, size variable, line-height variable), which the transform turns into `text-body-default`-style role utilities. Keep the file's one-variable-per-line layout so diffs stay readable.
-2. **Transform** — `npm run tokens:transform`. Pure Node, no Figma access, deterministic.
+Changing a token:
 
-`src/tokens/{tokens.css,theme.css,index.ts}` are **generated — never hand-edit them.** `tokens/figma-export.json` is committed on purpose so every token change is a reviewable diff.
+1. **Edit** the JSON in `tokens/` on a branch.
+2. **`npm run tokens`** validates every file (types, values, aliases, loops, scopes), rewrites them in canonical one-token-per-line layout, and regenerates `src/tokens/{tokens.css,theme.css,index.ts,tokens.json}`. Pure Node, deterministic.
+3. **Open a PR.** CI runs `npm run tokens:check` and fails if anything is invalid or `src/tokens/*` does not match. Review the token diff and Storybook (Chromatic) like any change.
+4. **After merge, push to Figma:** `npm run tokens:figma` writes three scripts to `build/figma/` (primitives, variables, styles). Paste each, in order, as `use_figma` code (plugin server, `skillNames: 'figma-use'`). Each starts with `DRY_RUN = true` and returns the list of changes; flip it to `false` to apply. It creates or updates collections, modes, variables, values, aliases, descriptions, scopes, code syntax, text styles and effect styles, and re-verifies itself (`remaining` must be empty). It **reports but never deletes** variables or modes that exist only in Figma.
+
+Unit differences the push handles: opacity is a fraction in the repo and percent in Figma (×100); font weight is a number in the repo and a style name in Figma (600 → "Semi Bold"); Figma returns descriptions HTML-escaped (`&lt;`, `&#39;`), so the push compares them unescaped. Each generated script must stay under `use_figma`'s 50,000-character limit.
+
+`src/tokens/*` is **generated — never hand-edit it.** Figma's Variables REST API is Enterprise-only and this team is on Pro, so the Figma push goes through the MCP plugin, not a webhook.
+
+**Token lint.** `npm run lint:tokens` (also in CI) fails on classes that bypass the tokens: raw type sizes (`text-sm`), bare Tailwind spacing (`p-4`), palette colours (`bg-red-500`, `text-white`), arbitrary colours (`[#hex]`) and `ring-*`. A deliberate exception takes `// lint-tokens-ignore: <rule> — <why>` on the line before (or `-start` / `-end` around a block); the reason is required.
 
 Components do **not** auto-sync. Figma cannot generate production React reliably, so component code is hand-built to spec. Code Connect is not used (it needs an Organization plan); each component page in Figma has a **Code handoff** spec instead, listing the React export, source file and property-to-prop mapping. Update it when a component API changes.
 
@@ -31,7 +39,7 @@ Components do **not** auto-sync. Figma cannot generate production React reliably
 
 **Node version.** The `node` on PATH is Anaconda's v20.12.2, below the floor for Vite 8 / rolldown. Symptom: `npm install` silently skips the native binding and `vite build` fails with "Cannot find native binding" — while `tsc` passes clean, so a green typecheck proves nothing. `.nvmrc` pins 22.20.0; prefix commands with `PATH="$HOME/.nvm/versions/node/v22.20.0/bin:$PATH"` or `nvm use`. `.claude/launch.json` already carries its own `env.PATH` for Storybook.
 
-**Tailwind spacing collision.** Figma's `spacing/8` means 8px; Tailwind v4's bare `p-8` means `8 × 0.25rem` = 32px. Both want the `--spacing-8` theme key. Our tokens are emitted with a `px` suffix — **use `px-16px` / `gap-8px` / `h-32px` for any exact-token value, never bare `p-4` / `gap-2`.** Bare numbered classes are a different, unrelated scale. This shipped a visually broken Button once; typecheck and build both stayed green.
+**Tailwind spacing collision.** Figma's `spacing/8` means 8px; Tailwind v4's bare `p-8` means `8 × 0.25rem` = 32px. Both want the `--spacing-8` theme key. Our tokens are emitted with a `px` suffix — **use `px-16px` / `gap-8px` / `h-32px` for any exact-token value, never bare `p-4` / `gap-2`.** Bare numbered classes are a different, unrelated scale, and `npm run lint:tokens` now rejects them. This shipped a visually broken Button once; typecheck and build both stayed green.
 
 **`npm test` runs every story three times** (dark, light, high contrast — one Vitest project per theme, `VITE_SB_THEME`), each with axe including colour contrast. A contrast alert in the Storybook panel that the tests do not reproduce is worth checking for a theme switch caught mid-transition; the preview applies globals before render to prevent that.
 
@@ -84,7 +92,9 @@ Accumulated API gotchas, each found the hard way:
 npm run dev                # Storybook at localhost:6006
 npm run build              # library build -> dist/
 npm run typecheck
-npm run tokens:transform   # regenerate src/tokens/* from tokens/figma-export.json
+npm run tokens             # validate tokens/ and regenerate src/tokens/*
+npm run tokens:figma       # write build/figma/*.js to push tokens into Figma
+npm run lint:tokens        # fail on raw Tailwind classes that bypass tokens
 npm run changeset          # record what shipped
 ```
 

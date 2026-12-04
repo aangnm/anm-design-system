@@ -20,8 +20,8 @@ const inputVariants = cva(
     variants: {
       size: {
         sm: 'h-control-sm rounded-sm px-10px text-text-xs leading-5',
-        md: 'h-control-md rounded-md px-12px text-sm',
-        lg: 'h-control-lg rounded-md px-16px text-base',
+        md: 'h-control-md rounded-md px-12px text-body-default',
+        lg: 'h-control-lg rounded-md px-16px text-body-large',
       },
       error: {
         true: 'border-semantic-error focus-visible:focus-ring has-[:focus-visible]:focus-ring',
@@ -49,7 +49,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
     }
     return (
       <div className={cn(inputVariants({ size, error }), 'has-[:disabled]:cursor-not-allowed', className)}>
-        <span className="shrink-0 text-icon-muted [&>svg]:size-4">{leadingIcon}</span>
+        <span className="shrink-0 text-icon-muted [&>svg]:size-16px">{leadingIcon}</span>
         <input
           ref={ref}
           aria-invalid={error || undefined}

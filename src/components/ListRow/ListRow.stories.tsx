@@ -7,7 +7,7 @@ const meta: Meta<typeof ListRow> = {
   title: 'Core/List Row',
   component: ListRow,
   tags: ['autodocs'],
-  decorators: [(Story) => <div className="w-[360px] bg-surface-page p-8"><Story /></div>],
+  decorators: [(Story) => <div className="w-[360px] bg-surface-page p-32px"><Story /></div>],
 }
 export default meta
 type Story = StoryObj<typeof ListRow>

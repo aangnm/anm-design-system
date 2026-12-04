@@ -70,7 +70,7 @@ export function SidebarBrand({ logo, name }: { logo?: ReactNode; name?: string }
   return (
     <>
       {logo ? <span className="shrink-0">{logo}</span> : null}
-      {!collapsed && name ? <span className="text-sm font-semibold text-text-primary">{name}</span> : null}
+      {!collapsed && name ? <span className="text-title-small font-semibold text-text-primary">{name}</span> : null}
     </>
   )
 }
@@ -90,8 +90,8 @@ export const SidebarItem = forwardRef<HTMLButtonElement, SidebarItemProps>(
         aria-current={active ? 'page' : undefined}
         title={collapsed && typeof children === 'string' ? children : undefined}
         className={cn(
-          'relative flex w-full items-center gap-10px rounded-sm px-10px py-8px text-sm font-medium outline-none transition-colors',
-          'pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:top-1/2 pointer-coarse:after:h-48px pointer-coarse:after:-translate-y-1/2',
+          'relative flex w-full items-center gap-10px rounded-sm px-10px py-8px text-title-small font-medium outline-none transition-colors',
+          'pointer-coarse:after:absolute pointer-coarse:after:inset-x-0px pointer-coarse:after:top-1/2 pointer-coarse:after:h-48px pointer-coarse:after:-translate-y-1/2',
           'focus-visible:focus-ring',
           collapsed ? 'justify-center' : 'text-left',
           active ? 'bg-interactive-default text-text-primary' : 'text-text-secondary hover:text-text-primary',
@@ -100,7 +100,7 @@ export const SidebarItem = forwardRef<HTMLButtonElement, SidebarItemProps>(
         {...props}
       >
         {icon ? (
-          <span className={cn('shrink-0 [&>svg]:size-5', active ? 'text-text-primary' : 'text-icon-muted')}>
+          <span className={cn('shrink-0 [&>svg]:size-20px', active ? 'text-text-primary' : 'text-icon-muted')}>
             {icon}
           </span>
         ) : null}

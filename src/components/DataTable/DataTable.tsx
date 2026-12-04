@@ -163,7 +163,7 @@ export function DataTable<T extends Record<string, unknown>>({
               className="inline-flex h-control-sm items-center gap-4px rounded-sm px-8px text-text-xs font-medium leading-5 text-text-primary outline-none state-layer hover:state-hover focus-visible:focus-ring"
             >
               Reset
-              <X className="size-4" aria-hidden />
+              <X className="size-16px" aria-hidden />
             </button>
           ) : null}
         </div>
@@ -175,11 +175,11 @@ export function DataTable<T extends Record<string, unknown>>({
               {...columnsMenu.triggerProps}
               className="inline-flex h-control-sm items-center gap-6px rounded-sm border border-border-default px-10px text-text-xs font-medium leading-5 text-text-primary outline-none state-layer hover:state-hover focus-visible:focus-ring"
             >
-              <Columns3 className="size-4 text-icon-muted" aria-hidden />
+              <Columns3 className="size-16px text-icon-muted" aria-hidden />
               Columns
             </button>
             {columnsMenu.open ? (
-              <div id={columnsMenu.panelId} role="dialog" aria-label="Visible columns" className={cn(panelClass, 'left-auto right-0 flex w-[200px] flex-col gap-2px')}>
+              <div id={columnsMenu.panelId} role="dialog" aria-label="Visible columns" className={cn(panelClass, 'left-auto right-0px flex w-[200px] flex-col gap-2px')}>
                 {columns.filter((c) => c.hideable !== false).map((c) => (
                   <div key={c.key} className="rounded-sm px-8px py-4px">
                     <Checkbox
@@ -236,7 +236,7 @@ export function DataTable<T extends Record<string, unknown>>({
                         )}
                       >
                         {c.header}
-                        {dir === 'asc' ? <ArrowUp className="size-3" aria-hidden /> : dir === 'desc' ? <ArrowDown className="size-3" aria-hidden /> : <ArrowUpDown className="size-3 opacity-60" aria-hidden />}
+                        {dir === 'asc' ? <ArrowUp className="size-12px" aria-hidden /> : dir === 'desc' ? <ArrowDown className="size-12px" aria-hidden /> : <ArrowUpDown className="size-12px opacity-60" aria-hidden />}
                       </button>
                     ) : (
                       c.header
@@ -263,7 +263,7 @@ export function DataTable<T extends Record<string, unknown>>({
                       </td>
                     ) : null}
                     {visibleColumns.map((c) => (
-                      <td key={c.key} className={cn(cellPad, 'text-sm text-text-primary', alignClass[c.align ?? 'left'], c.align === 'right' && 'tabular-nums')}>
+                      <td key={c.key} className={cn(cellPad, 'text-body-default text-text-primary', alignClass[c.align ?? 'left'], c.align === 'right' && 'tabular-nums')}>
                         {c.cell ? c.cell(row) : text(row[c.key])}
                       </td>
                     ))}
@@ -299,7 +299,7 @@ export function DataTable<T extends Record<string, unknown>>({
       </div>
 
       <div className="flex w-full flex-wrap items-center justify-between gap-8px">
-        <p className="m-0 text-text-xs leading-5 text-text-secondary" aria-live="polite">
+        <p className="m-0px text-text-xs leading-5 text-text-secondary" aria-live="polite">
           {selectable && selected.length ? `${selected.length} of ${data.length} selected · ` : ''}
           {sorted.length ? `${first}–${last} of ${sorted.length}` : 'No results'}
           {filtering ? ` (filtered from ${data.length})` : ''}

@@ -111,11 +111,11 @@ export function ClarifyingQuestion({
         <Header overline={overline.replace(/ needs an answer$/, ' asked')} />
         <QuestionText id={titleId} question={question} context={context} />
         <div className="flex items-center justify-between gap-12px">
-          <div className="flex min-w-0 items-start gap-8px">
-            <CircleCheck className="mt-2px size-4 shrink-0 text-text-success" aria-hidden />
-            <div className="flex min-w-0 flex-col gap-2px">
-              <p className="m-0 text-body-small font-medium text-text-primary"><span className="sr-only">Answer: </span>{current.text}</p>
-              {answeredNote ? <p className="m-0 text-label-default text-text-secondary">{answeredNote}</p> : null}
+          <div className="flex min-w-0px items-start gap-8px">
+            <CircleCheck className="mt-2px size-16px shrink-0 text-text-success" aria-hidden />
+            <div className="flex min-w-0px flex-col gap-2px">
+              <p className="m-0px text-body-small font-medium text-text-primary"><span className="sr-only">Answer: </span>{current.text}</p>
+              {answeredNote ? <p className="m-0px text-label-default text-text-secondary">{answeredNote}</p> : null}
             </div>
           </div>
           {answer === undefined ? (
@@ -154,11 +154,11 @@ export function ClarifyingQuestion({
               )}
             >
               <Kbd aria-hidden>{i + 1}</Kbd>
-              <span className="flex min-w-0 flex-1 flex-col gap-2px">
+              <span className="flex min-w-0px flex-1 flex-col gap-2px">
                 <span className="text-body-small font-medium text-text-primary">{o.label}</span>
                 {o.hint ? <span className="text-label-default text-text-secondary">{o.hint}</span> : null}
               </span>
-              {on ? <Check className="size-4 shrink-0 text-icon-default" aria-hidden /> : null}
+              {on ? <Check className="size-16px shrink-0 text-icon-default" aria-hidden /> : null}
             </button>
           )
         })}
@@ -173,7 +173,7 @@ export function ClarifyingQuestion({
         />
       ) : null}
       <div className="flex flex-wrap items-center justify-between gap-8px">
-        <p className="m-0 text-label-default text-text-secondary" aria-hidden>Press 1–{opts.length} to choose</p>
+        <p className="m-0px text-label-default text-text-secondary" aria-hidden>Press 1–{opts.length} to choose</p>
         <div className="ml-auto flex items-center gap-8px">
           {onSkip ? <Button size="sm" variant="ghost" onClick={onSkip}>Skip</Button> : null}
           <Button size="sm" onClick={submit} disabled={!ready}>Continue</Button>
@@ -185,8 +185,8 @@ export function ClarifyingQuestion({
 
 function Header({ overline }: { overline: string }) {
   return (
-    <p className="m-0 flex items-center gap-8px text-label-default font-medium text-text-secondary">
-      <MessageCircleQuestion className="size-4 shrink-0 text-icon-muted" aria-hidden />
+    <p className="m-0px flex items-center gap-8px text-label-default font-medium text-text-secondary">
+      <MessageCircleQuestion className="size-16px shrink-0 text-icon-muted" aria-hidden />
       {overline}
     </p>
   )
@@ -195,8 +195,8 @@ function Header({ overline }: { overline: string }) {
 function QuestionText({ id, question, context }: { id: string; question: string; context?: string }) {
   return (
     <div className="flex flex-col gap-4px">
-      <h3 id={id} className="m-0 text-title-default font-semibold text-text-primary">{question}</h3>
-      {context ? <p className="m-0 text-body-small text-text-secondary">{context}</p> : null}
+      <h3 id={id} className="m-0px text-title-default font-semibold text-text-primary">{question}</h3>
+      {context ? <p className="m-0px text-body-small text-text-secondary">{context}</p> : null}
     </div>
   )
 }

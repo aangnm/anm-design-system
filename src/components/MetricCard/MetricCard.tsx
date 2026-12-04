@@ -24,11 +24,11 @@ export function MetricCard({ title, context, value, valueContext, tagLabel, tagC
   return (
     <Card className={cn('w-full max-w-[300px] gap-16px p-container-sm', className)} {...props}>
       <div className="flex w-full flex-col gap-4px">
-        <p className="text-base font-semibold leading-6 text-text-primary">{title}</p>
+        <p className="text-title-default font-semibold leading-6 text-text-primary">{title}</p>
         <p className="text-text-xs leading-5 text-text-secondary">{context}</p>
       </div>
       <div className="flex w-full flex-col gap-2px">
-        <p className="text-3xl font-semibold text-text-primary">{value}</p>
+        <p className="text-headline-large font-semibold text-text-primary">{value}</p>
         <p className="text-text-xs leading-5 text-text-secondary">{valueContext}</p>
       </div>
       <div className="flex w-full items-start justify-end">

@@ -1,7 +1,7 @@
 /**
  * GENERATED FILE — do not edit by hand.
- * Source: tokens/figma-export.json (exported 2026-11-16T22:00:00.000Z)
- * Regenerate: node scripts/transform-tokens.mjs
+ * Source: tokens/ (W3C DTCG, see tokens/manifest.json)
+ * Regenerate: npm run tokens
  *
  * Every value is a CSS var() reference, not a raw value — these read the
  * current theme at runtime (dark by default, [data-theme="light"] override),

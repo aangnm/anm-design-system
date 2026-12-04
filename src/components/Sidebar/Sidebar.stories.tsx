@@ -46,11 +46,11 @@ function Footer({ collapsed }: { collapsed?: boolean }) {
       <div className="flex items-center gap-10px">
         <Avatar initials="LR" size="sm" />
         <div className="flex flex-col">
-          <span className="text-sm text-text-primary">Laura Romero</span>
+          <span className="text-body-default text-text-primary">Laura Romero</span>
           <span className="text-text-xxs leading-4 text-text-secondary">Administrator</span>
         </div>
       </div>
-      <ChevronUp className="size-4 text-icon-muted" />
+      <ChevronUp className="size-16px text-icon-muted" />
     </>
   )
 }

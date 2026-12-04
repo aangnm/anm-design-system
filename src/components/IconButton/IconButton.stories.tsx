@@ -9,7 +9,7 @@ const meta: Meta<typeof IconButton> = {
   args: { icon: <Bell />, 'aria-label': 'Notifications' },
   decorators: [
     (Story) => (
-      <div className="bg-surface-page p-8">
+      <div className="bg-surface-page p-32px">
         <Story />
       </div>
     ),

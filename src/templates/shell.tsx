@@ -19,11 +19,11 @@ export function AppSidebar({ active }: { active: NavKey }) {
           <div className="flex items-center gap-10px">
             <Avatar initials="LR" size="sm" />
             <div className="flex flex-col">
-              <span className="text-sm leading-5 text-text-primary">Laura Romero</span>
+              <span className="text-body-default leading-5 text-text-primary">Laura Romero</span>
               <span className="text-text-xxs leading-4 text-text-secondary">Administrator</span>
             </div>
           </div>
-          <ChevronUp className="size-4 text-icon-muted" />
+          <ChevronUp className="size-16px text-icon-muted" />
         </>
       }
     >
@@ -54,12 +54,12 @@ export function AppSidebar({ active }: { active: NavKey }) {
 // 32 → 24 → 16 with the grid margins (grid/margin/desktop, tablet, mobile).
 export function WithSidebar({ active, children }: { active: NavKey; children: ReactNode }) {
   return (
-    <div className="-m-8 flex min-h-[900px] flex-col bg-surface-page lg:flex-row">
+    <div className="-m-32px flex min-h-[900px] flex-col bg-surface-page lg:flex-row">
       <div className="hidden lg:flex">
         <AppSidebar active={active} />
       </div>
       <AppBar className="lg:hidden" trailing={<Avatar initials="LR" size="sm" />} />
-      <main className="flex min-w-0 flex-1 flex-col gap-16px p-16px md:p-24px lg:p-32px">{children}</main>
+      <main className="flex min-w-0px flex-1 flex-col gap-16px p-16px md:p-24px lg:p-32px">{children}</main>
     </div>
   )
 }

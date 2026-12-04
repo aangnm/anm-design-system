@@ -76,7 +76,7 @@ export function PinField({ label, value, onChange, length = 4, helperText, error
             onChange(next)
             if (next.length === length) onComplete?.(next)
           }}
-          className="absolute inset-0 size-full cursor-text opacity-0 disabled:cursor-not-allowed"
+          className="absolute inset-0px size-full cursor-text opacity-0 disabled:cursor-not-allowed"
         />
       </div>
       {error || helperText ? (

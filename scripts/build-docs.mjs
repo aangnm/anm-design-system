@@ -40,7 +40,7 @@ export function splitNote(description) {
   const rest = paras.slice(1).filter((p) => p !== use && p !== alt).join('\n\n').trim()
   return { lead, use: use?.replace('Use it when — ', ''), alt: alt?.replace('Try instead — ', ''), rest }
 }
-const exportJson = JSON.parse(read('tokens/figma-export.json'))
+const exportJson = JSON.parse(read('src/tokens/tokens.json'))
 const PKG = '@anm/design-system'
 const SB = 'https://aangnm.github.io/anm-design-system/'
 const FIGMA = 'https://www.figma.com/design/OSexn3GQ7oIOo7X2sGVlSb/anm-Design-System?node-id='
@@ -196,7 +196,7 @@ for (const c of api) (byPage[notes[c.name]?.page ?? 'Other'] ||= []).push(c)
 const llms = [
   '# anm design system',
   '',
-  `> A design system for building products in Figma or in code, by hand or with AI agents, with a dedicated set for analytics dashboards. Package: ${PKG}. Figma is the source of truth; each component below links to its full page (import, props, design notes).`,
+  `> A design system for building products in Figma or in code, by hand or with AI agents, with a dedicated set for analytics dashboards. Package: ${PKG}. Tokens live in the repository as W3C DTCG JSON and are pushed to Figma; each component below links to its full page (import, props, design notes).`,
   '',
   startHere,
   '',

@@ -54,13 +54,13 @@ export function Banner({ color = 'info', message, title, action, onDismiss, clas
     >
       <Icon className="size-20px shrink-0" aria-hidden />
       <div className="flex min-w-px flex-1 flex-col items-start gap-4px">
-        {title ? <p className="w-full break-words text-sm font-semibold leading-5">{title}</p> : null}
-        <p className="w-full break-words text-sm leading-5">{message}</p>
+        {title ? <p className="w-full break-words text-title-small font-semibold leading-5">{title}</p> : null}
+        <p className="w-full break-words text-body-default leading-5">{message}</p>
         {action ? (
           <button
             type="button"
             onClick={action.onClick}
-            className="h-24px rounded-xs py-2px text-sm font-medium leading-5 underline outline-none focus-visible:focus-ring"
+            className="h-24px rounded-xs py-2px text-title-small font-medium leading-5 underline outline-none focus-visible:focus-ring"
           >
             {action.label}
           </button>
@@ -73,7 +73,7 @@ export function Banner({ color = 'info', message, title, action, onDismiss, clas
           className="relative flex size-20px shrink-0 items-center justify-center rounded-xs opacity-80 outline-none transition-opacity after:absolute after:left-1/2 after:top-1/2 after:size-24px after:-translate-x-1/2 after:-translate-y-1/2 hover:opacity-100 focus-visible:opacity-100 focus-visible:focus-ring"
           aria-label="Close"
         >
-          <X className="size-4" />
+          <X className="size-16px" />
         </button>
       ) : null}
     </div>

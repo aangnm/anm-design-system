@@ -51,9 +51,9 @@ export function RadioGroup({
     <fieldset
       disabled={disabled}
       aria-describedby={helperText ? helperId : undefined}
-      className={cn('m-0 flex min-w-0 flex-col border-0 p-0', className)}
+      className={cn('m-0px flex min-w-0px flex-col border-0 p-0px', className)}
     >
-      <legend className="mb-10px p-0 text-sm font-medium text-text-primary">{legend}</legend>
+      <legend className="mb-10px p-0px text-title-small font-medium text-text-primary">{legend}</legend>
       {helperText ? (
         <p id={helperId} className="mb-10px text-text-xs leading-5 text-text-secondary">
           {helperText}

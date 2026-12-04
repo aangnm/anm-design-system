@@ -21,16 +21,16 @@ export const Switch = forwardRef<HTMLInputElement, SwitchProps>(
     <label
       htmlFor={id}
       className={cn(
-        'relative inline-flex min-h-24px items-center gap-8px text-sm text-text-primary',
-        disabled ? 'cursor-not-allowed text-text-disabled' : 'group cursor-pointer pointer-coarse:after:absolute pointer-coarse:after:left-0 pointer-coarse:after:top-1/2 pointer-coarse:after:w-full pointer-coarse:after:h-48px pointer-coarse:after:min-w-48px pointer-coarse:after:-translate-y-1/2',
+        'relative inline-flex min-h-24px items-center gap-8px text-body-default text-text-primary',
+        disabled ? 'cursor-not-allowed text-text-disabled' : 'group cursor-pointer pointer-coarse:after:absolute pointer-coarse:after:left-0px pointer-coarse:after:top-1/2 pointer-coarse:after:w-full pointer-coarse:after:h-48px pointer-coarse:after:min-w-48px pointer-coarse:after:-translate-y-1/2',
         className,
       )}
     >
-      <span className="relative inline-flex h-5 w-9 shrink-0 items-center">
+      <span className="relative inline-flex h-20px w-36px shrink-0 items-center">
         <input ref={ref} id={id} type="checkbox" role="switch" disabled={disabled} className="peer sr-only" {...props} />
         <span
           className={cn(
-            'absolute inset-0 rounded-full border border-border-default bg-interactive-default transition-colors state-layer group-hover:state-hover',
+            'absolute inset-0px rounded-full border border-border-default bg-interactive-default transition-colors state-layer group-hover:state-hover',
             'peer-checked:border-transparent peer-checked:bg-interactive-primary peer-checked:[--state-on:var(--interactive-primary-foreground)]',
             'peer-focus-visible:focus-ring',
             'peer-disabled:border-transparent peer-disabled:bg-interactive-disabled peer-checked:peer-disabled:bg-interactive-disabled',
@@ -38,8 +38,9 @@ export const Switch = forwardRef<HTMLInputElement, SwitchProps>(
         />
         <span
           className={cn(
-            'pointer-events-none relative ml-[2px] size-4 rounded-full bg-icon-muted transition-transform duration-base',
-            'peer-checked:translate-x-4 peer-checked:bg-interactive-primary-foreground',
+            'pointer-events-none relative ml-[2px] size-16px rounded-full bg-icon-muted transition-transform duration-base',
+            'peer-checked:translate-x-16px peer-checked:bg-interactive-primary-foreground',
+            // lint-tokens-ignore: arbitrary-colour — Switch's raw disabled knob colour is deliberate (see its Figma description)
             'peer-disabled:bg-[#404040] peer-checked:peer-disabled:bg-[#404040]',
           )}
         />

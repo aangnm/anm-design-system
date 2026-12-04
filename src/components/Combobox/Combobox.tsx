@@ -32,8 +32,8 @@ const comboboxVariants = cva(
     variants: {
       size: {
         sm: 'h-control-sm rounded-sm pl-10px pr-32px text-text-xs leading-5',
-        md: 'h-control-md rounded-md pl-12px pr-32px text-sm',
-        lg: 'h-control-lg rounded-md pl-16px pr-40px text-base',
+        md: 'h-control-md rounded-md pl-12px pr-32px text-body-default',
+        lg: 'h-control-lg rounded-md pl-16px pr-40px text-body-large',
       },
     },
     defaultVariants: { size: 'md' },
@@ -175,7 +175,7 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(
         className={cn(
           'relative w-full',
           // Touch: extend the hit area to 48px without changing the visual.
-          '[@media(pointer:coarse)]:before:absolute [@media(pointer:coarse)]:before:inset-x-0 [@media(pointer:coarse)]:before:top-1/2 [@media(pointer:coarse)]:before:h-48px [@media(pointer:coarse)]:before:-translate-y-1/2',
+          '[@media(pointer:coarse)]:before:absolute [@media(pointer:coarse)]:before:inset-x-0px [@media(pointer:coarse)]:before:top-1/2 [@media(pointer:coarse)]:before:h-48px [@media(pointer:coarse)]:before:-translate-y-1/2',
           wrapperClassName,
         )}
       >
@@ -211,7 +211,7 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(
         />
         <ChevronDown
           className={cn(
-            'pointer-events-none absolute right-12px top-1/2 size-4 -translate-y-1/2 transition-transform duration-base',
+            'pointer-events-none absolute right-12px top-1/2 size-16px -translate-y-1/2 transition-transform duration-base',
             size === 'lg' && 'right-16px',
             disabled ? 'text-text-disabled' : open ? 'rotate-180 text-text-secondary' : 'text-icon-muted',
           )}
@@ -223,7 +223,7 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(
             role="listbox"
             // Keep focus in the input while the pointer works the list.
             onMouseDown={(e) => e.preventDefault()}
-            className="absolute left-0 top-[calc(100%+6px)] z-[var(--z-index-dropdown)] w-full min-w-0 animate-pop-in"
+            className="absolute left-0px top-[calc(100%+6px)] z-[var(--z-index-dropdown)] w-full min-w-0px animate-pop-in"
           >
             {filtered.length ? (
               filtered.map((option, i) => (
@@ -237,7 +237,7 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(
                   onClick={() => pick(option)}
                   className={cn(
                     // Menu Item row styling (copied: MenuItem is a button with role=menuitem).
-                    'cursor-pointer rounded-sm px-12px py-6px text-sm text-text-primary',
+                    'cursor-pointer rounded-sm px-12px py-6px text-body-default text-text-primary',
                     i === active && 'bg-interactive-default',
                     option.value === value && 'font-medium',
                     option.disabled && 'pointer-events-none text-text-disabled',
@@ -247,7 +247,7 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(
                 </div>
               ))
             ) : (
-              <div className="px-12px py-6px text-sm text-text-secondary" role="presentation">
+              <div className="px-12px py-6px text-body-default text-text-secondary" role="presentation">
                 {emptyText}
               </div>
             )}

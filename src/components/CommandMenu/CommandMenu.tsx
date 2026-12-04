@@ -136,7 +136,7 @@ export function CommandMenu({
         onMouseMove={() => setActive(i)}
         onClick={() => run(item)}
         className={cn(
-          "flex cursor-pointer items-center gap-10px rounded-sm px-10px py-8px text-sm leading-5 text-text-primary [&_svg]:size-4",
+          "flex cursor-pointer items-center gap-10px rounded-sm px-10px py-8px text-body-default leading-5 text-text-primary [&_svg]:size-16px",
           on && "bg-interactive-default",
         )}
       >
@@ -145,7 +145,7 @@ export function CommandMenu({
             {item.icon}
           </span>
         ) : null}
-        <span className="min-w-0 flex-1 truncate">{item.label}</span>
+        <span className="min-w-0px flex-1 truncate">{item.label}</span>
         {item.shortcut ? <Kbd keys={item.shortcut} aria-hidden /> : null}
       </li>
     );
@@ -172,7 +172,7 @@ export function CommandMenu({
       }}
     >
       <div className="flex items-center gap-10px border-b border-border-subtle px-16px">
-        <Search className="size-4 shrink-0 text-icon-muted" aria-hidden />
+        <Search className="size-16px shrink-0 text-icon-muted" aria-hidden />
         <input
           data-autofocus
           role="combobox"
@@ -185,13 +185,13 @@ export function CommandMenu({
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder={placeholder}
-          className="h-48px min-w-0 flex-1 bg-transparent text-base text-text-primary outline-none placeholder:text-text-secondary"
+          className="h-48px min-w-0px flex-1 bg-transparent text-body-large text-text-primary outline-none placeholder:text-text-secondary"
         />
       </div>
       {flat.length === 0 ? (
         <p
           role="status"
-          className="m-0 px-16px py-32px text-center text-sm text-text-secondary"
+          className="m-0px px-16px py-32px text-center text-body-default text-text-secondary"
         >
           {emptyMessage}
         </p>
@@ -200,13 +200,13 @@ export function CommandMenu({
           id={`${uid}-list`}
           role="listbox"
           aria-label="Commands"
-          className="m-0 max-h-[360px] list-none overflow-y-auto p-6px [scrollbar-width:thin]"
+          className="m-0px max-h-[360px] list-none overflow-y-auto p-6px [scrollbar-width:thin]"
         >
           {ask ? row(ask) : null}
           {filtered.map((g) => (
             <li key={g.heading} role="presentation">
               <p
-                className="m-0 px-10px pb-4px pt-10px text-text-xxs font-medium uppercase leading-4 tracking-wide text-text-secondary"
+                className="m-0px px-10px pb-4px pt-10px text-text-xxs font-medium uppercase leading-4 tracking-wide text-text-secondary"
                 aria-hidden
               >
                 {g.heading}
@@ -214,7 +214,7 @@ export function CommandMenu({
               <ul
                 role="group"
                 aria-label={g.heading}
-                className="m-0 list-none p-0"
+                className="m-0px list-none p-0px"
               >
                 {g.items.map(row)}
               </ul>
@@ -243,11 +243,11 @@ export function CommandMenu({
   return createPortal(
     <>
       <div
-        className="fixed inset-0 z-[var(--z-index-scrim)] bg-surface-scrim opacity-scrim animate-fade-in"
+        className="fixed inset-0px z-[var(--z-index-scrim)] bg-surface-scrim opacity-scrim animate-fade-in"
         onClick={() => onOpenChange(false)}
         aria-hidden
       />
-      <div className="pointer-events-none fixed inset-0 z-[var(--z-index-modal)] flex justify-center px-16px pt-[15vh]">
+      <div className="pointer-events-none fixed inset-0px z-[var(--z-index-modal)] flex justify-center px-16px pt-[15vh]">
         <div className="pointer-events-auto h-fit">{panel}</div>
       </div>
     </>,

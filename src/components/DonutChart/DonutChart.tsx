@@ -81,7 +81,7 @@ export function DonutChart({ parts, unit, centerLabel = true, formatValue = (v) 
           })}
         </svg>
         {centerLabel ? (
-          <div className="absolute inset-0 flex flex-col items-center justify-center">
+          <div className="absolute inset-0px flex flex-col items-center justify-center">
             <span className="text-text-xl font-semibold leading-7 text-text-primary">{formatValue(total)}</span>
             {unit ? <span className="text-text-xxs leading-4 text-text-secondary">{unit}</span> : null}
           </div>

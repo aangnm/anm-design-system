@@ -1,6 +1,6 @@
 # anm design system
 
-> A design system for building products in Figma or in code, by hand or with AI agents, with a dedicated set for analytics dashboards. Package: @anm/design-system. Figma is the source of truth; each component below links to its full page (import, props, design notes).
+> A design system for building products in Figma or in code, by hand or with AI agents, with a dedicated set for analytics dashboards. Package: @anm/design-system. Tokens live in the repository as W3C DTCG JSON and are pushed to Figma; each component below links to its full page (import, props, design notes).
 
 The anm design system is for building products: by hand in Figma, by hand in code, or with **AI agents** prototyping in either. All three draw on the same components and tokens. Two sets get extra depth: **analytics dashboards** (charts, the Data Table, filters, date ranges, KPIs) and **AI elements** (chat, prompt input, reasoning, tool calls, sources, and agent runs, approvals and clarifying questions). This page is the short version of the rules, for designers, engineers and agents alike; every component's docs page adds its own **Design notes** from Figma (the "Why —" behind it).
 
@@ -54,6 +54,7 @@ Two attributes on any ancestor switch the whole subtree:
 - When an instruction is ambiguous, ask with a Clarifying Question instead of guessing: say what is ambiguous, offer up to four ready-made answers, and keep Skip.
 - A long task shows as a Run Card: the plan up front, each step's status in words, and Stop one click away.
 - Every factual claim can carry a Citation; Sources fold under the answer. Suggestions are full questions in the person's voice, three or four at most.
+- An empty chat opens with two to four Starter Cards, each saying what the answer will contain. Under a settled answer, Message Actions holds Copy, Regenerate and the ratings; Regenerate keeps the earlier answer, and a Branch Switcher steps between versions. Files travel as Attachment Chips, in Prompt Input before sending and above the person's message after.
 
 ## Copy
 
@@ -70,8 +71,8 @@ Every story runs as a test in CI with axe. To pass:
 
 ## Where things are decided
 
-- **Figma** ([anm Design System](https://www.figma.com/design/OSexn3GQ7oIOo7X2sGVlSb/anm-Design-System)) is the source of truth: tokens, component specs, and each page's **Code handoff** spec mapping Figma properties to React props.
-- **Repository:** `tokens/figma-export.json` is the reviewed token pull; `src/tokens/*` is generated from it and never edited by hand.
+- **Repository:** the source of truth for tokens. `tokens/` holds them as W3C DTCG JSON, changed by pull request; `src/tokens/*` is generated from it and never edited by hand, and Figma variables are pushed from it.
+- **Figma** ([anm Design System](https://www.figma.com/design/OSexn3GQ7oIOo7X2sGVlSb/anm-Design-System)): where design is explored, plus component specs and each page's **Code handoff** spec mapping Figma properties to React props.
 
 ## Components
 

@@ -105,7 +105,7 @@ export function DetailedLineChart({
             <span key={t}>{formatChartNumber(t, 1)}</span>
           ))}
         </div>
-        <div ref={plotRef} className={cn('flex flex-col gap-6px', !fixedWidth && 'min-w-0 flex-1')}>
+        <div ref={plotRef} className={cn('flex flex-col gap-6px', !fixedWidth && 'min-w-0px flex-1')}>
           <div
             className="relative"
             style={{ width, height }}

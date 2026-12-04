@@ -1,11 +1,12 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { useState, type ReactNode } from 'react'
 import { Button } from '../components/Button'
-import tokens from '../../tokens/figma-export.json'
+import tokens from '../tokens/tokens.json'
 import usage from '../docs/token-usage.json'
 
-// Foundations: the token layer, rendered from tokens/figma-export.json (the
-// reviewed Figma pull) so these pages can never drift from the CSS. Every
+// Foundations: the token layer, rendered from src/tokens/tokens.json (every
+// token resolved per mode, generated from tokens/) so these pages can never
+// drift from the CSS. Every
 // swatch and specimen uses the live CSS variable, so it follows the toolbar's
 // theme and density. "Used by" comes from src/docs/token-usage.json
 // (scripts/build-docs.mjs scans the component source).
@@ -25,12 +26,12 @@ const css = (name: string) => name.replace(/\//g, '-')
 
 function Page({ title, intro, children }: { title: string; intro: ReactNode; children: ReactNode }) {
   return (
-    <div className="-m-8 min-h-screen bg-surface-page px-24px py-40px md:px-48px">
+    <div className="-m-32px min-h-screen bg-surface-page px-24px py-40px md:px-48px">
       <div className="mx-auto flex max-w-[1040px] flex-col gap-32px">
         <header className="flex flex-col gap-8px">
           <span className="text-label-default font-semibold uppercase tracking-wider text-text-secondary">Foundations</span>
-          <h1 className="m-0 text-headline-large font-semibold text-text-primary">{title}</h1>
-          <p className="m-0 max-w-[720px] text-body-default text-text-secondary">{intro}</p>
+          <h1 className="m-0px text-headline-large font-semibold text-text-primary">{title}</h1>
+          <p className="m-0px max-w-[720px] text-body-default text-text-secondary">{intro}</p>
         </header>
         {children}
       </div>
@@ -42,8 +43,8 @@ function Section({ title, note, children }: { title: string; note?: string; chil
   return (
     <section className="flex flex-col gap-12px">
       <div className="flex flex-col gap-4px">
-        <h2 className="m-0 text-title-default font-semibold text-text-primary">{title}</h2>
-        {note ? <p className="m-0 max-w-[720px] text-body-small text-text-secondary">{note}</p> : null}
+        <h2 className="m-0px text-title-default font-semibold text-text-primary">{title}</h2>
+        {note ? <p className="m-0px max-w-[720px] text-body-small text-text-secondary">{note}</p> : null}
       </div>
       {children}
     </section>

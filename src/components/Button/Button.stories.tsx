@@ -38,7 +38,7 @@ const forcedFocus = 'focus-ring!'
 /** Mirrors the Figma grid: Type x Size rows, State columns (Default, Hover, Focus, Disabled, Loading). */
 export const AllVariants: Story = {
   render: () => (
-    <div className="flex flex-col gap-16px bg-surface-page p-8">
+    <div className="flex flex-col gap-16px bg-surface-page p-32px">
       <div className="grid grid-cols-[96px_repeat(5,120px)] gap-x-16px text-text-caption leading-4 text-text-secondary">
         <span />
         {['Default', 'Hover', 'Focus', 'Disabled', 'Loading'].map((s) => (
@@ -65,10 +65,10 @@ export const AllVariants: Story = {
 
 export const WithIcons: Story = {
   render: () => (
-    <div className="flex items-center gap-16px bg-surface-page p-8">
-      <Button size="sm" leadingIcon={<Plus className="size-4" />}>New</Button>
-      <Button leadingIcon={<Plus className="size-4" />}>New</Button>
-      <Button size="lg" leadingIcon={<Plus className="size-4" />}>New</Button>
+    <div className="flex items-center gap-16px bg-surface-page p-32px">
+      <Button size="sm" leadingIcon={<Plus className="size-16px" />}>New</Button>
+      <Button leadingIcon={<Plus className="size-16px" />}>New</Button>
+      <Button size="lg" leadingIcon={<Plus className="size-16px" />}>New</Button>
     </div>
   ),
 }

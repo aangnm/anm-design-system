@@ -32,7 +32,7 @@ const forced = {
 
 export const ValueByState: Story = {
   render: () => (
-    <div className="flex flex-col gap-16px bg-surface-page p-8">
+    <div className="flex flex-col gap-16px bg-surface-page p-32px">
       <div className="grid grid-cols-[120px_repeat(4,120px)] text-text-caption leading-4 text-text-secondary">
         <span />
         {Object.keys(forced).map((s) => (

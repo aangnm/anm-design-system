@@ -82,7 +82,7 @@ export function GaugeChart({
           ) : null}
           {tIn && tOut ? <line x1={tIn.x} y1={tIn.y} x2={tOut.x} y2={tOut.y} stroke="var(--text-primary)" strokeWidth={2} strokeLinecap="round" /> : null}
         </svg>
-        <div className="absolute inset-x-0 bottom-0 flex flex-col items-center">
+        <div className="absolute inset-x-0px bottom-0px flex flex-col items-center">
           <span className="text-title-large font-semibold tabular-nums text-text-primary">{formatValue(value)}</span>
           <span className="text-text-xs leading-5 text-text-secondary">{label}</span>
         </div>

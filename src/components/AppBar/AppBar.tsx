@@ -35,7 +35,7 @@ export function AppBar({ onMenu, menuLabel = 'Open menu', center, trailing, clas
         aria-label={menuLabel}
         className="inline-flex size-48px items-center justify-center rounded-md text-icon-default outline-none transition-colors state-layer hover:state-hover active:state-pressed focus-visible:focus-ring"
       >
-        <MenuIcon className="size-6" aria-hidden />
+        <MenuIcon className="size-24px" aria-hidden />
       </button>
       {center}
       <div className="flex size-48px items-center justify-center">{trailing}</div>

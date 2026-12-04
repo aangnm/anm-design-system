@@ -20,7 +20,7 @@ export function Navbar({ className, brand, actions, children, ...props }: Navbar
   return (
     <nav
       className={cn(
-        'flex h-14 w-full items-center justify-between border-b border-border-subtle bg-surface-container px-24px',
+        'flex h-56px w-full items-center justify-between border-b border-border-subtle bg-surface-container px-24px',
         className,
       )}
       {...props}
@@ -42,8 +42,8 @@ export const NavbarLink = forwardRef<HTMLAnchorElement, NavbarLinkProps>(
       ref={ref}
       aria-current={active ? 'page' : undefined}
       className={cn(
-        'relative inline-flex h-24px items-center rounded-xs text-sm font-medium outline-none transition-colors focus-visible:focus-ring',
-        'pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:top-1/2 pointer-coarse:after:h-48px pointer-coarse:after:-translate-y-1/2',
+        'relative inline-flex h-24px items-center rounded-xs text-title-small font-medium outline-none transition-colors focus-visible:focus-ring',
+        'pointer-coarse:after:absolute pointer-coarse:after:inset-x-0px pointer-coarse:after:top-1/2 pointer-coarse:after:h-48px pointer-coarse:after:-translate-y-1/2',
         active ? 'text-text-primary' : 'text-text-secondary hover:text-text-primary',
         className,
       )}

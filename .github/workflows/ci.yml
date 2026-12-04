@@ -21,12 +21,18 @@ jobs:
       - name: Typecheck
         run: npm run typecheck
 
-      - name: Generated tokens match the export
-        # src/tokens/* must be exactly what the transform makes from
-        # tokens/figma-export.json — never hand-edited.
+      - name: Tokens are valid and the generated files match
+        # tokens/ (W3C DTCG) is the source of truth. Fails on a broken alias,
+        # a malformed value, a file out of canonical layout, or src/tokens/*
+        # differing from what the transform makes (never hand-edited).
         run: |
-          npm run tokens:transform
+          npm run tokens:check
           git diff --exit-code -- src/tokens
+
+      - name: Components use tokens
+        # Fails on raw Tailwind classes that bypass the token layer
+        # (text-sm, p-4, bg-red-500, [#hex], ring-*).
+        run: npm run lint:tokens
 
       - name: Library build
         run: npm run build

@@ -54,7 +54,7 @@ export function HorizontalBarChart({
       {rows.map((d) => (
         <div key={d.label} className="contents">
           <span className="truncate py-6px text-text-xs leading-5 text-text-secondary">{d.label}</span>
-          <div className="flex min-w-0 items-center gap-8px">
+          <div className="flex min-w-0px items-center gap-8px">
             <div
               className={cn('h-12px shrink-0 rounded-r-xs', highlight && d.label !== highlight ? 'bg-icon-muted' : 'bg-chart-series-1')}
               style={{ width: `calc((100% - 80px) * ${Math.max(0, d.value) / top})` }}

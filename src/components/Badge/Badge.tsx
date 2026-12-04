@@ -14,11 +14,13 @@ import { cn } from '@/lib/utils'
 const badgeVariants = cva('inline-flex h-20px min-w-20px items-center justify-center rounded-pill px-6px text-text-xxs font-medium leading-4', {
   variants: {
     color: {
+      // lint-tokens-ignore-start: palette-colour — literal white/black label on solid status fills, deliberate (see the Badge description in Figma)
       neutral: 'bg-surface-container-high text-text-primary',
       success: 'bg-semantic-success text-white',
       warning: 'bg-semantic-warning text-black',
       error: 'bg-semantic-error text-white',
       info: 'bg-semantic-info text-white',
+      // lint-tokens-ignore-end
     },
   },
   defaultVariants: {

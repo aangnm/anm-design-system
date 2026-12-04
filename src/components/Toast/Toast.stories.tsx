@@ -8,7 +8,7 @@ const meta: Meta<typeof Toast> = {
   args: { title: 'Saved', description: 'Your changes were saved.' },
   decorators: [
     (Story) => (
-      <div className="bg-surface-page p-8">
+      <div className="bg-surface-page p-32px">
         <Story />
       </div>
     ),

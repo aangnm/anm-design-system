@@ -25,7 +25,7 @@ const items = (
 
 export const Closed: Story = {
   render: () => (
-    <div className="bg-surface-page p-8">
+    <div className="bg-surface-page p-32px">
       <DropdownMenu label="Options">{items}</DropdownMenu>
     </div>
   ),
@@ -33,7 +33,7 @@ export const Closed: Story = {
 
 export const Open: Story = {
   render: () => (
-    <div className="h-[280px] bg-surface-page p-8">
+    <div className="h-[280px] bg-surface-page p-32px">
       <DropdownMenu label="Options" defaultOpen>
         {items}
       </DropdownMenu>
@@ -47,7 +47,7 @@ function SearchableExample() {
   const [selected, setSelected] = useState<string | null>(null)
   const names = ['Sales', 'Commissions', 'Subscriptions', 'Refunds']
   return (
-    <div className="h-[340px] bg-surface-page p-8">
+    <div className="h-[340px] bg-surface-page p-32px">
       <DropdownMenu label={selected ?? 'Options'} defaultOpen searchable onClear={() => setSelected(null)}>
         {names.map((name) => (
           <MenuItem
