@@ -268,7 +268,7 @@ const MOTION_USE: Record<string, [string, string]> = {
 const MOTION_RULES: [string, string, string][] = [
   ['Enter only', 'animate-pop-in', 'Menus, popovers, tooltips and dialogs fade in and scale up from 98%. Closing is instant, so nothing waits on an animation to leave.'],
   ['Travel', 'animate-slide-in-right · animate-slide-in-up', 'Drawer and Bottom Sheet slide in from their own edge on easing/emphasized; their scrim fades in (animate-fade-in). Toasts rise 4px (animate-rise-in).'],
-  ['Reduced motion', 'styles.css', 'One global rule: transitions and enter animations go instant and pulses stop after one pass. Spinners keep turning, at 1.5s, because they are the only sign work is still happening. Components never add motion-safe: themselves.'],
+  ['Reduced motion', 'theme.css', 'One global rule: transitions and enter animations go instant and pulses stop after one pass. Spinners keep turning, at 1.5s, because they are the only sign work is still happening. Components never add motion-safe: themselves.'],
   ['Never alone', '', 'Motion never carries meaning by itself: a state change also changes words, an icon or a shape.'],
 ]
 

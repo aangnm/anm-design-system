@@ -4,15 +4,37 @@ import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import dts from 'vite-plugin-dts'
 import { resolve } from 'node:path'
+import { readFileSync } from 'node:fs'
+import type { Plugin } from 'vite'
 import { storybookTest } from '@storybook/addon-vitest/vitest-plugin'
 import { playwright } from '@vitest/browser-playwright'
 
 const root = import.meta.dirname
 
+// Publishes the theme for apps that run their own Tailwind v4 build:
+// dist/theme.css is src/theme.css with its token imports inlined, plus an
+// @source so the app's Tailwind also generates every class the components
+// use (Tailwind skips node_modules unless told). dist/tokens.json is every
+// token resolved per mode, for charts, canvas and tooling.
+function publishTheme(): Plugin {
+  const read = (p: string) => readFileSync(resolve(root, p), 'utf-8')
+  return {
+    name: 'anm-publish-theme',
+    apply: 'build',
+    generateBundle() {
+      const theme = read('src/theme.css').replace(/@import '\.\/(tokens\/[\w.-]+\.css)';\n/g, (_, file) => read(`src/${file}`) + '\n')
+      if (/^@import/m.test(theme)) throw new Error('src/theme.css: an @import was not inlined')
+      this.emitFile({ type: 'asset', fileName: 'theme.css', source: `@source './index.js';\n\n${theme}` })
+      this.emitFile({ type: 'asset', fileName: 'tokens.json', source: read('src/tokens/tokens.json') })
+    },
+  }
+}
+
 export default defineConfig({
   plugins: [
     react(),
     tailwindcss(),
+    publishTheme(),
     dts({
       include: ['src'],
       exclude: ['src/**/*.stories.tsx'],
@@ -55,7 +77,7 @@ export default defineConfig({
           headless: true,
           // Reduced motion (Figma v1.9): enter animations and transitions run
           // in 1ms, so axe never measures an overlay mid-fade. It also keeps
-          // the global reduced-motion rule in styles.css under test.
+          // the global reduced-motion rule in theme.css under test.
           provider: playwright({ contextOptions: { reducedMotion: 'reduce' } }),
           instances: [{ browser: 'chromium' as const }],
         },

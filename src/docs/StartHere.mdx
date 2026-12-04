@@ -6,6 +6,8 @@ import { Meta } from '@storybook/addon-docs/blocks'
 
 The anm design system is for building products: by hand in Figma, by hand in code, or with **AI agents** prototyping in either. All three draw on the same components and tokens. Two sets get extra depth: **analytics dashboards** (charts, the Data Table, filters, date ranges, KPIs) and **AI elements** (chat, prompt input, reasoning, tool calls, sources, and agent runs, approvals and clarifying questions). This page is the short version of the rules, for designers, engineers and agents alike; every component's docs page adds its own **Design notes** from Figma (the "Why —" behind it).
 
+**Work in progress.** The system is young and changing: components, props and tokens can change between versions without a deprecation period, it is not on npm yet, and some screens will need something it doesn't have. If a component is missing, wrong or unclear, build the smallest local workaround from tokens and existing components, and report the gap rather than forking the component.
+
 Machine-readable index: [`/llms.txt`](./llms.txt) lists every component with its import and design notes in one plain-text file; [`/llms-full.txt`](./llms-full.txt) inlines every component page (when to use it, props, keyboard, design notes) for one-fetch loading. Each component page says when to use it and what to try instead; read that before picking a component.
 
 ## Use what exists
@@ -20,6 +22,18 @@ Machine-readable index: [`/llms.txt`](./llms.txt) lists every component with its
 import '@anm/design-system/styles.css' // once, at the app root
 import { Button, Stat, LineChart } from '@anm/design-system'
 ```
+
+**Using Tailwind v4 in your app?** Import the theme instead of `styles.css`, so your own code gets the same token classes (`bg-surface-page`, `p-16px`, `text-body-default`, `h-control-md` …) from one Tailwind build:
+
+```css
+/* your app's main CSS file */
+@import 'tailwindcss';
+@import '@anm/design-system/theme.css';
+```
+
+The theme points Tailwind at the package's components, so their classes are generated too; import it instead of `styles.css`, not as well. Every token resolved per mode is also available as JSON: `import tokens from '@anm/design-system/tokens.json'`.
+
+The font is Inter, which the package does not load: add it from Google Fonts or `@fontsource/inter`.
 
 Two attributes on any ancestor switch the whole subtree:
 

@@ -1,6 +1,8 @@
 # anm design system
 
-Tokens and React components generated from [anm Design System](https://www.figma.com/design/OSexn3GQ7oIOo7X2sGVlSb/anm-Design-System), the canonical Figma file.
+Design tokens and React components, with a matching Figma library ([anm Design System](https://www.figma.com/design/OSexn3GQ7oIOo7X2sGVlSb/anm-Design-System)).
+
+**Work in progress.** The system is young and changing: components, props and tokens can change between versions without a deprecation period, it is not on npm yet, and some screens will need something it doesn't have. If a component is missing, wrong or unclear, build the smallest local workaround from tokens and existing components, and open an issue rather than forking the component.
 
 **What it's for:** building products, whether a designer or engineer works by hand in Figma or in code, or AI agents prototype in either. It includes a dedicated set for analytics dashboards (charts, tables, KPIs, dashboard layouts). Everyone draws on the same components: each Figma component carries a `Why —` note and a Code handoff spec mapping its properties to props, and every state is a Storybook story, so a person or an agent reuses what exists instead of guessing.
 
@@ -9,6 +11,16 @@ Tokens and React components generated from [anm Design System](https://www.figma
 ## Status
 
 Token pipeline is live (color, spacing, radius, type, motion, breakpoints, elevation, opacity, z-index, focus, density). Every component in the Figma file has a code counterpart (Sidebar / Alt and Navbar / Mobile through another component, on purpose), in Storybook for both themes. See [Roadmap](#roadmap).
+
+## Use it in an app
+
+Not on npm yet: build a tarball with `npm run build && npm pack` and install it with `npm install <path>/anm-design-system-0.1.0.tgz`. Needs React 19, and the Inter font loaded by the app.
+
+- **Without Tailwind:** `import '@anm/design-system/styles.css'` once at the app root. Compiled CSS for every component.
+- **With Tailwind v4:** in the app's CSS, `@import 'tailwindcss';` then `@import '@anm/design-system/theme.css';` (instead of `styles.css`). The app's own code gets the token classes (`bg-surface-page`, `p-16px`, `text-body-default` …) and the components' classes come from the same build.
+- **Tokens as data:** `@anm/design-system/tokens.json`, every token resolved per mode.
+
+Theme and density are attributes on any ancestor: `data-theme="light|high-contrast"` (dark is the default), `data-density="compact"`.
 
 ## Quality checks
 
@@ -108,7 +120,8 @@ src/components/<Name>/
   <Name>.stories.tsx         Storybook states, mirrors the Figma variant grid
   index.ts
 src/lib/utils.ts             cn() (clsx + tailwind-merge)
-src/styles.css               entry point: Tailwind + tokens
+src/theme.css                the theme: tokens, utilities, motion (published as theme.css)
+src/styles.css               library CSS entry: Tailwind + theme.css (published as styles.css)
 src/index.ts                 package barrel export
 ```
 

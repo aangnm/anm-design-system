@@ -13,7 +13,9 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
-    "./styles.css": "./dist/index.css"
+    "./styles.css": "./dist/index.css",
+      "./theme.css": "./dist/theme.css",
+      "./tokens.json": "./dist/tokens.json"
   },
   "files": [
     "dist"

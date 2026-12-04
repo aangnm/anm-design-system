@@ -10,7 +10,7 @@ import { cn } from '@/lib/utils'
 // Disabled are real browser states here (:hover, :focus-visible, [disabled])
 // rather than separate props — only Loading needs one, since there's no
 // native HTML state for it. Hover and pressed are state layers (see
-// `state-layer` in styles.css): the label colour at 8% / 12% over the fill,
+// `state-layer` in theme.css): the label colour at 8% / 12% over the fill,
 // the same for every Type — there are no hover colour tokens.
 
 // Sizes use the Figma spacing tokens directly (px-16px, not px-4 — see the
