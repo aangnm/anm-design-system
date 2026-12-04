@@ -106,8 +106,9 @@ Every story runs as a test in CI with axe. To pass:
 
 ```tsx
 import { ApprovalRequest } from '@anm/design-system'
-import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+Styles, once per app: `@import '@anm/design-system/theme.css';` after `@import 'tailwindcss';` in the app's CSS (Tailwind v4), or `import '@anm/design-system/styles.css'` without Tailwind. See USING.md.
 
 ### Props
 
@@ -163,8 +164,9 @@ Why — Tool Call’s Approval state is for one step inside a running thread; th
 
 ```tsx
 import { AttachmentChip } from '@anm/design-system'
-import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+Styles, once per app: `@import '@anm/design-system/theme.css';` after `@import 'tailwindcss';` in the app's CSS (Tailwind v4), or `import '@anm/design-system/styles.css'` without Tailwind. See USING.md.
 
 ### Props
 
@@ -213,8 +215,9 @@ Why — a chip, not a link list, because an attachment is part of the message be
 
 ```tsx
 import { BranchSwitcher } from '@anm/design-system'
-import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+Styles, once per app: `@import '@anm/design-system/theme.css';` after `@import 'tailwindcss';` in the app's CSS (Tailwind v4), or `import '@anm/design-system/styles.css'` without Tailwind. See USING.md.
 
 ### Props
 
@@ -260,8 +263,9 @@ Why — the position is a short count, not dots, so it stays readable at any num
 
 ```tsx
 import { ChatMessage } from '@anm/design-system'
-import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+Styles, once per app: `@import '@anm/design-system/theme.css';` after `@import 'tailwindcss';` in the app's CSS (Tailwind v4), or `import '@anm/design-system/styles.css'` without Tailwind. See USING.md.
 
 ### Props
 
@@ -314,8 +318,9 @@ Copy rules for agent output — say what happened in plain words ("I couldn't re
 
 ```tsx
 import { ClarifyingQuestion } from '@anm/design-system'
-import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+Styles, once per app: `@import '@anm/design-system/theme.css';` after `@import 'tailwindcss';` in the app's CSS (Tailwind v4), or `import '@anm/design-system/styles.css'` without Tailwind. See USING.md.
 
 ### Props
 
@@ -370,8 +375,9 @@ Why — an agent that guesses on an ambiguous instruction does the wrong work qu
 
 ```tsx
 import { ContextMeter } from '@anm/design-system'
-import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+Styles, once per app: `@import '@anm/design-system/theme.css';` after `@import 'tailwindcss';` in the app's CSS (Tailwind v4), or `import '@anm/design-system/styles.css'` without Tailwind. See USING.md.
 
 ### Props
 
@@ -417,8 +423,9 @@ Why — people lose earlier messages without warning when a context window fills
 
 ```tsx
 import { MessageActions } from '@anm/design-system'
-import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+Styles, once per app: `@import '@anm/design-system/theme.css';` after `@import 'tailwindcss';` in the app's CSS (Tailwind v4), or `import '@anm/design-system/styles.css'` without Tailwind. See USING.md.
 
 ### Props
 
@@ -468,8 +475,9 @@ Why — Ghost Icon Buttons at SM so the row never competes with the answer. The 
 
 ```tsx
 import { ModelSelector } from '@anm/design-system'
-import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+Styles, once per app: `@import '@anm/design-system/theme.css';` after `@import 'tailwindcss';` in the app's CSS (Tailwind v4), or `import '@anm/design-system/styles.css'` without Tailwind. See USING.md.
 
 ### Props
 
@@ -516,8 +524,9 @@ Why — people choose between speed, depth and cost, not version numbers. Each o
 
 ```tsx
 import { PromptInput } from '@anm/design-system'
-import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+Styles, once per app: `@import '@anm/design-system/theme.css';` after `@import 'tailwindcss';` in the app's CSS (Tailwind v4), or `import '@anm/design-system/styles.css'` without Tailwind. See USING.md.
 
 ### Props
 
@@ -571,8 +580,9 @@ Why — prompts range from three words to a pasted brief, so the field starts at
 
 ```tsx
 import { Reasoning } from '@anm/design-system'
-import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+Styles, once per app: `@import '@anm/design-system/theme.css';` after `@import 'tailwindcss';` in the app's CSS (Tailwind v4), or `import '@anm/design-system/styles.css'` without Tailwind. See USING.md.
 
 ### Props
 
@@ -617,8 +627,9 @@ Why — showing the steps builds trust and lets people catch a wrong assumption 
 
 ```tsx
 import { RunCard } from '@anm/design-system'
-import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+Styles, once per app: `@import '@anm/design-system/theme.css';` after `@import 'tailwindcss';` in the app's CSS (Tailwind v4), or `import '@anm/design-system/styles.css'` without Tailwind. See USING.md.
 
 ### Props
 
@@ -668,8 +679,9 @@ Why — a long agent task must stay legible and interruptible. The plan is shown
 
 ```tsx
 import { Sources } from '@anm/design-system'
-import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+Styles, once per app: `@import '@anm/design-system/theme.css';` after `@import 'tailwindcss';` in the app's CSS (Tailwind v4), or `import '@anm/design-system/styles.css'` without Tailwind. See USING.md.
 
 ### Props
 
@@ -713,8 +725,9 @@ Why — an agent's claim is only as good as what it read, so every factual sente
 
 ```tsx
 import { StarterCards } from '@anm/design-system'
-import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+Styles, once per app: `@import '@anm/design-system/theme.css';` after `@import 'tailwindcss';` in the app's CSS (Tailwind v4), or `import '@anm/design-system/styles.css'` without Tailwind. See USING.md.
 
 ### Props
 
@@ -759,8 +772,9 @@ Why — an empty prompt box asks people to guess what the agent can do. Suggesti
 
 ```tsx
 import { Suggestions } from '@anm/design-system'
-import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+Styles, once per app: `@import '@anm/design-system/theme.css';` after `@import 'tailwindcss';` in the app's CSS (Tailwind v4), or `import '@anm/design-system/styles.css'` without Tailwind. See USING.md.
 
 ### Props
 
@@ -805,8 +819,9 @@ Why — a blank prompt box is the hardest screen in an AI product: people do not
 
 ```tsx
 import { ToolCall } from '@anm/design-system'
-import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+Styles, once per app: `@import '@anm/design-system/theme.css';` after `@import 'tailwindcss';` in the app's CSS (Tailwind v4), or `import '@anm/design-system/styles.css'` without Tailwind. See USING.md.
 
 ### Props
 
@@ -858,8 +873,9 @@ Why — an agent acting on someone's data must show what it did, in words first 
 
 ```tsx
 import { Accordion } from '@anm/design-system'
-import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+Styles, once per app: `@import '@anm/design-system/theme.css';` after `@import 'tailwindcss';` in the app's CSS (Tailwind v4), or `import '@anm/design-system/styles.css'` without Tailwind. See USING.md.
 
 Also accepts every attribute of `HTMLAttributes<HTMLDivElement>` (spread onto the root element).
 
@@ -905,8 +921,9 @@ Size — MD is the original (14px title, flush to the edges, for desktop and den
 
 ```tsx
 import { AccordionItem } from '@anm/design-system'
-import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+Styles, once per app: `@import '@anm/design-system/theme.css';` after `@import 'tailwindcss';` in the app's CSS (Tailwind v4), or `import '@anm/design-system/styles.css'` without Tailwind. See USING.md.
 
 ### Props
 
@@ -963,8 +980,9 @@ Size — MD is the original (14px title, flush to the edges, for desktop and den
 
 ```tsx
 import { Avatar } from '@anm/design-system'
-import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+Styles, once per app: `@import '@anm/design-system/theme.css';` after `@import 'tailwindcss';` in the app's CSS (Tailwind v4), or `import '@anm/design-system/styles.css'` without Tailwind. See USING.md.
 
 ### Props
 
@@ -1008,8 +1026,9 @@ Why — The status dot carries a 2px surface/page stroke so it reads as cut out 
 
 ```tsx
 import { Badge } from '@anm/design-system'
-import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+Styles, once per app: `@import '@anm/design-system/theme.css';` after `@import 'tailwindcss';` in the app's CSS (Tailwind v4), or `import '@anm/design-system/styles.css'` without Tailwind. See USING.md.
 
 ### Props
 
@@ -1052,8 +1071,9 @@ Label — a text property (the count). A Badge nested inside another component, 
 
 ```tsx
 import { Button } from '@anm/design-system'
-import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+Styles, once per app: `@import '@anm/design-system/theme.css';` after `@import 'tailwindcss';` in the app's CSS (Tailwind v4), or `import '@anm/design-system/styles.css'` without Tailwind. See USING.md.
 
 ### Props
 
@@ -1115,8 +1135,9 @@ Trailing icon — a boolean plus its own icon swap (Trailing icon · Icon, chevr
 
 ```tsx
 import { ButtonGroup } from '@anm/design-system'
-import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+Styles, once per app: `@import '@anm/design-system/theme.css';` after `@import 'tailwindcss';` in the app's CSS (Tailwind v4), or `import '@anm/design-system/styles.css'` without Tailwind. See USING.md.
 
 ### Props
 
@@ -1161,8 +1182,9 @@ Why — buttons that act on the same thing should read as one object. The group 
 
 ```tsx
 import { Checkbox } from '@anm/design-system'
-import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+Styles, once per app: `@import '@anm/design-system/theme.css';` after `@import 'tailwindcss';` in the app's CSS (Tailwind v4), or `import '@anm/design-system/styles.css'` without Tailwind. See USING.md.
 
 ### Props
 
@@ -1210,8 +1232,9 @@ Hover — on Checked and Indeterminate the box keeps interactive/primary and gai
 
 ```tsx
 import { ChoiceTile } from '@anm/design-system'
-import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+Styles, once per app: `@import '@anm/design-system/theme.css';` after `@import 'tailwindcss';` in the app's CSS (Tailwind v4), or `import '@anm/design-system/styles.css'` without Tailwind. See USING.md.
 
 ### Props
 
@@ -1266,8 +1289,9 @@ Hit area — the visual is the target: MD 48 and LG 56 are both above hit/touch.
 
 ```tsx
 import { Combobox } from '@anm/design-system'
-import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+Styles, once per app: `@import '@anm/design-system/theme.css';` after `@import 'tailwindcss';` in the app's CSS (Tailwind v4), or `import '@anm/design-system/styles.css'` without Tailwind. See USING.md.
 
 ### Props
 
@@ -1328,8 +1352,9 @@ Hit area — pointer: the whole field (32, 36 or 48 high by Size). On touch, ext
 
 ```tsx
 import { Counter } from '@anm/design-system'
-import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+Styles, once per app: `@import '@anm/design-system/theme.css';` after `@import 'tailwindcss';` in the app's CSS (Tailwind v4), or `import '@anm/design-system/styles.css'` without Tailwind. See USING.md.
 
 ### Props
 
@@ -1383,8 +1408,9 @@ Hit area — each button is 64 × 64, so no Hit area frame is needed.
 
 ```tsx
 import { CountRow } from '@anm/design-system'
-import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+Styles, once per app: `@import '@anm/design-system/theme.css';` after `@import 'tailwindcss';` in the app's CSS (Tailwind v4), or `import '@anm/design-system/styles.css'` without Tailwind. See USING.md.
 
 ### Props
 
@@ -1437,8 +1463,9 @@ Hit area — the Stepper's − and + are 48 × 48 (Stepper LG) inside the 64 row
 
 ```tsx
 import { DatePicker } from '@anm/design-system'
-import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+Styles, once per app: `@import '@anm/design-system/theme.css';` after `@import 'tailwindcss';` in the app's CSS (Tailwind v4), or `import '@anm/design-system/styles.css'` without Tailwind. See USING.md.
 
 ### Props
 
@@ -1489,8 +1516,9 @@ Hit area — pointer: each day cell is 30 × 30; the month arrows need 24 × 24.
 
 ```tsx
 import { DateRangePicker } from '@anm/design-system'
-import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+Styles, once per app: `@import '@anm/design-system/theme.css';` after `@import 'tailwindcss';` in the app's CSS (Tailwind v4), or `import '@anm/design-system/styles.css'` without Tailwind. See USING.md.
 
 ### Props
 
@@ -1543,8 +1571,9 @@ Accessibility — every day is a button named with its full date; start and end 
 
 ```tsx
 import { Divider } from '@anm/design-system'
-import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+Styles, once per app: `@import '@anm/design-system/theme.css';` after `@import 'tailwindcss';` in the app's CSS (Tailwind v4), or `import '@anm/design-system/styles.css'` without Tailwind. See USING.md.
 
 ### Props
 
@@ -1585,8 +1614,9 @@ Why — Orientation is a variant rather than two components, because the only di
 
 ```tsx
 import { FileUpload } from '@anm/design-system'
-import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+Styles, once per app: `@import '@anm/design-system/theme.css';` after `@import 'tailwindcss';` in the app's CSS (Tailwind v4), or `import '@anm/design-system/styles.css'` without Tailwind. See USING.md.
 
 ### Props
 
@@ -1633,8 +1663,9 @@ Hit area — pointer: the whole drop zone. On touch, extend the hit area to 48 �
 
 ```tsx
 import { FormField } from '@anm/design-system'
-import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+Styles, once per app: `@import '@anm/design-system/theme.css';` after `@import 'tailwindcss';` in the app's CSS (Tailwind v4), or `import '@anm/design-system/styles.css'` without Tailwind. See USING.md.
 
 ### Props
 
@@ -1684,8 +1715,9 @@ Contrast — label text/primary on surface/page 17.8:1 Light / 14.1 Dark; helper
 
 ```tsx
 import { IconButton } from '@anm/design-system'
-import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+Styles, once per app: `@import '@anm/design-system/theme.css';` after `@import 'tailwindcss';` in the app's CSS (Tailwind v4), or `import '@anm/design-system/styles.css'` without Tailwind. See USING.md.
 
 ### Props
 
@@ -1733,8 +1765,9 @@ Hit area — pointer: the button itself (32, 36 or 48 square). On touch, extend 
 
 ```tsx
 import { Input } from '@anm/design-system'
-import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+Styles, once per app: `@import '@anm/design-system/theme.css';` after `@import 'tailwindcss';` in the app's CSS (Tailwind v4), or `import '@anm/design-system/styles.css'` without Tailwind. See USING.md.
 
 ### Props
 
@@ -1781,8 +1814,9 @@ Hit area — pointer: the whole field (32, 36 or 48 high). On touch, extend the 
 
 ```tsx
 import { InputGroup } from '@anm/design-system'
-import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+Styles, once per app: `@import '@anm/design-system/theme.css';` after `@import 'tailwindcss';` in the app's CSS (Tailwind v4), or `import '@anm/design-system/styles.css'` without Tailwind. See USING.md.
 
 ### Props
 
@@ -1829,8 +1863,9 @@ Why — values with a unit or fixed prefix are typed more accurately when the fi
 
 ```tsx
 import { Kbd } from '@anm/design-system'
-import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+Styles, once per app: `@import '@anm/design-system/theme.css';` after `@import 'tailwindcss';` in the app's CSS (Tailwind v4), or `import '@anm/design-system/styles.css'` without Tailwind. See USING.md.
 
 ### Props
 
@@ -1871,8 +1906,9 @@ Why — shortcuts help only if they are visible where the action is. One key per
 
 ```tsx
 import { Link } from '@anm/design-system'
-import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+Styles, once per app: `@import '@anm/design-system/theme.css';` after `@import 'tailwindcss';` in the app's CSS (Tailwind v4), or `import '@anm/design-system/styles.css'` without Tailwind. See USING.md.
 
 ### Props
 
@@ -1918,8 +1954,9 @@ Hit area — pointer: 24px high as a standalone link. Links inside running text 
 
 ```tsx
 import { ListRow } from '@anm/design-system'
-import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+Styles, once per app: `@import '@anm/design-system/theme.css';` after `@import 'tailwindcss';` in the app's CSS (Tailwind v4), or `import '@anm/design-system/styles.css'` without Tailwind. See USING.md.
 
 ### Props
 
@@ -1969,8 +2006,9 @@ Hit area — 64 high and full width: the row is the target.
 
 ```tsx
 import { MultiSelect } from '@anm/design-system'
-import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+Styles, once per app: `@import '@anm/design-system/theme.css';` after `@import 'tailwindcss';` in the app's CSS (Tailwind v4), or `import '@anm/design-system/styles.css'` without Tailwind. See USING.md.
 
 ### Props
 
@@ -2030,8 +2068,9 @@ Hit area — pointer: the whole field (32, 36 or 48 high by Size). Each chip dis
 
 ```tsx
 import { PinField } from '@anm/design-system'
-import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+Styles, once per app: `@import '@anm/design-system/theme.css';` after `@import 'tailwindcss';` in the app's CSS (Tailwind v4), or `import '@anm/design-system/styles.css'` without Tailwind. See USING.md.
 
 ### Props
 
@@ -2085,8 +2124,9 @@ Hit area — each box is 56 high and about a quarter of the width: above hit/tou
 
 ```tsx
 import { Radio } from '@anm/design-system'
-import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+Styles, once per app: `@import '@anm/design-system/theme.css';` after `@import 'tailwindcss';` in the app's CSS (Tailwind v4), or `import '@anm/design-system/styles.css'` without Tailwind. See USING.md.
 
 ### Props
 
@@ -2133,8 +2173,9 @@ Hit area — pointer: the whole row, circle and label, 24 high. On touch, extend
 
 ```tsx
 import { RadioGroup } from '@anm/design-system'
-import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+Styles, once per app: `@import '@anm/design-system/theme.css';` after `@import 'tailwindcss';` in the app's CSS (Tailwind v4), or `import '@anm/design-system/styles.css'` without Tailwind. See USING.md.
 
 ### Props
 
@@ -2186,8 +2227,9 @@ Hit area — pointer: each option row, 24 high. On touch, extend the hit area to
 
 ```tsx
 import { Rating } from '@anm/design-system'
-import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+Styles, once per app: `@import '@anm/design-system/theme.css';` after `@import 'tailwindcss';` in the app's CSS (Tailwind v4), or `import '@anm/design-system/styles.css'` without Tailwind. See USING.md.
 
 ### Props
 
@@ -2228,8 +2270,9 @@ Why — Benchmark Table’s Status column already expresses this exact 3-point s
 
 ```tsx
 import { ScrollArea } from '@anm/design-system'
-import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+Styles, once per app: `@import '@anm/design-system/theme.css';` after `@import 'tailwindcss';` in the app's CSS (Tailwind v4), or `import '@anm/design-system/styles.css'` without Tailwind. See USING.md.
 
 ### Props
 
@@ -2275,8 +2318,9 @@ Why — native scrollbars can be invisible on macOS until you scroll, so a clipp
 
 ```tsx
 import { Search } from '@anm/design-system'
-import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+Styles, once per app: `@import '@anm/design-system/theme.css';` after `@import 'tailwindcss';` in the app's CSS (Tailwind v4), or `import '@anm/design-system/styles.css'` without Tailwind. See USING.md.
 
 ### Props
 
@@ -2325,8 +2369,9 @@ Hit area — pointer: the whole field (32, 36 or 48 high by Size). On touch, ext
 
 ```tsx
 import { SegmentedControl } from '@anm/design-system'
-import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+Styles, once per app: `@import '@anm/design-system/theme.css';` after `@import 'tailwindcss';` in the app's CSS (Tailwind v4), or `import '@anm/design-system/styles.css'` without Tailwind. See USING.md.
 
 ### Props
 
@@ -2374,8 +2419,9 @@ Hit area — pointer: each segment (32 high). On touch, extend the hit area to 4
 
 ```tsx
 import { Select } from '@anm/design-system'
-import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+Styles, once per app: `@import '@anm/design-system/theme.css';` after `@import 'tailwindcss';` in the app's CSS (Tailwind v4), or `import '@anm/design-system/styles.css'` without Tailwind. See USING.md.
 
 ### Props
 
@@ -2426,8 +2472,9 @@ Hit area — pointer: the whole field (32, 36 or 48 high by Size). On touch, ext
 
 ```tsx
 import { Skeleton } from '@anm/design-system'
-import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+Styles, once per app: `@import '@anm/design-system/theme.css';` after `@import 'tailwindcss';` in the app's CSS (Tailwind v4), or `import '@anm/design-system/styles.css'` without Tailwind. See USING.md.
 
 ### Props
 
@@ -2468,8 +2515,9 @@ Why — Three shapes cover every loading case in the library (text row, media bl
 
 ```tsx
 import { Slider } from '@anm/design-system'
-import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+Styles, once per app: `@import '@anm/design-system/theme.css';` after `@import 'tailwindcss';` in the app's CSS (Tailwind v4), or `import '@anm/design-system/styles.css'` without Tailwind. See USING.md.
 
 ### Props
 
@@ -2519,8 +2567,9 @@ Hit area — pointer: a 24px band around the track; the thumb is 16px visual. On
 
 ```tsx
 import { Spinner } from '@anm/design-system'
-import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+Styles, once per app: `@import '@anm/design-system/theme.css';` after `@import 'tailwindcss';` in the app's CSS (Tailwind v4), or `import '@anm/design-system/styles.css'` without Tailwind. See USING.md.
 
 ### Props
 
@@ -2560,8 +2609,9 @@ Why — Drawn as a static 270° arc. The rotation lives in code using the motion
 
 ```tsx
 import { Stepper } from '@anm/design-system'
-import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+Styles, once per app: `@import '@anm/design-system/theme.css';` after `@import 'tailwindcss';` in the app's CSS (Tailwind v4), or `import '@anm/design-system/styles.css'` without Tailwind. See USING.md.
 
 ### Props
 
@@ -2623,8 +2673,9 @@ Value centring — the number is a text box spanning the whole middle segment, c
 
 ```tsx
 import { Switch } from '@anm/design-system'
-import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+Styles, once per app: `@import '@anm/design-system/theme.css';` after `@import 'tailwindcss';` in the app's CSS (Tailwind v4), or `import '@anm/design-system/styles.css'` without Tailwind. See USING.md.
 
 ### Props
 
@@ -2671,8 +2722,9 @@ Hit area — pointer: the whole row, track and label, 24 high. On touch, extend 
 
 ```tsx
 import { Tag } from '@anm/design-system'
-import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+Styles, once per app: `@import '@anm/design-system/theme.css';` after `@import 'tailwindcss';` in the app's CSS (Tailwind v4), or `import '@anm/design-system/styles.css'` without Tailwind. See USING.md.
 
 ### Props
 
@@ -2719,8 +2771,9 @@ Hit area — pointer: when Dismissible, the close icon (12px visual) has a 24 ×
 
 ```tsx
 import { Textarea } from '@anm/design-system'
-import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+Styles, once per app: `@import '@anm/design-system/theme.css';` after `@import 'tailwindcss';` in the app's CSS (Tailwind v4), or `import '@anm/design-system/styles.css'` without Tailwind. See USING.md.
 
 ### Props
 
@@ -2765,8 +2818,9 @@ Hit area — pointer: the whole field. On touch, extend the hit area to 48 × 48
 
 ```tsx
 import { ToggleGroup } from '@anm/design-system'
-import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+Styles, once per app: `@import '@anm/design-system/theme.css';` after `@import 'tailwindcss';` in the app's CSS (Tailwind v4), or `import '@anm/design-system/styles.css'` without Tailwind. See USING.md.
 
 ### Keyboard & accessibility
 
@@ -2802,8 +2856,9 @@ Why — Segmented Control already covers "choose exactly one scope" as a radio g
 
 ```tsx
 import { Tooltip } from '@anm/design-system'
-import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+Styles, once per app: `@import '@anm/design-system/theme.css';` after `@import 'tailwindcss';` in the app's CSS (Tailwind v4), or `import '@anm/design-system/styles.css'` without Tailwind. See USING.md.
 
 ### Props
 
@@ -2845,8 +2900,9 @@ Why — Ported as exactly what it is: a static body and arrow. It has no trigger
 
 ```tsx
 import { AreaChart } from '@anm/design-system'
-import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+Styles, once per app: `@import '@anm/design-system/theme.css';` after `@import 'tailwindcss';` in the app's CSS (Tailwind v4), or `import '@anm/design-system/styles.css'` without Tailwind. See USING.md.
 
 ### Props
 
@@ -2898,8 +2954,9 @@ State=Hover shows that readout, so the Figma variant and the code can be compare
 
 ```tsx
 import { BarChart } from '@anm/design-system'
-import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+Styles, once per app: `@import '@anm/design-system/theme.css';` after `@import 'tailwindcss';` in the app's CSS (Tailwind v4), or `import '@anm/design-system/styles.css'` without Tailwind. See USING.md.
 
 ### Props
 
@@ -2956,8 +3013,9 @@ State=Hover shows that readout, so the Figma variant and the code can be compare
 
 ```tsx
 import { Card } from '@anm/design-system'
-import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+Styles, once per app: `@import '@anm/design-system/theme.css';` after `@import 'tailwindcss';` in the app's CSS (Tailwind v4), or `import '@anm/design-system/styles.css'` without Tailwind. See USING.md.
 
 ### Props
 
@@ -3003,8 +3061,9 @@ Hit area — not interactive. If a whole card becomes a link or button, the card
 
 ```tsx
 import { CardDescription } from '@anm/design-system'
-import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+Styles, once per app: `@import '@anm/design-system/theme.css';` after `@import 'tailwindcss';` in the app's CSS (Tailwind v4), or `import '@anm/design-system/styles.css'` without Tailwind. See USING.md.
 
 ### Keyboard & accessibility
 
@@ -3039,8 +3098,9 @@ Hit area — not interactive. If a whole card becomes a link or button, the card
 
 ```tsx
 import { CardTitle } from '@anm/design-system'
-import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+Styles, once per app: `@import '@anm/design-system/theme.css';` after `@import 'tailwindcss';` in the app's CSS (Tailwind v4), or `import '@anm/design-system/styles.css'` without Tailwind. See USING.md.
 
 ### Keyboard & accessibility
 
@@ -3075,8 +3135,9 @@ Hit area — not interactive. If a whole card becomes a link or button, the card
 
 ```tsx
 import { ChartTooltip } from '@anm/design-system'
-import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+Styles, once per app: `@import '@anm/design-system/theme.css';` after `@import 'tailwindcss';` in the app's CSS (Tailwind v4), or `import '@anm/design-system/styles.css'` without Tailwind. See USING.md.
 
 ### Props
 
@@ -3120,8 +3181,9 @@ Hit area — not interactive; it only appears on hover or focus of a data point.
 
 ```tsx
 import { DataTable } from '@anm/design-system'
-import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+Styles, once per app: `@import '@anm/design-system/theme.css';` after `@import 'tailwindcss';` in the app's CSS (Tailwind v4), or `import '@anm/design-system/styles.css'` without Tailwind. See USING.md.
 
 ### Props
 
@@ -3178,8 +3240,9 @@ Hit area — rows stay 44 high on desktop; sort controls are full header-cell bu
 
 ```tsx
 import { DetailedLineChart } from '@anm/design-system'
-import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+Styles, once per app: `@import '@anm/design-system/theme.css';` after `@import 'tailwindcss';` in the app's CSS (Tailwind v4), or `import '@anm/design-system/styles.css'` without Tailwind. See USING.md.
 
 ### Props
 
@@ -3234,8 +3297,9 @@ Hit area — pointer: the whole plot is one hover target that snaps to the neare
 
 ```tsx
 import { DonutChart } from '@anm/design-system'
-import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+Styles, once per app: `@import '@anm/design-system/theme.css';` after `@import 'tailwindcss';` in the app's CSS (Tailwind v4), or `import '@anm/design-system/styles.css'` without Tailwind. See USING.md.
 
 ### Props
 
@@ -3284,8 +3348,9 @@ Hit area — not interactive (a labelled image). Interactive arcs would need 24 
 
 ```tsx
 import { FacetedFilter } from '@anm/design-system'
-import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+Styles, once per app: `@import '@anm/design-system/theme.css';` after `@import 'tailwindcss';` in the app's CSS (Tailwind v4), or `import '@anm/design-system/styles.css'` without Tailwind. See USING.md.
 
 ### Props
 
@@ -3333,8 +3398,9 @@ Why — Table Toolbar showed active filter chips but had no way to choose them; 
 
 ```tsx
 import { GaugeChart } from '@anm/design-system'
-import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+Styles, once per app: `@import '@anm/design-system/theme.css';` after `@import 'tailwindcss';` in the app's CSS (Tailwind v4), or `import '@anm/design-system/styles.css'` without Tailwind. See USING.md.
 
 ### Props
 
@@ -3382,8 +3448,9 @@ Why — a gauge earns its space only when the range matters as much as the numbe
 
 ```tsx
 import { Heatmap } from '@anm/design-system'
-import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+Styles, once per app: `@import '@anm/design-system/theme.css';` after `@import 'tailwindcss';` in the app's CSS (Tailwind v4), or `import '@anm/design-system/styles.css'` without Tailwind. See USING.md.
 
 ### Props
 
@@ -3431,8 +3498,9 @@ Why — the eye compares tints well only in a few steps, so values fall into fiv
 
 ```tsx
 import { HorizontalBarChart } from '@anm/design-system'
-import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+Styles, once per app: `@import '@anm/design-system/theme.css';` after `@import 'tailwindcss';` in the app's CSS (Tailwind v4), or `import '@anm/design-system/styles.css'` without Tailwind. See USING.md.
 
 ### Props
 
@@ -3477,8 +3545,9 @@ Why — rankings are read top to bottom, so code's sort="desc" puts the largest 
 
 ```tsx
 import { Legend } from '@anm/design-system'
-import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+Styles, once per app: `@import '@anm/design-system/theme.css';` after `@import 'tailwindcss';` in the app's CSS (Tailwind v4), or `import '@anm/design-system/styles.css'` without Tailwind. See USING.md.
 
 ### Props
 
@@ -3522,8 +3591,9 @@ Hit area — not interactive today: items are 20 high. If a legend toggles serie
 
 ```tsx
 import { LineChart } from '@anm/design-system'
-import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+Styles, once per app: `@import '@anm/design-system/theme.css';` after `@import 'tailwindcss';` in the app's CSS (Tailwind v4), or `import '@anm/design-system/styles.css'` without Tailwind. See USING.md.
 
 ### Props
 
@@ -3575,8 +3645,9 @@ State=Hover shows that readout, so the Figma variant and the code can be compare
 
 ```tsx
 import { List } from '@anm/design-system'
-import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+Styles, once per app: `@import '@anm/design-system/theme.css';` after `@import 'tailwindcss';` in the app's CSS (Tailwind v4), or `import '@anm/design-system/styles.css'` without Tailwind. See USING.md.
 
 ### Props
 
@@ -3623,8 +3694,9 @@ Hit area — pointer and touch: when a row is interactive (onSelect), the whole 
 
 ```tsx
 import { ResizablePanels } from '@anm/design-system'
-import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+Styles, once per app: `@import '@anm/design-system/theme.css';` after `@import 'tailwindcss';` in the app's CSS (Tailwind v4), or `import '@anm/design-system/styles.css'` without Tailwind. See USING.md.
 
 ### Props
 
@@ -3683,8 +3755,9 @@ Narrow screens — below 640px of container width (stackBelow in code) the panel
 
 ```tsx
 import { SmallMultiples } from '@anm/design-system'
-import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+Styles, once per app: `@import '@anm/design-system/theme.css';` after `@import 'tailwindcss';` in the app's CSS (Tailwind v4), or `import '@anm/design-system/styles.css'` without Tailwind. See USING.md.
 
 ### Props
 
@@ -3733,8 +3806,9 @@ Why — every panel shares one y-scale by default: independent scales make a fla
 
 ```tsx
 import { Sparkline } from '@anm/design-system'
-import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+Styles, once per app: `@import '@anm/design-system/theme.css';` after `@import 'tailwindcss';` in the app's CSS (Tailwind v4), or `import '@anm/design-system/styles.css'` without Tailwind. See USING.md.
 
 ### Props
 
@@ -3780,8 +3854,9 @@ Hit area — not interactive. See Target size on the Accessibility page.
 
 ```tsx
 import { StackedBarChart } from '@anm/design-system'
-import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+Styles, once per app: `@import '@anm/design-system/theme.css';` after `@import 'tailwindcss';` in the app's CSS (Tailwind v4), or `import '@anm/design-system/styles.css'` without Tailwind. See USING.md.
 
 ### Props
 
@@ -3833,8 +3908,9 @@ Hit area — not interactive (a labelled image). Interactive segments would need
 
 ```tsx
 import { Stat } from '@anm/design-system'
-import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+Styles, once per app: `@import '@anm/design-system/theme.css';` after `@import 'tailwindcss';` in the app's CSS (Tailwind v4), or `import '@anm/design-system/styles.css'` without Tailwind. See USING.md.
 
 ### Props
 
@@ -3884,8 +3960,9 @@ Hit area — not interactive. If a stat becomes a link, the whole block is the t
 
 ```tsx
 import { Table } from '@anm/design-system'
-import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+Styles, once per app: `@import '@anm/design-system/theme.css';` after `@import 'tailwindcss';` in the app's CSS (Tailwind v4), or `import '@anm/design-system/styles.css'` without Tailwind. See USING.md.
 
 ### Props
 
@@ -3936,8 +4013,9 @@ Hit area — not interactive today: rows are 44 high (header 36). If rows become
 
 ```tsx
 import { Banner } from '@anm/design-system'
-import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+Styles, once per app: `@import '@anm/design-system/theme.css';` after `@import 'tailwindcss';` in the app's CSS (Tailwind v4), or `import '@anm/design-system/styles.css'` without Tailwind. See USING.md.
 
 ### Props
 
@@ -3991,8 +4069,9 @@ Hit area — pointer: the close icon (16px visual) has a 24 × 24 target (marked
 
 ```tsx
 import { BottomSheet } from '@anm/design-system'
-import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+Styles, once per app: `@import '@anm/design-system/theme.css';` after `@import 'tailwindcss';` in the app's CSS (Tailwind v4), or `import '@anm/design-system/styles.css'` without Tailwind. See USING.md.
 
 ### Props
 
@@ -4049,8 +4128,9 @@ Hit area — Close is an Icon Button LG (48), the footer buttons are LG, the Cou
 
 ```tsx
 import { CommandMenu } from '@anm/design-system'
-import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+Styles, once per app: `@import '@anm/design-system/theme.css';` after `@import 'tailwindcss';` in the app's CSS (Tailwind v4), or `import '@anm/design-system/styles.css'` without Tailwind. See USING.md.
 
 ### Props
 
@@ -4105,8 +4185,9 @@ Accessibility — the field is a combobox that owns the listbox; arrows move the
 
 ```tsx
 import { Drawer } from '@anm/design-system'
-import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+Styles, once per app: `@import '@anm/design-system/theme.css';` after `@import 'tailwindcss';` in the app's CSS (Tailwind v4), or `import '@anm/design-system/styles.css'` without Tailwind. See USING.md.
 
 ### Props
 
@@ -4160,8 +4241,9 @@ Hit area — pointer: the close icon (20px visual) has a 24 × 24 target (marked
 
 ```tsx
 import { HoverCard } from '@anm/design-system'
-import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+Styles, once per app: `@import '@anm/design-system/theme.css';` after `@import 'tailwindcss';` in the app's CSS (Tailwind v4), or `import '@anm/design-system/styles.css'` without Tailwind. See USING.md.
 
 ### Props
 
@@ -4208,8 +4290,9 @@ Why — dashboards are dense with references. A Hover Card answers "what is this
 
 ```tsx
 import { Modal } from '@anm/design-system'
-import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+Styles, once per app: `@import '@anm/design-system/theme.css';` after `@import 'tailwindcss';` in the app's CSS (Tailwind v4), or `import '@anm/design-system/styles.css'` without Tailwind. See USING.md.
 
 ### Props
 
@@ -4263,8 +4346,9 @@ Hit area — pointer: the close icon (20px visual) has a 24 × 24 target (marked
 
 ```tsx
 import { Popover } from '@anm/design-system'
-import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+Styles, once per app: `@import '@anm/design-system/theme.css';` after `@import 'tailwindcss';` in the app's CSS (Tailwind v4), or `import '@anm/design-system/styles.css'` without Tailwind. See USING.md.
 
 ### Props
 
@@ -4308,8 +4392,9 @@ Hit area — not interactive itself. Any action placed inside it follows the But
 
 ```tsx
 import { Progress } from '@anm/design-system'
-import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+Styles, once per app: `@import '@anm/design-system/theme.css';` after `@import 'tailwindcss';` in the app's CSS (Tailwind v4), or `import '@anm/design-system/styles.css'` without Tailwind. See USING.md.
 
 ### Props
 
@@ -4358,8 +4443,9 @@ Value — 0, 20, 40, 60, 80 and 100 % (65 % is the original sample). The fill sc
 
 ```tsx
 import { Toast } from '@anm/design-system'
-import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+Styles, once per app: `@import '@anm/design-system/theme.css';` after `@import 'tailwindcss';` in the app's CSS (Tailwind v4), or `import '@anm/design-system/styles.css'` without Tailwind. See USING.md.
 
 ### Props
 
@@ -4409,8 +4495,9 @@ Hit area — pointer: the close icon (16px visual) has a 24 × 24 target (marked
 
 ```tsx
 import { ActionBar } from '@anm/design-system'
-import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+Styles, once per app: `@import '@anm/design-system/theme.css';` after `@import 'tailwindcss';` in the app's CSS (Tailwind v4), or `import '@anm/design-system/styles.css'` without Tailwind. See USING.md.
 
 ### Props
 
@@ -4462,8 +4549,9 @@ Hit area — both buttons are LG (48) and full width.
 
 ```tsx
 import { AppBar } from '@anm/design-system'
-import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+Styles, once per app: `@import '@anm/design-system/theme.css';` after `@import 'tailwindcss';` in the app's CSS (Tailwind v4), or `import '@anm/design-system/styles.css'` without Tailwind. See USING.md.
 
 ### Props
 
@@ -4513,8 +4601,9 @@ Hit area — Menu is an Icon Button LG (48). The Avatar is 32 and carries an inv
 
 ```tsx
 import { Breadcrumb } from '@anm/design-system'
-import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+Styles, once per app: `@import '@anm/design-system/theme.css';` after `@import 'tailwindcss';` in the app's CSS (Tailwind v4), or `import '@anm/design-system/styles.css'` without Tailwind. See USING.md.
 
 ### Props
 
@@ -4560,8 +4649,9 @@ Depth — 2, 3, 4 or 5 items (3 is the original). Pick the variant that matches 
 
 ```tsx
 import { ContextMenu } from '@anm/design-system'
-import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+Styles, once per app: `@import '@anm/design-system/theme.css';` after `@import 'tailwindcss';` in the app's CSS (Tailwind v4), or `import '@anm/design-system/styles.css'` without Tailwind. See USING.md.
 
 ### Props
 
@@ -4611,8 +4701,9 @@ Keyboard — focus moves to the first item; arrows move, Home / End jump, Enter 
 
 ```tsx
 import { DateIndicator } from '@anm/design-system'
-import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+Styles, once per app: `@import '@anm/design-system/theme.css';` after `@import 'tailwindcss';` in the app's CSS (Tailwind v4), or `import '@anm/design-system/styles.css'` without Tailwind. See USING.md.
 
 ### Props
 
@@ -4654,8 +4745,9 @@ Why — Generalized deliberately: the week tag was domain vocabulary hardcoded i
 
 ```tsx
 import { DropdownMenu } from '@anm/design-system'
-import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+Styles, once per app: `@import '@anm/design-system/theme.css';` after `@import 'tailwindcss';` in the app's CSS (Tailwind v4), or `import '@anm/design-system/styles.css'` without Tailwind. See USING.md.
 
 ### Props
 
@@ -4711,8 +4803,9 @@ Hit area — pointer: the trigger (32 high), each item row (32 high), the search
 
 ```tsx
 import { Menu } from '@anm/design-system'
-import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+Styles, once per app: `@import '@anm/design-system/theme.css';` after `@import 'tailwindcss';` in the app's CSS (Tailwind v4), or `import '@anm/design-system/styles.css'` without Tailwind. See USING.md.
 
 Also accepts every attribute of `HTMLAttributes<HTMLDivElement>` (spread onto the root element).
 
@@ -4753,8 +4846,9 @@ Hit area — pointer: each item row (32 high). On touch, extend the hit area to 
 
 ```tsx
 import { MenuItem } from '@anm/design-system'
-import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+Styles, once per app: `@import '@anm/design-system/theme.css';` after `@import 'tailwindcss';` in the app's CSS (Tailwind v4), or `import '@anm/design-system/styles.css'` without Tailwind. See USING.md.
 
 ### Props
 
@@ -4802,8 +4896,9 @@ Leading icon — a boolean, on by default. Turn it off for text-only lists such 
 
 ```tsx
 import { Navbar } from '@anm/design-system'
-import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+Styles, once per app: `@import '@anm/design-system/theme.css';` after `@import 'tailwindcss';` in the app's CSS (Tailwind v4), or `import '@anm/design-system/styles.css'` without Tailwind. See USING.md.
 
 ### Props
 
@@ -4851,8 +4946,9 @@ Logo — the horizontal lockup at 108 px wide, the product-UI minimum. Keep clea
 
 ```tsx
 import { NavbarLink } from '@anm/design-system'
-import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+Styles, once per app: `@import '@anm/design-system/theme.css';` after `@import 'tailwindcss';` in the app's CSS (Tailwind v4), or `import '@anm/design-system/styles.css'` without Tailwind. See USING.md.
 
 ### Props
 
@@ -4899,8 +4995,9 @@ Logo — the horizontal lockup at 108 px wide, the product-UI minimum. Keep clea
 
 ```tsx
 import { Pagination } from '@anm/design-system'
-import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+Styles, once per app: `@import '@anm/design-system/theme.css';` after `@import 'tailwindcss';` in the app's CSS (Tailwind v4), or `import '@anm/design-system/styles.css'` without Tailwind. See USING.md.
 
 ### Props
 
@@ -4947,8 +5044,9 @@ Hit area — pointer: each page item (32 × 32). On touch, extend the hit area t
 
 ```tsx
 import { Sidebar } from '@anm/design-system'
-import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+Styles, once per app: `@import '@anm/design-system/theme.css';` after `@import 'tailwindcss';` in the app's CSS (Tailwind v4), or `import '@anm/design-system/styles.css'` without Tailwind. See USING.md.
 
 ### Props
 
@@ -4995,8 +5093,9 @@ Hit area — pointer: each nav item row (36 high). On touch, extend the hit area
 
 ```tsx
 import { SidebarBrand } from '@anm/design-system'
-import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+Styles, once per app: `@import '@anm/design-system/theme.css';` after `@import 'tailwindcss';` in the app's CSS (Tailwind v4), or `import '@anm/design-system/styles.css'` without Tailwind. See USING.md.
 
 ### Keyboard & accessibility
 
@@ -5031,8 +5130,9 @@ Hit area — pointer: each nav item row (36 high). On touch, extend the hit area
 
 ```tsx
 import { SidebarItem } from '@anm/design-system'
-import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+Styles, once per app: `@import '@anm/design-system/theme.css';` after `@import 'tailwindcss';` in the app's CSS (Tailwind v4), or `import '@anm/design-system/styles.css'` without Tailwind. See USING.md.
 
 ### Props
 
@@ -5078,8 +5178,9 @@ Hit area — pointer: each nav item row (36 high). On touch, extend the hit area
 
 ```tsx
 import { Tab } from '@anm/design-system'
-import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+Styles, once per app: `@import '@anm/design-system/theme.css';` after `@import 'tailwindcss';` in the app's CSS (Tailwind v4), or `import '@anm/design-system/styles.css'` without Tailwind. See USING.md.
 
 ### Props
 
@@ -5124,8 +5225,9 @@ Hit area — pointer: each tab (40 high). On touch, extend the hit area to 48 ×
 
 ```tsx
 import { Tabs } from '@anm/design-system'
-import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+Styles, once per app: `@import '@anm/design-system/theme.css';` after `@import 'tailwindcss';` in the app's CSS (Tailwind v4), or `import '@anm/design-system/styles.css'` without Tailwind. See USING.md.
 
 Also accepts every attribute of `HTMLAttributes<HTMLDivElement>` (spread onto the root element).
 
@@ -5167,8 +5269,9 @@ Hit area — pointer: each tab (40 high). On touch, extend the hit area to 48 ×
 
 ```tsx
 import { Topbar } from '@anm/design-system'
-import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+Styles, once per app: `@import '@anm/design-system/theme.css';` after `@import 'tailwindcss';` in the app's CSS (Tailwind v4), or `import '@anm/design-system/styles.css'` without Tailwind. See USING.md.
 
 ### Props
 
@@ -5217,8 +5320,9 @@ Hit area — pointer: search and alerts each carry a 24 × 24 target (marked Hit
 
 ```tsx
 import { BenchmarkTable } from '@anm/design-system'
-import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+Styles, once per app: `@import '@anm/design-system/theme.css';` after `@import 'tailwindcss';` in the app's CSS (Tailwind v4), or `import '@anm/design-system/styles.css'` without Tailwind. See USING.md.
 
 ### Props
 
@@ -5266,8 +5370,9 @@ Hit area — not interactive today (rows 44, header 40). If rows become selectab
 
 ```tsx
 import { ContentPanel } from '@anm/design-system'
-import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+Styles, once per app: `@import '@anm/design-system/theme.css';` after `@import 'tailwindcss';` in the app's CSS (Tailwind v4), or `import '@anm/design-system/styles.css'` without Tailwind. See USING.md.
 
 ### Props
 
@@ -5312,8 +5417,9 @@ Hit area — pointer: the Segmented Control segments (32 high). On touch, extend
 
 ```tsx
 import { EmptyState } from '@anm/design-system'
-import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+Styles, once per app: `@import '@anm/design-system/theme.css';` after `@import 'tailwindcss';` in the app's CSS (Tailwind v4), or `import '@anm/design-system/styles.css'` without Tailwind. See USING.md.
 
 ### Props
 
@@ -5359,8 +5465,9 @@ Hit area — pointer: the Add button (36 high). On touch, extend it to 48 × 48 
 
 ```tsx
 import { MetricCard } from '@anm/design-system'
-import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+Styles, once per app: `@import '@anm/design-system/theme.css';` after `@import 'tailwindcss';` in the app's CSS (Tailwind v4), or `import '@anm/design-system/styles.css'` without Tailwind. See USING.md.
 
 ### Props
 
@@ -5408,8 +5515,9 @@ Hit area — not interactive; the category Tag is a label. If the whole card bec
 
 ```tsx
 import { PageHeader } from '@anm/design-system'
-import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+Styles, once per app: `@import '@anm/design-system/theme.css';` after `@import 'tailwindcss';` in the app's CSS (Tailwind v4), or `import '@anm/design-system/styles.css'` without Tailwind. See USING.md.
 
 ### Props
 
@@ -5454,8 +5562,9 @@ Hit area — pointer: the Icon Button (36 × 36) and the Button (36 high). On to
 
 ```tsx
 import { TableToolbar } from '@anm/design-system'
-import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+Styles, once per app: `@import '@anm/design-system/theme.css';` after `@import 'tailwindcss';` in the app's CSS (Tailwind v4), or `import '@anm/design-system/styles.css'` without Tailwind. See USING.md.
 
 ### Props
 
@@ -5506,8 +5615,9 @@ Hit area — pointer: the search field, the export and add buttons are 36 high; 
 
 ```tsx
 import { Timeline } from '@anm/design-system'
-import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+Styles, once per app: `@import '@anm/design-system/theme.css';` after `@import 'tailwindcss';` in the app's CSS (Tailwind v4), or `import '@anm/design-system/styles.css'` without Tailwind. See USING.md.
 
 ### Props
 

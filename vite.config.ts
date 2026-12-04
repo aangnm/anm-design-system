@@ -4,7 +4,7 @@ import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import dts from 'vite-plugin-dts'
 import { resolve } from 'node:path'
-import { readFileSync } from 'node:fs'
+import { readFileSync, readdirSync } from 'node:fs'
 import type { Plugin } from 'vite'
 import { storybookTest } from '@storybook/addon-vitest/vitest-plugin'
 import { playwright } from '@vitest/browser-playwright'
@@ -15,7 +15,8 @@ const root = import.meta.dirname
 // dist/theme.css is src/theme.css with its token imports inlined, plus an
 // @source so the app's Tailwind also generates every class the components
 // use (Tailwind skips node_modules unless told). dist/tokens.json is every
-// token resolved per mode, for charts, canvas and tooling.
+// token resolved per mode, for charts, canvas and tooling. dist/docs/ is
+// the agent docs plus USING.md, the guide for projects that use the system.
 function publishTheme(): Plugin {
   const read = (p: string) => readFileSync(resolve(root, p), 'utf-8')
   return {
@@ -26,6 +27,12 @@ function publishTheme(): Plugin {
       if (/^@import/m.test(theme)) throw new Error('src/theme.css: an @import was not inlined')
       this.emitFile({ type: 'asset', fileName: 'theme.css', source: `@source './index.js';\n\n${theme}` })
       this.emitFile({ type: 'asset', fileName: 'tokens.json', source: read('src/tokens/tokens.json') })
+      // The agent docs (npm run docs:build) ship too, so a project reads the
+      // docs for the version it has installed. Site links become relative.
+      const site = 'https://aangnm.github.io/anm-design-system/'
+      const local = (s: string) => s.replaceAll(`${site}components/`, './components/').replaceAll(`${site}llms-full.txt`, './llms-full.txt').replaceAll(`${site}USING.md`, './USING.md')
+      for (const f of ['llms.txt', 'llms-full.txt', 'USING.md']) this.emitFile({ type: 'asset', fileName: `docs/${f}`, source: local(read(`public/${f}`)) })
+      for (const f of readdirSync(resolve(root, 'public/components'))) this.emitFile({ type: 'asset', fileName: `docs/components/${f}`, source: read(`public/components/${f}`) })
     },
   }
 }

@@ -14,7 +14,9 @@ Token pipeline is live (color, spacing, radius, type, motion, breakpoints, eleva
 
 ## Use it in an app
 
-Not on npm yet: build a tarball with `npm run build && npm pack` and install it with `npm install <path>/anm-design-system-0.1.0.tgz`. Needs React 19, and the Inter font loaded by the app.
+Not on npm yet. `npm run pack:local` builds everything into `.pack/design-system.tgz` (always that path, gitignored); a project installs and updates with `npm install <this repo>/.pack/design-system.tgz`, always with the path, since a plain `npm install` keeps the old copy. Needs React 19, and the Inter font loaded by the app.
+
+The full project guide, for people and agents, is [`src/docs/USING.md`](src/docs/USING.md): setup, rules, how to report gaps, and what to do after an update or a rename. It ships in the package as `dist/docs/USING.md` with `llms.txt` and every component page, so a project always reads the docs for the version it has installed.
 
 - **Without Tailwind:** `import '@anm/design-system/styles.css'` once at the app root. Compiled CSS for every component.
 - **With Tailwind v4:** in the app's CSS, `@import 'tailwindcss';` then `@import '@anm/design-system/theme.css';` (instead of `styles.css`). The app's own code gets the token classes (`bg-surface-page`, `p-16px`, `text-body-default` …) and the components' classes come from the same build.

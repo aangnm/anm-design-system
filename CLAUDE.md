@@ -95,8 +95,13 @@ npm run typecheck
 npm run tokens             # validate tokens/ and regenerate src/tokens/*
 npm run tokens:figma       # write build/figma/*.js to push tokens into Figma
 npm run lint:tokens        # fail on raw Tailwind classes that bypass tokens
+npm run pack:local         # build + pack to .pack/design-system.tgz for projects using the system
 npm run changeset          # record what shipped
 ```
+
+## Projects that use the system
+
+Projects install the tarball from `npm run pack:local` (`.pack/design-system.tgz`) and follow `src/docs/USING.md`, which ships in the package with `llms.txt` and the component pages. Keep USING.md current when setup or rules change; it is the contract with every consuming project and its agents. The package name appears only in `package.json` (read by `scripts/build-docs.mjs`) and in USING.md's guidance, because the system will be renamed: a consuming project keeps the name in `package.json`, its CSS `@import` and one `src/design-system.ts` re-export. Gaps come back as each project's `DESIGN-SYSTEM-GAPS.md`.
 
 ## Project history
 

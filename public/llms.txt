@@ -221,3 +221,7 @@ Every story runs as a test in CI with axe. To pass:
 ## Everything in one file
 
 - [llms-full.txt](https://aangnm.github.io/anm-design-system/llms-full.txt): this file with every component page inlined.
+
+## Using it in a project
+
+- [USING.md](https://aangnm.github.io/anm-design-system/USING.md): install, set up, rules and how to report gaps. It also ships in the package at node_modules/@anm/design-system/dist/docs/USING.md.

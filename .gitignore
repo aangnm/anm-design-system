@@ -9,6 +9,7 @@ yarn-error.log*
 pnpm-debug.log*
 
 # Build output
+.pack/
 dist/
 build/
 .cache/

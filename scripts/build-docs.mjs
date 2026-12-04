@@ -41,7 +41,10 @@ export function splitNote(description) {
   return { lead, use: use?.replace('Use it when — ', ''), alt: alt?.replace('Try instead — ', ''), rest }
 }
 const exportJson = JSON.parse(read('src/tokens/tokens.json'))
-const PKG = '@anm/design-system'
+// The name lives here and in package.json only (the system will be renamed).
+const PKG = JSON.parse(read('package.json')).name
+const NAME = 'anm design system'
+const REPO = 'https://github.com/aangnm/anm-design-system'
 const SB = 'https://aangnm.github.io/anm-design-system/'
 const FIGMA = 'https://www.figma.com/design/OSexn3GQ7oIOo7X2sGVlSb/anm-Design-System?node-id='
 
@@ -162,7 +165,7 @@ for (const c of api) {
     if (parts.use) lines.push(`**Use it when** ${parts.use}`, '')
     if (parts.alt) lines.push(`**Try instead:** ${parts.alt}`, '')
   }
-  lines.push('## Import', '', '```tsx', c.import, `import '${PKG}/styles.css' // once, at the app root`, '```', '')
+  lines.push('## Import', '', '```tsx', c.import, '```', '', `Styles, once per app: \`@import '${PKG}/theme.css';\` after \`@import 'tailwindcss';\` in the app's CSS (Tailwind v4), or \`import '${PKG}/styles.css'\` without Tailwind. See USING.md.`, '')
   if (c.props.length) {
     lines.push('## Props', '', '| Prop | Type | Required | Description |', '|---|---|---|---|')
     for (const p of c.props) lines.push(`| \`${p.name}\` | \`${esc(p.type)}\` | ${p.required ? 'yes' : 'no'} | ${esc(p.description)} |`)
@@ -194,7 +197,7 @@ const startHere = read('src/docs/StartHere.mdx').replace(/^import \{ Meta \} fro
 const byPage = {}
 for (const c of api) (byPage[notes[c.name]?.page ?? 'Other'] ||= []).push(c)
 const llms = [
-  '# anm design system',
+  `# ${NAME}`,
   '',
   `> A design system for building products in Figma or in code, by hand or with AI agents, with a dedicated set for analytics dashboards. Package: ${PKG}. Tokens live in the repository as W3C DTCG JSON and are pushed to Figma; each component below links to its full page (import, props, design notes).`,
   '',
@@ -212,6 +215,7 @@ for (const page of Object.keys(byPage).sort()) {
   llms.push('')
 }
 llms.push('## Everything in one file', '', `- [llms-full.txt](${SB}llms-full.txt): this file with every component page inlined.`, '')
+llms.push('## Using it in a project', '', `- [USING.md](${SB}USING.md): install, set up, rules and how to report gaps. It also ships in the package at node_modules/${PKG}/dist/docs/USING.md.`, '')
 writeFileSync(join(root, 'public/llms.txt'), llms.join('\n'))
 
 // llms-full.txt: the same introduction, then every component page in full.
@@ -226,3 +230,11 @@ writeFileSync(join(root, 'public/llms-full.txt'), full.join('\n'))
 const missingKeys = api.filter((c) => !keyboard[c.name]).map((c) => c.name)
 if (missingKeys.length) console.warn(`docs: no keyboard entry for ${missingKeys.join(', ')}`)
 console.log(`docs: ${api.length} components, ${Object.keys(usage).length} tokens with usage, ${api.length} Markdown pages, llms.txt, llms-full.txt`)
+
+// ---------------------------------------------------------------- USING.md
+// The project guide (src/docs/USING.md) with the name and links filled in.
+// It is published on the site and, with llms*.txt and components/, copied
+// into dist/docs by the library build so it ships in the package.
+const using = read('src/docs/USING.md').replaceAll('{{PKG}}', PKG).replaceAll('{{NAME}}', NAME).replaceAll('{{SITE}}', SB).replaceAll('{{REPO}}', REPO)
+if (/\{\{\w+\}\}/.test(using)) throw new Error('src/docs/USING.md has an unknown {{placeholder}}')
+writeFileSync(join(root, 'public/USING.md'), using)

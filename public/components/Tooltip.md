@@ -12,8 +12,9 @@
 
 ```tsx
 import { Tooltip } from '@anm/design-system'
-import '@anm/design-system/styles.css' // once, at the app root
 ```
+
+Styles, once per app: `@import '@anm/design-system/theme.css';` after `@import 'tailwindcss';` in the app's CSS (Tailwind v4), or `import '@anm/design-system/styles.css'` without Tailwind. See USING.md.
 
 ## Props
 

@@ -25,6 +25,7 @@
     "build": "tsc -p tsconfig.build.json && vite build",
     "build:storybook": "node scripts/build-docs.mjs && storybook build",
     "docs:build": "node scripts/build-docs.mjs",
+    "pack:local": "npm run docs:build && npm run build && node scripts/pack-local.mjs",
     "tokens": "node scripts/tokens/format.mjs && node scripts/tokens/transform.mjs",
     "tokens:check": "node scripts/tokens/format.mjs --check && node scripts/tokens/transform.mjs",
     "tokens:figma": "node scripts/tokens/figma-push.mjs",
